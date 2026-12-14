@@ -1,0 +1,89 @@
+{
+  "ql_vs_vi": {
+    "ql_policy_means": [
+      152.004,
+      138.44,
+      138.134,
+      137.996,
+      152.016
+    ],
+    "ql_grand_mean": 143.718,
+    "vi_mean": 153.69,
+    "bootstrap_ci_95": [
+      138.14000000000001,
+      149.296
+    ],
+    "vi_in_bootstrap_ci": false,
+    "one_sample_ttest": {
+      "t": -2.945104506402466,
+      "p": 0.04217425038427789
+    },
+    "bimodal_high": {
+      "seeds": [
+        42,
+        1024
+      ],
+      "means": [
+        152.004,
+        152.016
+      ],
+      "group_mean": 152.01
+    },
+    "bimodal_low": {
+      "seeds": [
+        123,
+        456,
+        789
+      ],
+      "means": [
+        138.44,
+        138.134,
+        137.996
+      ],
+      "group_mean": 138.18999999999997
+    },
+    "n_limitation": "n=5 policies; QL distribution is bimodal (2 high, 3 low); tests are indicative only"
+  },
+  "rf_onehot_vs_vi": {
+    "rf_policy_means": [
+      119.626,
+      120.406,
+      119.99,
+      119.134,
+      119.536
+    ],
+    "rf_grand_mean": 119.7384,
+    "vi_mean": 153.69,
+    "bootstrap_ci_95": [
+      119.3856,
+      120.14880000000001
+    ],
+    "one_sample_ttest": {
+      "t": -157.6255864827335,
+      "p": 9.716902990954589e-09
+    }
+  },
+  "rf_onehot_vs_compact": {
+    "onehot_means": [
+      119.626,
+      120.406,
+      119.99,
+      119.134,
+      119.536
+    ],
+    "compact_means": [
+      -74.85,
+      76.126,
+      58.29,
+      75.788,
+      -19.702
+    ],
+    "onehot_grand_mean": 119.7384,
+    "compact_grand_mean": 23.1304,
+    "welch_ttest": {
+      "t": 3.1978488138643604,
+      "p": 0.03296361914833034
+    },
+    "significant_at_005": "True"
+  }
+}

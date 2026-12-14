@@ -1,0 +1,103 @@
+{
+  "commands": [
+    "python -m official_bonus.run_all",
+    "python -m official_bonus.plan_vi",
+    "python -m official_bonus.evaluate",
+    "python -m official_bonus.analyze",
+    "python -m official_bonus.plots"
+  ],
+  "python": "3.10.11",
+  "numpy": "1.26.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "git_commit": "cc11878da0cc02b414b30e62f9508b153bd7bb2b",
+  "variants_verified": [
+    "variant1_start",
+    "variant2_transition",
+    "variant3b_treasure_only"
+  ],
+  "planning_runs": 5,
+  "distinct_vi_policies": 1,
+  "inventory_counts": {
+    "vi": 5,
+    "ql": 5,
+    "rf": 5
+  },
+  "inventory_missing": {
+    "vi": [],
+    "ql": [],
+    "rf": []
+  },
+  "episodes": 30000,
+  "freeze_verified": true,
+  "vi_solve_calls_during_evaluation": 0,
+  "wall_time_s": 69.58,
+  "statistics_protocol_checks": {
+    "conditions_are_exactly_four": 4,
+    "official_variants_are_exactly_three": 3,
+    "policies_per_method": {
+      "vi": [
+        5
+      ],
+      "ql": [
+        5
+      ],
+      "rf": [
+        5
+      ]
+    },
+    "episodes_per_policy_per_condition": {
+      "Original/vi": [
+        500
+      ],
+      "Original/ql": [
+        500
+      ],
+      "Original/rf": [
+        500
+      ],
+      "V1: Start state/vi": [
+        500
+      ],
+      "V1: Start state/ql": [
+        500
+      ],
+      "V1: Start state/rf": [
+        500
+      ],
+      "V2: Dynamics/vi": [
+        500
+      ],
+      "V2: Dynamics/ql": [
+        500
+      ],
+      "V2: Dynamics/rf": [
+        500
+      ],
+      "V3b: Treasure only/vi": [
+        500
+      ],
+      "V3b: Treasure only/ql": [
+        500
+      ],
+      "V3b: Treasure only/rf": [
+        500
+      ]
+    },
+    "total_episodes": 30000,
+    "evaluation_seed_blocks": [
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ]
+  },
+  "outputs": {
+    "results": "experiments/official_bonus/results/official_bonus_results.json",
+    "raw": "experiments/official_bonus/results/official_bonus_raw.npz",
+    "statistics": "experiments/official_bonus/results/official_bonus_statistics.json",
+    "tables": "experiments/official_bonus/results/official_bonus_tables.md",
+    "inventory": "experiments/official_bonus/results/training_inventory.json",
+    "planning": "experiments/official_bonus/results/vi_planning_runs.json"
+  }
+}

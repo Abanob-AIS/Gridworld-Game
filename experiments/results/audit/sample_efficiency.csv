@@ -1,0 +1,11 @@
+method,seed,episode_reached,steps_reached
+QL,42,2771,162283
+QL,123,3687,176527
+QL,456,3458,169216
+QL,789,4092,187244
+QL,1024,1610,130307
+RF,42,None,None
+RF,123,None,None
+RF,456,None,None
+RF,789,None,None
+RF,1024,None,None

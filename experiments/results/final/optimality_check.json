@@ -1,0 +1,317 @@
+{
+  "best_undiscounted_global": {
+    "return": 168.0,
+    "subset": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "info": {
+      "order": [
+        "T2",
+        "T3",
+        "T0",
+        "T1",
+        "T4"
+      ],
+      "steps": 38,
+      "traps": 0
+    }
+  },
+  "best_discounted_global": {
+    "return": 125.64421043686784,
+    "subset": [
+      "T0",
+      "T1",
+      "T2",
+      "T4"
+    ],
+    "info": {
+      "order": [
+        "T2",
+        "T0",
+        "T1",
+        "T4"
+      ],
+      "steps": 28,
+      "traps": 0
+    }
+  },
+  "best_per_subset_size": {
+    "0": {
+      "best_undiscounted": 83.0,
+      "subset": [],
+      "info": {
+        "order": [],
+        "steps": 18,
+        "traps": 0
+      },
+      "best_discounted": 68.58863867678537
+    },
+    "1": {
+      "best_undiscounted": 104.0,
+      "subset": [
+        "T1"
+      ],
+      "info": {
+        "order": [
+          "T1"
+        ],
+        "steps": 18,
+        "traps": 0
+      },
+      "best_discounted": 88.76115488678538
+    },
+    "2": {
+      "best_undiscounted": 123.0,
+      "subset": [
+        "T0",
+        "T1"
+      ],
+      "info": {
+        "order": [
+          "T0",
+          "T1"
+        ],
+        "steps": 20,
+        "traps": 0
+      },
+      "best_discounted": 107.00481695493391
+    },
+    "3": {
+      "best_undiscounted": 140.0,
+      "subset": [
+        "T0",
+        "T1",
+        "T2"
+      ],
+      "info": {
+        "order": [
+          "T2",
+          "T0",
+          "T1"
+        ],
+        "steps": 24,
+        "traps": 0
+      },
+      "best_discounted": 118.63490241988842
+    },
+    "4": {
+      "best_undiscounted": 157.0,
+      "subset": [
+        "T0",
+        "T1",
+        "T2",
+        "T4"
+      ],
+      "info": {
+        "order": [
+          "T2",
+          "T0",
+          "T1",
+          "T4"
+        ],
+        "steps": 28,
+        "traps": 0
+      },
+      "best_discounted": 125.64421043686784
+    },
+    "5": {
+      "best_undiscounted": 168.0,
+      "subset": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "info": {
+        "order": [
+          "T2",
+          "T3",
+          "T0",
+          "T1",
+          "T4"
+        ],
+        "steps": 38,
+        "traps": 0
+      },
+      "best_discounted": 124.98945696565421
+    }
+  },
+  "vi_deterministic_comparison": {
+    "vi_undiscounted_return": 157.0,
+    "vi_subset": [
+      "T0",
+      "T1",
+      "T2",
+      "T4"
+    ],
+    "vi_steps": 28,
+    "computed_best_for_vi_subset_undiscounted": 157.0,
+    "computed_best_for_vi_subset_discounted": 125.64421043686784,
+    "vi_is_undiscounted_optimum": false
+  },
+  "t3_marginal": {
+    "undiscounted": 11.0,
+    "discounted": -0.654753471213624,
+    "best_with_t3_undiscounted": 168.0,
+    "best_with_t3_subset": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "best_with_t3_info": {
+      "order": [
+        "T2",
+        "T3",
+        "T0",
+        "T1",
+        "T4"
+      ],
+      "steps": 38,
+      "traps": 0
+    },
+    "best_without_t3_undiscounted": 157.0,
+    "best_without_t3_subset": [
+      "T0",
+      "T1",
+      "T2",
+      "T4"
+    ]
+  },
+  "distance_matrix": {
+    "Start": {
+      "Start": 0,
+      "T0": 8,
+      "T1": 12,
+      "T2": 5,
+      "T3": 11,
+      "T4": 15,
+      "Goal": 18
+    },
+    "T0": {
+      "Start": 8,
+      "T0": 0,
+      "T1": 6,
+      "T2": 7,
+      "T3": 11,
+      "T4": 9,
+      "Goal": 12
+    },
+    "T1": {
+      "Start": 12,
+      "T0": 6,
+      "T1": 0,
+      "T2": 11,
+      "T3": 13,
+      "T4": 7,
+      "Goal": 6
+    },
+    "T2": {
+      "Start": 5,
+      "T0": 7,
+      "T1": 11,
+      "T2": 0,
+      "T3": 6,
+      "T4": 10,
+      "Goal": 13
+    },
+    "T3": {
+      "Start": 11,
+      "T0": 11,
+      "T1": 13,
+      "T2": 6,
+      "T3": 0,
+      "T4": 8,
+      "Goal": 9
+    },
+    "T4": {
+      "Start": 15,
+      "T0": 9,
+      "T1": 7,
+      "T2": 10,
+      "T3": 8,
+      "T4": 0,
+      "Goal": 3
+    },
+    "Goal": {
+      "Start": 18,
+      "T0": 12,
+      "T1": 6,
+      "T2": 13,
+      "T3": 9,
+      "T4": 3,
+      "Goal": 0
+    }
+  },
+  "trap_counts_matrix": {
+    "Start": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 1,
+      "Goal": 0
+    },
+    "T0": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 1,
+      "Goal": 1
+    },
+    "T1": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 1,
+      "T3": 0,
+      "T4": 0,
+      "Goal": 0
+    },
+    "T2": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 1,
+      "Goal": 0
+    },
+    "T3": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 1,
+      "Goal": 0
+    },
+    "T4": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 0,
+      "Goal": 0
+    },
+    "Goal": {
+      "Start": 0,
+      "T0": 0,
+      "T1": 0,
+      "T2": 0,
+      "T3": 0,
+      "T4": 0,
+      "Goal": 0
+    }
+  }
+}

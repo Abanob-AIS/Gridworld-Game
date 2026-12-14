@@ -1,0 +1,59 @@
+{
+  "reference": 153.69,
+  "threshold": 0.9,
+  "target": 138.321,
+  "ql": [
+    {
+      "seed": 42,
+      "episode_reached": 2771,
+      "steps_reached": 162283
+    },
+    {
+      "seed": 123,
+      "episode_reached": 3687,
+      "steps_reached": 176527
+    },
+    {
+      "seed": 456,
+      "episode_reached": 3458,
+      "steps_reached": 169216
+    },
+    {
+      "seed": 789,
+      "episode_reached": 4092,
+      "steps_reached": 187244
+    },
+    {
+      "seed": 1024,
+      "episode_reached": 1610,
+      "steps_reached": 130307
+    }
+  ],
+  "rf": [
+    {
+      "seed": 42,
+      "episode_reached": null,
+      "steps_reached": null
+    },
+    {
+      "seed": 123,
+      "episode_reached": null,
+      "steps_reached": null
+    },
+    {
+      "seed": 456,
+      "episode_reached": null,
+      "steps_reached": null
+    },
+    {
+      "seed": 789,
+      "episode_reached": null,
+      "steps_reached": null
+    },
+    {
+      "seed": 1024,
+      "episode_reached": null,
+      "steps_reached": null
+    }
+  ]
+}

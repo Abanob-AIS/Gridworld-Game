@@ -1,0 +1,164 @@
+{
+  "vi": {
+    "iterations": 44,
+    "wall_time": 0.8102725000007922,
+    "final_delta": 9.711416453228594e-07,
+    "delta_at_10": 49.4894851294933,
+    "delta_at_20": 17.019114183163737,
+    "delta_at_30": 0.4701718577723284
+  },
+  "ql": [
+    {
+      "seed": 42,
+      "epsilon_min_episode": 4603,
+      "epsilon_at_1000": 0.3676954247709635,
+      "epsilon_at_2500": 0.08198238810784661,
+      "ma100": {
+        "500": 52.78,
+        "1000": 113.41,
+        "2500": 134.57,
+        "5000": 152.28
+      }
+    },
+    {
+      "seed": 123,
+      "epsilon_min_episode": 4603,
+      "epsilon_at_1000": 0.3676954247709635,
+      "epsilon_at_2500": 0.08198238810784661,
+      "ma100": {
+        "500": 51.72,
+        "1000": 113.41,
+        "2500": 136.0,
+        "5000": 138.32
+      }
+    },
+    {
+      "seed": 456,
+      "epsilon_min_episode": 4603,
+      "epsilon_at_1000": 0.3676954247709635,
+      "epsilon_at_2500": 0.08198238810784661,
+      "ma100": {
+        "500": 67.44,
+        "1000": 114.71,
+        "2500": 135.86,
+        "5000": 138.15
+      }
+    },
+    {
+      "seed": 789,
+      "epsilon_min_episode": 4603,
+      "epsilon_at_1000": 0.3676954247709635,
+      "epsilon_at_2500": 0.08198238810784661,
+      "ma100": {
+        "500": 43.65,
+        "1000": 118.66,
+        "2500": 135.61,
+        "5000": 137.98
+      }
+    },
+    {
+      "seed": 1024,
+      "epsilon_min_episode": 4603,
+      "epsilon_at_1000": 0.3676954247709635,
+      "epsilon_at_2500": 0.08198238810784661,
+      "ma100": {
+        "500": 53.22,
+        "1000": 114.88,
+        "2500": 148.2,
+        "5000": 152.34
+      }
+    }
+  ],
+  "rf": [
+    {
+      "seed": 42,
+      "n_updates": 500,
+      "ma100": {
+        "500": -0.95,
+        "1000": 73.13,
+        "2500": 112.98,
+        "5000": 119.24
+      },
+      "first_500_mean": -101.252,
+      "last_500_mean": 119.448,
+      "still_rising": true,
+      "last_100_mean": 119.24,
+      "prev_100_mean": 119.78,
+      "converging": true,
+      "entropy_tracking": "MISSING (not logged)",
+      "gradient_clip_tracking": "MISSING (not logged)"
+    },
+    {
+      "seed": 123,
+      "n_updates": 500,
+      "ma100": {
+        "500": -20.34,
+        "1000": 77.61,
+        "2500": 110.46,
+        "5000": 120.07
+      },
+      "first_500_mean": -116.052,
+      "last_500_mean": 119.368,
+      "still_rising": true,
+      "last_100_mean": 120.07,
+      "prev_100_mean": 119.43,
+      "converging": true,
+      "entropy_tracking": "MISSING (not logged)",
+      "gradient_clip_tracking": "MISSING (not logged)"
+    },
+    {
+      "seed": 456,
+      "n_updates": 500,
+      "ma100": {
+        "500": 31.39,
+        "1000": 77.07,
+        "2500": 114.41,
+        "5000": 120.84
+      },
+      "first_500_mean": -84.494,
+      "last_500_mean": 119.798,
+      "still_rising": true,
+      "last_100_mean": 120.84,
+      "prev_100_mean": 119.48,
+      "converging": true,
+      "entropy_tracking": "MISSING (not logged)",
+      "gradient_clip_tracking": "MISSING (not logged)"
+    },
+    {
+      "seed": 789,
+      "n_updates": 500,
+      "ma100": {
+        "500": 38.74,
+        "1000": 74.89,
+        "2500": 114.76,
+        "5000": 119.79
+      },
+      "first_500_mean": -59.02,
+      "last_500_mean": 119.596,
+      "still_rising": true,
+      "last_100_mean": 119.79,
+      "prev_100_mean": 119.96,
+      "converging": true,
+      "entropy_tracking": "MISSING (not logged)",
+      "gradient_clip_tracking": "MISSING (not logged)"
+    },
+    {
+      "seed": 1024,
+      "n_updates": 500,
+      "ma100": {
+        "500": 18.39,
+        "1000": 70.35,
+        "2500": 110.95,
+        "5000": 119.31
+      },
+      "first_500_mean": -94.056,
+      "last_500_mean": 120.032,
+      "still_rising": true,
+      "last_100_mean": 119.31,
+      "prev_100_mean": 121.35,
+      "converging": false,
+      "entropy_tracking": "MISSING (not logged)",
+      "gradient_clip_tracking": "MISSING (not logged)"
+    }
+  ]
+}

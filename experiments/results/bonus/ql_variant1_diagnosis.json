@@ -1,0 +1,1066 @@
+{
+  "question": "Is the low Q-Learning success rate under variant 1 a bug or a legitimate distribution-shift outcome?",
+  "protocol": {
+    "variant": "variant1_start",
+    "start_positions": [
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "episodes_per_start": 100,
+    "action_selection": "greedy, viewed as argmax without tie tolerance (diagnostic)",
+    "env": "stochastic (slip_prob=0.10), 200-step limit"
+  },
+  "per_policy": {
+    "42": {
+      "learned_states": 1360,
+      "learned_state_fraction": 0.425,
+      "start_states": [
+        {
+          "state": 2240,
+          "q_values": [
+            -0.34390000000000004,
+            -0.34390000000000004,
+            -0.19990000000000002,
+            -0.1
+          ],
+          "max_abs_q": 0.34390000000000004,
+          "all_zero": false,
+          "greedy_action": 3,
+          "greedy_action_name": "RIGHT",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2272,
+          "q_values": [
+            -0.1,
+            0.0,
+            -0.19,
+            -0.1
+          ],
+          "max_abs_q": 0.19,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -180.33,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2304,
+          "q_values": [
+            -0.271,
+            -0.271,
+            -0.19,
+            -2.85
+          ],
+          "max_abs_q": 2.85,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -177.04,
+          "success_rate": 0.01,
+          "mean_steps": 198.28,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2560,
+          "q_values": [
+            -0.35281000000000007,
+            0.0,
+            -0.34390000000000004,
+            0.0
+          ],
+          "max_abs_q": 0.35281000000000007,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -180.05,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 9.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2624,
+          "q_values": [
+            -0.19990000000000002,
+            -0.1,
+            1.6028799290000002,
+            -0.19
+          ],
+          "max_abs_q": 1.6028799290000002,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -180.33,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2880,
+          "q_values": [
+            -0.1,
+            -0.1,
+            -0.28090000000000004,
+            0.008000000000000007
+          ],
+          "max_abs_q": 0.28090000000000004,
+          "all_zero": false,
+          "greedy_action": 3,
+          "greedy_action_name": "RIGHT",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2912,
+          "q_values": [
+            3.8,
+            0.098,
+            -0.1099,
+            -0.1
+          ],
+          "max_abs_q": 3.8,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.33,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2944,
+          "q_values": [
+            -0.19990000000000002,
+            -0.34390000000000004,
+            0.008000000000000007,
+            -0.271
+          ],
+          "max_abs_q": 0.34390000000000004,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 9.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        }
+      ],
+      "n_start_states_all_zero": 0,
+      "success_rate_overall": 0.00125,
+      "mean_return_overall": -179.805,
+      "success_all_zero_starts": null,
+      "success_visited_starts": 0.00125,
+      "greedy_actions_from_all_zero_starts": [],
+      "median_distinct_cells": 8.0
+    },
+    "123": {
+      "learned_states": 1443,
+      "learned_state_fraction": 0.4509375,
+      "start_states": [
+        {
+          "state": 2240,
+          "q_values": [
+            -0.46855900000000006,
+            0.10421989999999998,
+            0.0,
+            -0.1
+          ],
+          "max_abs_q": 0.46855900000000006,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2272,
+          "q_values": [
+            -0.271,
+            0.0,
+            -0.271,
+            -0.19
+          ],
+          "max_abs_q": 0.271,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -174.15,
+          "success_rate": 0.02,
+          "mean_steps": 196.47,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2304,
+          "q_values": [
+            0.13694589999389545,
+            -0.1,
+            -0.34390000000000004,
+            -1.2523004322160538
+          ],
+          "max_abs_q": 1.2523004322160538,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": 130.53,
+          "success_rate": 0.97,
+          "mean_steps": 28.76,
+          "median_distinct_cells": 19.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2560,
+          "q_values": [
+            -0.1,
+            -0.1,
+            -0.1,
+            5.40119
+          ],
+          "max_abs_q": 5.40119,
+          "all_zero": false,
+          "greedy_action": 3,
+          "greedy_action_name": "RIGHT",
+          "episodes": 100,
+          "mean_return": -180.54,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2624,
+          "q_values": [
+            -0.1,
+            1.8919028000000004,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 1.8919028000000004,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -176.91,
+          "success_rate": 0.01,
+          "mean_steps": 198.22,
+          "median_distinct_cells": 9.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2880,
+          "q_values": [
+            0.008000000000000007,
+            0.0,
+            -0.19,
+            0.0
+          ],
+          "max_abs_q": 0.19,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2912,
+          "q_values": [
+            1.7,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 1.7,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.54,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        },
+        {
+          "state": 2944,
+          "q_values": [
+            -0.19,
+            -0.270208,
+            0.008000000000000007,
+            -0.19
+          ],
+          "max_abs_q": 0.270208,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            7,
+            1
+          ]
+        }
+      ],
+      "n_start_states_all_zero": 0,
+      "success_rate_overall": 0.125,
+      "mean_return_overall": -140.24624999999997,
+      "success_all_zero_starts": null,
+      "success_visited_starts": 0.125,
+      "greedy_actions_from_all_zero_starts": [],
+      "median_distinct_cells": 7.0
+    },
+    "456": {
+      "learned_states": 1415,
+      "learned_state_fraction": 0.4421875,
+      "start_states": [
+        {
+          "state": 2240,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2272,
+          "q_values": [
+            0.0,
+            3.7901,
+            0.0,
+            1.9100000000000001
+          ],
+          "max_abs_q": 3.7901,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -180.47,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2304,
+          "q_values": [
+            -0.17970167863770053,
+            -0.19,
+            0.097181,
+            -5.185328999999999
+          ],
+          "max_abs_q": 5.185328999999999,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -171.01,
+          "success_rate": 0.03,
+          "mean_steps": 194.69,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2560,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2624,
+          "q_values": [
+            -0.19990000000000002,
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "max_abs_q": 0.19990000000000002,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -146.87,
+          "success_rate": 0.13,
+          "mean_steps": 182.61,
+          "median_distinct_cells": 9.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2880,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.12,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2912,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -180.47,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        },
+        {
+          "state": 2944,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -152.41,
+          "success_rate": 0.11,
+          "mean_steps": 185.99,
+          "median_distinct_cells": 9.0,
+          "modal_final_position": [
+            8,
+            0
+          ]
+        }
+      ],
+      "n_start_states_all_zero": 5,
+      "success_rate_overall": 0.03375,
+      "mean_return_overall": -171.44875000000002,
+      "success_all_zero_starts": 0.022,
+      "success_visited_starts": 0.05333333333333334,
+      "greedy_actions_from_all_zero_starts": [
+        "UP"
+      ],
+      "median_distinct_cells": 7.0
+    },
+    "789": {
+      "learned_states": 1574,
+      "learned_state_fraction": 0.491875,
+      "start_states": [
+        {
+          "state": 2240,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -1.5,
+          "success_rate": 0.74,
+          "mean_steps": 129.86,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2272,
+          "q_values": [
+            0.0,
+            5.32248754846942,
+            0.0,
+            -0.099208
+          ],
+          "max_abs_q": 5.32248754846942,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": 26.31,
+          "success_rate": 0.79,
+          "mean_steps": 110.04,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2304,
+          "q_values": [
+            0.11800742509812764,
+            1.9922530192031664,
+            -1.0064971,
+            -1.5
+          ],
+          "max_abs_q": 1.9922530192031664,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": 34.05,
+          "success_rate": 0.83,
+          "mean_steps": 106.34,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2560,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -1.5,
+          "success_rate": 0.74,
+          "mean_steps": 129.86,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2624,
+          "q_values": [
+            -0.197227,
+            -0.38041984,
+            9.080225982353026,
+            1.5041637477435854
+          ],
+          "max_abs_q": 9.080225982353026,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": 24.72,
+          "success_rate": 0.78,
+          "mean_steps": 110.2,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2880,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -2.52,
+          "success_rate": 0.74,
+          "mean_steps": 130.88,
+          "median_distinct_cells": 21.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2912,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": 23.42,
+          "success_rate": 0.78,
+          "mean_steps": 111.71,
+          "median_distinct_cells": 21.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2944,
+          "q_values": [
+            0.19268000000000002,
+            -0.1,
+            0.0,
+            -0.1
+          ],
+          "max_abs_q": 0.19268000000000002,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": 37.05,
+          "success_rate": 0.84,
+          "mean_steps": 104.84,
+          "median_distinct_cells": 20.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        }
+      ],
+      "n_start_states_all_zero": 4,
+      "success_rate_overall": 0.78,
+      "mean_return_overall": 17.50375,
+      "success_all_zero_starts": 0.75,
+      "success_visited_starts": 0.81,
+      "greedy_actions_from_all_zero_starts": [
+        "UP"
+      ],
+      "median_distinct_cells": 20.0
+    },
+    "1024": {
+      "learned_states": 1452,
+      "learned_state_fraction": 0.45375,
+      "start_states": [
+        {
+          "state": 2240,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -176.91,
+          "success_rate": 0.01,
+          "mean_steps": 198.85,
+          "median_distinct_cells": 6.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2272,
+          "q_values": [
+            -0.1,
+            2.0,
+            0.0,
+            -0.1
+          ],
+          "max_abs_q": 2.0,
+          "all_zero": false,
+          "greedy_action": 1,
+          "greedy_action_name": "DOWN",
+          "episodes": 100,
+          "mean_return": -191.25,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 6.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2304,
+          "q_values": [
+            -0.1,
+            -0.271,
+            -0.19,
+            0.0
+          ],
+          "max_abs_q": 0.271,
+          "all_zero": false,
+          "greedy_action": 3,
+          "greedy_action_name": "RIGHT",
+          "episodes": 100,
+          "mean_return": -300.61,
+          "success_rate": 0.47,
+          "mean_steps": 138.85,
+          "median_distinct_cells": 24.0,
+          "modal_final_position": [
+            9,
+            9
+          ]
+        },
+        {
+          "state": 2560,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_q": 0.0,
+          "all_zero": true,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -176.91,
+          "success_rate": 0.01,
+          "mean_steps": 198.85,
+          "median_distinct_cells": 6.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2624,
+          "q_values": [
+            -0.1,
+            -0.1,
+            1.9901,
+            -0.1
+          ],
+          "max_abs_q": 1.9901,
+          "all_zero": false,
+          "greedy_action": 2,
+          "greedy_action_name": "LEFT",
+          "episodes": 100,
+          "mean_return": -195.45,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 7.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2880,
+          "q_values": [
+            0.0,
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "max_abs_q": 0.1,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -176.91,
+          "success_rate": 0.01,
+          "mean_steps": 198.85,
+          "median_distinct_cells": 6.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2912,
+          "q_values": [
+            2.0,
+            -0.1,
+            -0.1,
+            0.0
+          ],
+          "max_abs_q": 2.0,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -179.35,
+          "success_rate": 0.0,
+          "mean_steps": 200.0,
+          "median_distinct_cells": 6.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        },
+        {
+          "state": 2944,
+          "q_values": [
+            0.0,
+            -0.19,
+            -0.1,
+            0.0
+          ],
+          "max_abs_q": 0.19,
+          "all_zero": false,
+          "greedy_action": 0,
+          "greedy_action_name": "UP",
+          "episodes": 100,
+          "mean_return": -191.86,
+          "success_rate": 0.04,
+          "mean_steps": 196.53,
+          "median_distinct_cells": 8.0,
+          "modal_final_position": [
+            9,
+            0
+          ]
+        }
+      ],
+      "n_start_states_all_zero": 2,
+      "success_rate_overall": 0.0675,
+      "mean_return_overall": -198.65625,
+      "success_all_zero_starts": 0.01,
+      "success_visited_starts": 0.08666666666666667,
+      "greedy_actions_from_all_zero_starts": [
+        "UP"
+      ],
+      "median_distinct_cells": 6.0
+    }
+  },
+  "vi_reference": {
+    "note": "VI is defined for every state; no start state is unseen.",
+    "start_states": [
+      {
+        "start": [
+          7,
+          0
+        ],
+        "policy_defined": true,
+        "value": 131.95229351668934
+      },
+      {
+        "start": [
+          7,
+          1
+        ],
+        "policy_defined": true,
+        "value": 134.40572098798606
+      },
+      {
+        "start": [
+          7,
+          2
+        ],
+        "policy_defined": true,
+        "value": 131.43303858203046
+      },
+      {
+        "start": [
+          8,
+          0
+        ],
+        "policy_defined": true,
+        "value": 134.4189062443216
+      },
+      {
+        "start": [
+          8,
+          2
+        ],
+        "policy_defined": true,
+        "value": 134.32545307844865
+      },
+      {
+        "start": [
+          9,
+          0
+        ],
+        "policy_defined": true,
+        "value": 131.9525909554058
+      },
+      {
+        "start": [
+          9,
+          1
+        ],
+        "policy_defined": true,
+        "value": 134.41714383353013
+      },
+      {
+        "start": [
+          9,
+          2
+        ],
+        "policy_defined": true,
+        "value": 131.88284741018055
+      }
+    ]
+  },
+  "conclusion": "The collapse is not a code bug. Two mechanisms, both legitimate distribution-shift effects, explain the failures. (i) Start states that were never reached during training keep an all-zero Q-row, so every action ties and the lowest-index tie-break (UP) sends the agent into a dead end until the 200-step limit. (ii) Even start states that were visited have greedy actions learned on a route that came from (0,0); followed from the south-west those actions can form a closed loop instead of an escape route. Cells whose successor lies on the trained route still reach the goal, so the success rate is not exactly zero. Value Iteration cannot fail in this way because its policy is defined for all 3,200 states."
+}

@@ -1,0 +1,208 @@
+{
+  "vi": {
+    "mean_return": 153.69,
+    "std_return": 4.160997476567368,
+    "success_rate": 1.0,
+    "mean_length": 31.996,
+    "mean_treasures": 4.05,
+    "mean_traps": 0.026,
+    "timeout_fraction": 0.0,
+    "per_seed_means": [
+      153.38,
+      153.72,
+      153.39,
+      154.21,
+      153.75
+    ],
+    "std_across_seeds": 0.30364452901378586,
+    "pooled_std": 4.160997476567368,
+    "n_episodes": 500,
+    "n_policies": 1
+  },
+  "ql": {
+    "grand_mean": 143.718,
+    "per_policy": [
+      {
+        "seed": 42,
+        "mean_return": 152.004,
+        "std_return": 5.408880105899927,
+        "success_rate": 1.0,
+        "mean_length": 31.47,
+        "mean_treasures": 3.946,
+        "mean_traps": 0.028,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 123,
+        "mean_return": 138.44,
+        "std_return": 4.271580503747998,
+        "success_rate": 1.0,
+        "mean_length": 24.888,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.048,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 456,
+        "mean_return": 138.134,
+        "std_return": 4.7870705029276515,
+        "success_rate": 1.0,
+        "mean_length": 24.816,
+        "mean_treasures": 2.982,
+        "mean_traps": 0.048,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 789,
+        "mean_return": 137.996,
+        "std_return": 5.1598434084766565,
+        "success_rate": 1.0,
+        "mean_length": 24.856,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.082,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 1024,
+        "mean_return": 152.016,
+        "std_return": 5.552994147304677,
+        "success_rate": 1.0,
+        "mean_length": 31.43,
+        "mean_treasures": 3.946,
+        "mean_traps": 0.03,
+        "timeout_fraction": 0.0
+      }
+    ],
+    "std_across_policies": 6.7719158884321615,
+    "pooled_per_episode_std": 8.451891859222998,
+    "n_episodes_total": 2500,
+    "n_policies": 5
+  },
+  "rf_greedy": {
+    "grand_mean": 119.7384,
+    "per_policy": [
+      {
+        "seed": 42,
+        "mean_return": 119.626,
+        "std_return": 9.971666059390477,
+        "success_rate": 1.0,
+        "mean_length": 20.77,
+        "mean_treasures": 1.896,
+        "mean_traps": 0.03,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 123,
+        "mean_return": 120.406,
+        "std_return": 7.192020856476989,
+        "success_rate": 1.0,
+        "mean_length": 20.074,
+        "mean_treasures": 1.9,
+        "mean_traps": 0.03,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 456,
+        "mean_return": 119.99,
+        "std_return": 9.059023126143348,
+        "success_rate": 1.0,
+        "mean_length": 20.714,
+        "mean_treasures": 1.908,
+        "mean_traps": 0.026,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 789,
+        "mean_return": 119.134,
+        "std_return": 13.606323676879072,
+        "success_rate": 1.0,
+        "mean_length": 21.766,
+        "mean_treasures": 1.92,
+        "mean_traps": 0.03,
+        "timeout_fraction": 0.0
+      },
+      {
+        "seed": 1024,
+        "mean_return": 119.536,
+        "std_return": 10.139068201762921,
+        "success_rate": 1.0,
+        "mean_length": 20.986,
+        "mean_treasures": 1.902,
+        "mean_traps": 0.03,
+        "timeout_fraction": 0.0
+      }
+    ],
+    "std_across_policies": 0.43078792926450554,
+    "pooled_per_episode_std": 10.218471776151265,
+    "n_episodes_total": 2500,
+    "n_policies": 5
+  },
+  "rf_sampled": {
+    "grand_mean": 119.826,
+    "per_policy": [
+      {
+        "seed": 42,
+        "mean_return": 119.016,
+        "std_return": 9.121608630060818,
+        "success_rate": 1.0,
+        "mean_length": 20.68,
+        "mean_treasures": 1.872
+      },
+      {
+        "seed": 123,
+        "mean_return": 120.152,
+        "std_return": 7.185881713471215,
+        "success_rate": 1.0,
+        "mean_length": 20.496,
+        "mean_treasures": 1.912
+      },
+      {
+        "seed": 456,
+        "mean_return": 120.126,
+        "std_return": 7.5708733974357285,
+        "success_rate": 1.0,
+        "mean_length": 20.564,
+        "mean_treasures": 1.91
+      },
+      {
+        "seed": 789,
+        "mean_return": 120.062,
+        "std_return": 7.71272688483133,
+        "success_rate": 1.0,
+        "mean_length": 20.6,
+        "mean_treasures": 1.91
+      },
+      {
+        "seed": 1024,
+        "mean_return": 119.774,
+        "std_return": 8.187730088370035,
+        "success_rate": 1.0,
+        "mean_length": 20.566,
+        "mean_treasures": 1.9
+      }
+    ],
+    "std_across_policies": 0.42679643859807304,
+    "pooled_per_episode_std": 7.994931144168785,
+    "n_episodes_total": 2500,
+    "n_policies": 5
+  },
+  "welch_ttest_ql_vs_vi": {
+    "ql_values": [
+      152.004,
+      138.44,
+      138.134,
+      137.996,
+      152.016
+    ],
+    "vi_values": [
+      153.38,
+      153.72,
+      153.39,
+      154.21,
+      153.75
+    ],
+    "t_statistic": -2.9421483714231225,
+    "p_value": 0.042089273887259124,
+    "significant_at_005": "True"
+  }
+}

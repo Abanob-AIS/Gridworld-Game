@@ -1,0 +1,120 @@
+number,location,value,source_file,source_key
+VI mean return,report §5.2 Table 5,153.69,experiments/results/evaluation_results.json,ValueIteration.mean_return
+VI pooled per-episode std,report §5.2 Table 5,4.16,experiments/results/evaluation_results.json,ValueIteration.pooled_std_return
+VI std across eval blocks,report §5.2 Table 5,0.30,experiments/results/evaluation_results.json,ValueIteration.std_across_blocks
+VI mean steps,report §5.2 Table 5,32.0,experiments/results/evaluation_results.json,ValueIteration.mean_length
+VI mean treasures,report §5.2 Table 5,4.05,experiments/results/evaluation_results.json,ValueIteration.mean_treasures
+VI success rate,report §5.2 Table 5,100%,experiments/results/evaluation_results.json,ValueIteration.success_rate
+VI training time,report §5.2 Table 5,0.81s,experiments/results/training_summaries.json,vi.wall_time_s
+VI iterations (stochastic),report §5.5,44,experiments/results/training_summaries.json,vi.iterations
+VI final delta,report §5.5,9.71e-7,experiments/results/training_summaries.json,vi.final_delta
+VI iterations (deterministic),report §5.8,27,experiments/results/vi_sanity.json,vi_iterations
+VI V(start),report §5.8,125.64,experiments/results/vi_sanity.json,v_start
+VI sanity return,report §5.8,157.0,experiments/results/vi_sanity.json,total_return
+VI sanity steps,report §5.8,28,experiments/results/vi_sanity.json,steps
+VI sanity treasures,report §5.8,4,experiments/results/vi_sanity.json,treasures_collected
+QL grand mean,report §5.2 Table 5,143.72,experiments/results/evaluation_results.json,QLearning.mean_return (validated = mean of per_policy_means)
+QL std across policies (sample, n=5),report §5.2 Table 5,7.57,experiments/official_bonus/results/official_bonus_statistics.json,original.ql.between_seed_sd
+QL seed 42 return,report §5.3 Table 6,152.00,experiments/results/evaluation_results.json,QLearning.per_policy_means[0]
+QL seed 123 return,report §5.3 Table 6,138.44,experiments/results/evaluation_results.json,QLearning.per_policy_means[1]
+QL seed 456 return,report §5.3 Table 6,138.13,experiments/results/evaluation_results.json,QLearning.per_policy_means[2]
+QL seed 789 return,report §5.3 Table 6,138.00,experiments/results/evaluation_results.json,QLearning.per_policy_means[3]
+QL seed 1024 return,report §5.3 Table 6,152.02,experiments/results/evaluation_results.json,QLearning.per_policy_means[4]
+QL best alpha,report §5.10 Table 9,0.1,experiments/results/tuning_results.json,ql_best.alpha
+QL val mean,report §5.10 Table 9,143.1,experiments/results/tuning_results.json,ql_best.val_mean_return
+QL epsilon min episode,report §5.3,4603,computed: 1.0*0.999^4602=0.01003
+RF grand mean (greedy),report §5.2 Table 5,119.74,experiments/results/evaluation_results.json,REINFORCE.mean_return (validated = mean of per_policy_means)
+RF std across policies (sample, n=5),report §5.2 Table 5,0.48,experiments/official_bonus/results/official_bonus_statistics.json,original.rf.between_seed_sd
+RF seed 42 return,report §5.3 Table 6,119.63,experiments/results/evaluation_results.json,REINFORCE.per_policy_means[0]
+RF seed 123 return,report §5.3 Table 6,120.41,experiments/results/evaluation_results.json,REINFORCE.per_policy_means[1]
+RF seed 456 return,report §5.3 Table 6,119.99,experiments/results/evaluation_results.json,REINFORCE.per_policy_means[2]
+RF seed 789 return,report §5.3 Table 6,119.13,experiments/results/evaluation_results.json,REINFORCE.per_policy_means[3]
+RF seed 1024 return,report §5.3 Table 6,119.54,experiments/results/evaluation_results.json,REINFORCE.per_policy_means[4]
+RF best config,report §5.10 Table 9,C2 (β=0.01),experiments/results/tuning_results.json,rf_best.label
+RF val mean,report §5.10 Table 9,119.624,experiments/results/tuning_results.json,rf_best.val_mean_return
+RF C1 val mean,report §5.10 Table 9,119.611,experiments/results/tuning_results.json,rf.rf_tune_C1.val_mean_return
+RF C3 val mean,report §5.10 Table 9,119.582,experiments/results/tuning_results.json,rf.rf_tune_C3.val_mean_return
+RF tuning margin,report §5.10 Table 9,0.013,computed: 119.624-119.611
+QL vs VI t-stat,report §5.4 Table 7,-2.95,experiments/results/final/statistics.json,ql_vs_vi.one_sample_ttest.t
+QL vs VI p-value,report §5.4 Table 7,0.042,experiments/results/final/statistics.json,ql_vs_vi.one_sample_ttest.p
+QL bootstrap CI low,report §5.4 Table 7,138.14,experiments/results/final/statistics.json,ql_vs_vi.bootstrap_ci_95[0]
+QL bootstrap CI high,report §5.4 Table 7,149.30,experiments/results/final/statistics.json,ql_vs_vi.bootstrap_ci_95[1]
+RF vs VI t-stat,report §5.4 Table 7,-157.6,experiments/results/final/statistics.json,rf_onehot_vs_vi.one_sample_ttest.t
+RF onehot vs compact t-stat,report §5.9 Table 8,3.20,experiments/results/final/statistics.json,rf_onehot_vs_compact.welch_ttest.t
+RF onehot vs compact p-value,report §5.9 Table 8,0.033,experiments/results/final/statistics.json,rf_onehot_vs_compact.welch_ttest.p
+Compact grand mean,report §5.9 Table 8,23.13,experiments/results/final/ablation_compact.json,evaluation.greedy.grand_mean
+Compact std across policies,report §5.9 Table 8,60.42,experiments/results/final/ablation_compact.json,evaluation.greedy.std_across_policies
+Best undiscounted return,report §5.8,168,experiments/results/final/optimality_check.json,best_undiscounted_global.return
+Best discounted return,report §5.8,125.64,experiments/results/final/optimality_check.json,best_discounted_global.return
+T3 marginal discounted,report §5.8,-0.65,experiments/results/final/optimality_check.json,t3_marginal.discounted
+T3 marginal undiscounted,report §5.8,11,experiments/results/final/optimality_check.json,t3_marginal.undiscounted
+Official timed-out episodes,report §7,2226,experiments/official_bonus/results/official_bonus_statistics.json,sum(n_episodes*(1-success_rate))
+Gradient max rel error,report §3.3,6.80e-08,analysis_scripts/check_grad_error.py output
+RF entropy start,report §5.5 Figure 13,1.386,experiments/results/final/rf_instrumented/instrumented_results.json,seed_42.entropy_at_updates.1
+RF entropy end (range),report §5.5 Figure 13,0.20-0.27,experiments/results/final/rf_instrumented/instrumented_results.json,seed_*.entropy_at_updates.500
+RF gradient clips,report §5.5 Figure 13,0%,experiments/results/final/rf_instrumented/instrumented_results.json,seed_*.frac_clipped
+RF max grad norm,report §5.5 Figure 13,0.50,experiments/results/final/rf_instrumented/instrumented_results.json,seed_1024.pre_clip_norm_max
+QL northern det return,report §5.3,157.0,experiments/results/final/ql_bimodality.json,seed_42.greedy_det_return
+QL southern det return,report §5.3,142.0,experiments/results/final/ql_bimodality.json,seed_123.greedy_det_return
+QL northern treasures,report §5.3,"{T0,T1,T2,T4}",experiments/results/final/ql_bimodality.json,seed_42.greedy_det_treasure_set
+QL southern treasures,report §5.3,"{T2,T3,T4}",experiments/results/final/ql_bimodality.json,seed_123.greedy_det_treasure_set
+Map BFS start-goal,report §2.3,18,experiments/results/validate_map.json
+Sample eff threshold,report §5.5,138.32,computed: 0.9 * 153.69
+Sample eff QL median episode,report §5.5,3458,experiments/results/audit/sample_efficiency.csv
+Tests passed,report §4.2,160,pytest run
+Bonus VI original mean,report §6.3 Table 17,153.69,experiments/results/bonus/robustness_results.json,conditions.original.methods.vi.mean_return
+Bonus QL original mean,report §6.3 Table 17,143.72,experiments/results/bonus/robustness_results.json,conditions.original.methods.ql.mean_return
+Bonus RF original mean,report §6.3 Table 17,119.74,experiments/results/bonus/robustness_results.json,conditions.original.methods.rf.mean_return
+Bonus V1 VI mean,report §6.3 Table 17,170.70,experiments/results/bonus/robustness_results.json,conditions.variant1_start.methods.vi.mean_return
+Bonus V1 QL mean,report §6.3 Table 17,-131.33,experiments/results/bonus/robustness_results.json,conditions.variant1_start.methods.ql.mean_return
+Bonus V1 RF mean,report §6.3 Table 17,31.46,experiments/results/bonus/robustness_results.json,conditions.variant1_start.methods.rf.mean_return
+Bonus V2 VI mean,report §6.3 Table 17,142.38,experiments/results/bonus/robustness_results.json,conditions.variant2_transition.methods.vi.mean_return
+Bonus V2 QL mean,report §6.3 Table 17,132.32,experiments/results/bonus/robustness_results.json,conditions.variant2_transition.methods.ql.mean_return
+Bonus V2 RF mean,report §6.3 Table 17,109.33,experiments/results/bonus/robustness_results.json,conditions.variant2_transition.methods.rf.mean_return
+Bonus V3 VI mean,report §6.3 Table 17,65.63,experiments/results/bonus/robustness_results.json,conditions.variant3_reward.methods.vi.mean_return
+Bonus V3 QL mean,report §6.3 Table 17,69.32,experiments/results/bonus/robustness_results.json,conditions.variant3_reward.methods.ql.mean_return
+Bonus V3 RF mean,report §6.3 Table 17,72.79,experiments/results/bonus/robustness_results.json,conditions.variant3_reward.methods.rf.mean_return
+Bonus V1 QL success,report §6.3 Table 17,22.1%,experiments/results/bonus/robustness_results.json,conditions.variant1_start.methods.ql.success_rate
+Bonus V1 RF success,report §6.3 Table 17,88.9%,experiments/results/bonus/robustness_results.json,conditions.variant1_start.methods.rf.success_rate
+Bonus worst-case retention VI,report §6.4 Table 18,0.427,experiments/results/bonus/analysis.json,most_robust.worst_case_retention.vi
+Bonus worst-case retention QL,report §6.4 Table 18,-0.914,experiments/results/bonus/analysis.json,most_robust.worst_case_retention.ql
+Bonus worst-case retention RF,report §6.4 Table 18,0.263,experiments/results/bonus/analysis.json,most_robust.worst_case_retention.rf
+Bonus shortest path return (original),report §6.6,83,experiments/results/bonus/analysis.json,reward_arithmetic.shortest_path_return_original
+Bonus shortest path return (V3),report §6.6,66,experiments/results/bonus/analysis.json,reward_arithmetic.shortest_path_return_variant3
+Bonus detour marginal (original),report §6.6,+30,experiments/results/bonus/analysis.json,reward_arithmetic.detour_marginal_original
+Bonus detour marginal (V3),report §6.6,-10,experiments/results/bonus/analysis.json,reward_arithmetic.detour_marginal_variant3
+Bonus QL V1 failure cases,report §6.6 text,10,experiments/results/bonus/analysis.json,failure_loop_stats[0].n_cases
+Bonus QL V1 median distinct cells,report §6.6 text,7,experiments/results/bonus/analysis.json,failure_loop_stats[0].median_distinct_cells
+Bonus RF V1 max single-cell share,report §6.6 text,0.925,experiments/results/bonus/analysis.json,failure_loop_stats[1].max_share_single_cell
+Bonus V3b VI mean,report §6.3 Table 17,92.94,experiments/results/bonus/robustness_results.json,conditions.variant3b_treasure_only.methods.vi.mean_return
+Bonus V3b QL mean,report §6.3 Table 17,93.10,experiments/results/bonus/robustness_results.json,conditions.variant3b_treasure_only.methods.ql.mean_return
+Bonus V3b RF mean,report §6.3 Table 17,91.16,experiments/results/bonus/robustness_results.json,conditions.variant3b_treasure_only.methods.rf.mean_return
+Bonus V3b VI retention,report §6.5,0.605,experiments/results/bonus/analysis.json,retention.variant3b_treasure_only.vi
+Bonus V3b QL retention,report §6.5,0.648,experiments/results/bonus/analysis.json,retention.variant3b_treasure_only.ql
+Bonus V3b RF retention,report §6.5,0.761,experiments/results/bonus/analysis.json,retention.variant3b_treasure_only.rf
+Bonus total episodes,report §6.2,27500,5 conditions x 11 policies x 500 episodes
+QL V1 diagnosis learned states (min-max),report §6.6,1360-1574,experiments/results/bonus/ql_variant1_diagnosis.json,per_policy.*.learned_states
+QL V1 success per start (seed 42),report §6.6,0.1%,experiments/results/bonus/ql_variant1_diagnosis.json,per_policy.42.success_rate_overall
+QL V1 success per start (seed 789),report §6.6,78.0%,experiments/results/bonus/ql_variant1_diagnosis.json,per_policy.789.success_rate_overall
+VI tied states (sigma=0),report §5.1,1024,computed: ties out of 2656 non-terminal states
+Evaluation aggregation check,report §5.1,true,experiments/results/evaluation_results.json,*.checks.mean_return_equals_mean_of_per_policy_means
+Demo VI return,report §5.6 Figure 14,154.0,results/demo/demo_summary.json,demos[0].total_return
+Demo QL return,report §5.6 Figure 14,155.0,results/demo/demo_summary.json,demos[1].total_return
+Demo RF return,report §5.6 Figure 14,124.0,results/demo/demo_summary.json,demos[2].total_return
+QL alpha sensitivity 0.05,report §5.11 Table 10,138.76,experiments/results/final/sensitivity.json,alpha.0.05.mean
+QL alpha sensitivity 0.10,report §5.11 Table 10,143.06,experiments/results/final/sensitivity.json,alpha.0.1.mean
+QL alpha sensitivity 0.20,report §5.11 Table 10,138.83,experiments/results/final/sensitivity.json,alpha.0.2.mean
+QL epsilon-decay sensitivity 0.99,report §5.11 Table 10,138.56,experiments/results/final/sensitivity.json,epsilon_decay.0.99.mean
+QL epsilon-decay sensitivity 0.999,report §5.11 Table 10,143.06,experiments/results/final/sensitivity.json,epsilon_decay.0.999.mean
+QL epsilon-decay sensitivity 0.9999,report §5.11 Table 10,138.76,experiments/results/final/sensitivity.json,epsilon_decay.0.9999.mean
+REINFORCE lr sensitivity 5e-4,report §5.11 Table 10,118.17,experiments/results/final/sensitivity.json,rf_lr.0.0005.mean
+REINFORCE lr sensitivity 1e-3,report §5.11 Table 10,119.63,experiments/results/final/sensitivity.json,rf_lr.0.001.mean
+REINFORCE lr sensitivity 2e-3,report §5.11 Table 10,119.95,experiments/results/final/sensitivity.json,rf_lr.0.002.mean
+Visitation V1 QL success,report §5.12 Table 11,0.216,experiments/results/final/visitation.json,variant1_start.ql.success_rate
+Visitation V1 QL full-state coverage,report §5.12 Table 11,0.08,experiments/results/final/visitation.json,variant1_start.ql.state_coverage
+Visitation V1 RF success,report §5.12 Table 11,0.892,experiments/results/final/visitation.json,variant1_start.rf.success_rate
+Actor-Critic mean return,report §5.15 Table 13,134.88,experiments/results/final/actor_critic.json,actor_critic.mean_return
+Actor-Critic std across policies,report §5.15 Table 13,0.09,experiments/results/final/actor_critic.json,actor_critic.std_across_policies
+Actor-Critic success rate,report §5.15 Table 13,1.0,experiments/results/final/actor_critic.json,actor_critic.success_rate
+Optimistic QL original mean,report §5.14 Table 12,-149.24,experiments/results/final/improved_qlearning.json,original.extension.mean_return
+Optimistic QL V1 success,report §5.14 Table 12,0.004,experiments/results/final/improved_qlearning.json,variant1.extension.mean_success

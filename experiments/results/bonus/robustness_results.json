@@ -1,0 +1,1291 @@
+{
+  "protocol": {
+    "eval_seeds": [
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "episodes_per_eval_seed": 100,
+    "episodes_per_policy": 500,
+    "episode_limit_max_steps": 200,
+    "success_definition": "goal cell reached within max_steps",
+    "action_selection": "greedy / deterministic (frozen policy)",
+    "gamma": 0.99,
+    "training_seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "policy_seeds": {
+      "vi": [
+        0
+      ],
+      "ql": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "rf": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ]
+    },
+    "checkpoints": "experiments/checkpoints",
+    "note": "No training, fine-tuning, re-planning or hyper-parameter selection was performed on any variant."
+  },
+  "conditions": {
+    "original": {
+      "spec": {
+        "key": "original",
+        "label": "Original",
+        "factor": "none",
+        "description": "Training environment: start (0,0), SLIP_PROB=0.10, rewards goal +100 / treasure +20 / trap -15 / step -1.",
+        "slip_prob": 0.1,
+        "start_positions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "n_start_positions": 1,
+        "rewards": {
+          "goal": 100.0,
+          "treasure": 20.0,
+          "trap": -15.0,
+          "step": -1.0
+        },
+        "max_steps": 200
+      },
+      "methods": {
+        "vi": {
+          "condition": "original",
+          "method": "vi",
+          "method_label": "Value Iteration",
+          "n_policies": 1,
+          "n_episodes": 500,
+          "mean_return": 153.69,
+          "std_return": 4.160997476567368,
+          "sem_return": 0.18627182929465624,
+          "ci95_return": 0.42145860627113474,
+          "std_across_blocks": 0.3394849039353662,
+          "block_kind": "evaluation seed block (deterministic planner)",
+          "block_means": [
+            153.38,
+            153.72,
+            153.39,
+            154.21,
+            153.75
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 31.996,
+          "std_steps": 3.5883121380392757,
+          "mean_treasures": 4.05,
+          "mean_traps": 0.026,
+          "per_policy": {
+            "0": {
+              "mean_return": 153.69,
+              "std_return": 4.160997476567368,
+              "success_rate": 1.0,
+              "mean_steps": 31.996,
+              "mean_treasures": 4.05,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "rank_return": 1
+        },
+        "ql": {
+          "condition": "original",
+          "method": "ql",
+          "method_label": "Q-Learning",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 143.718,
+          "std_return": 8.451891859222998,
+          "sem_return": 0.16907165489754902,
+          "ci95_return": 9.39941925314384,
+          "std_across_blocks": 7.5712321322225975,
+          "block_kind": "training seed",
+          "block_means": [
+            152.004,
+            138.44,
+            138.134,
+            137.996,
+            152.016
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 27.492,
+          "std_steps": 4.160905670644313,
+          "mean_treasures": 3.3748,
+          "mean_traps": 0.0472,
+          "per_policy": {
+            "42": {
+              "mean_return": 152.004,
+              "std_return": 5.408880105899927,
+              "success_rate": 1.0,
+              "mean_steps": 31.47,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.028,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 138.44,
+              "std_return": 4.271580503747998,
+              "success_rate": 1.0,
+              "mean_steps": 24.888,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 138.134,
+              "std_return": 4.7870705029276515,
+              "success_rate": 1.0,
+              "mean_steps": 24.816,
+              "mean_treasures": 2.982,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 137.996,
+              "std_return": 5.1598434084766565,
+              "success_rate": 1.0,
+              "mean_steps": 24.856,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.082,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 152.016,
+              "std_return": 5.552994147304677,
+              "success_rate": 1.0,
+              "mean_steps": 31.43,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "rank_return": 2
+        },
+        "rf": {
+          "condition": "original",
+          "method": "rf",
+          "method_label": "REINFORCE",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 119.7384,
+          "std_return": 10.218471776151265,
+          "sem_return": 0.20441032167638487,
+          "ci95_return": 0.5979336458191337,
+          "std_across_blocks": 0.4816355468609027,
+          "block_kind": "training seed",
+          "block_means": [
+            119.626,
+            120.406,
+            119.99,
+            119.134,
+            119.536
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 20.862,
+          "std_steps": 6.628284544284441,
+          "mean_treasures": 1.9052,
+          "mean_traps": 0.0292,
+          "per_policy": {
+            "42": {
+              "mean_return": 119.626,
+              "std_return": 9.971666059390477,
+              "success_rate": 1.0,
+              "mean_steps": 20.77,
+              "mean_treasures": 1.896,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 120.406,
+              "std_return": 7.192020856476989,
+              "success_rate": 1.0,
+              "mean_steps": 20.074,
+              "mean_treasures": 1.9,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 119.99,
+              "std_return": 9.059023126143348,
+              "success_rate": 1.0,
+              "mean_steps": 20.714,
+              "mean_treasures": 1.908,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 119.134,
+              "std_return": 13.606323676879072,
+              "success_rate": 1.0,
+              "mean_steps": 21.766,
+              "mean_treasures": 1.92,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 119.536,
+              "std_return": 10.139068201762921,
+              "success_rate": 1.0,
+              "mean_steps": 20.986,
+              "mean_treasures": 1.902,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "rank_return": 3
+        }
+      },
+      "ranking": [
+        "vi",
+        "ql",
+        "rf"
+      ]
+    },
+    "variant1_start": {
+      "spec": {
+        "key": "variant1_start",
+        "label": "V1: Start state",
+        "factor": "starting-state distribution",
+        "description": "Starting-state distribution only: the agent starts uniformly in one of 8 empty cells of the south-west region [(7, 0), (7, 1), (7, 2), (8, 0), (8, 2), (9, 0), (9, 1), (9, 2)] instead of (0,0). Map elements, dynamics and rewards are unchanged.",
+        "slip_prob": 0.1,
+        "start_positions": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "n_start_positions": 8,
+        "rewards": {
+          "goal": 100.0,
+          "treasure": 20.0,
+          "trap": -15.0,
+          "step": -1.0
+        },
+        "max_steps": 200
+      },
+      "methods": {
+        "vi": {
+          "condition": "variant1_start",
+          "method": "vi",
+          "method_label": "Value Iteration",
+          "n_policies": 1,
+          "n_episodes": 500,
+          "mean_return": 170.704,
+          "std_return": 5.062843469829973,
+          "sem_return": 0.22664400059567433,
+          "ci95_return": 0.5801507933080854,
+          "std_across_blocks": 0.46731145930738804,
+          "block_kind": "evaluation seed block (deterministic planner)",
+          "block_means": [
+            170.0,
+            170.79,
+            171.15,
+            170.51,
+            171.07
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 34.4,
+          "std_steps": 2.8185102447924506,
+          "mean_treasures": 5.0,
+          "mean_traps": 0.064,
+          "per_policy": {
+            "0": {
+              "mean_return": 170.704,
+              "std_return": 5.062843469829973,
+              "success_rate": 1.0,
+              "mean_steps": 34.4,
+              "mean_treasures": 5.0,
+              "mean_traps": 0.064,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": 17.01400000000001,
+          "delta_return_pct": 11.070336391437316,
+          "delta_success_pp": 0.0,
+          "relative_return": 1.110703363914373,
+          "rank_return": 1
+        },
+        "ql": {
+          "condition": "variant1_start",
+          "method": "ql",
+          "method_label": "Q-Learning",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": -131.3268,
+          "std_return": 134.4098865476792,
+          "sem_return": 2.688735531845422,
+          "ci95_return": 111.7928064213502,
+          "std_across_blocks": 90.04910466628749,
+          "block_kind": "training seed",
+          "block_means": [
+            -177.172,
+            -136.864,
+            -162.464,
+            23.794,
+            -203.928
+          ],
+          "success_rate": 0.2212,
+          "std_success": 0.4150548879365234,
+          "std_success_across_blocks": 0.32600184048560216,
+          "timeout_fraction": 0.7788,
+          "mean_steps": 173.1868,
+          "std_steps": 55.28432604056958,
+          "mean_treasures": 1.5012,
+          "mean_traps": 0.8576,
+          "per_policy": {
+            "42": {
+              "mean_return": -177.172,
+              "std_return": 30.611671238271192,
+              "success_rate": 0.008,
+              "mean_steps": 198.63,
+              "mean_treasures": 1.066,
+              "mean_traps": 0.124,
+              "timeout_fraction": 0.992,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": -136.864,
+              "std_return": 115.56835857621239,
+              "success_rate": 0.142,
+              "mean_steps": 175.258,
+              "mean_treasures": 1.284,
+              "mean_traps": 0.208,
+              "timeout_fraction": 0.858,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": -162.464,
+              "std_return": 66.87633889500829,
+              "success_rate": 0.068,
+              "mean_steps": 191.158,
+              "mean_treasures": 1.134,
+              "mean_traps": 0.142,
+              "timeout_fraction": 0.932,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 23.794,
+              "std_return": 105.54394138935689,
+              "success_rate": 0.798,
+              "mean_steps": 112.594,
+              "mean_treasures": 2.714,
+              "mean_traps": 0.086,
+              "timeout_fraction": 0.202,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": -203.928,
+              "std_return": 167.30103052880457,
+              "success_rate": 0.09,
+              "mean_steps": 188.294,
+              "mean_treasures": 1.308,
+              "mean_traps": 3.728,
+              "timeout_fraction": 0.91,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -275.0448,
+          "delta_return_pct": -191.37811547614078,
+          "delta_success_pp": -77.88,
+          "relative_return": -0.9137811547614078,
+          "rank_return": 3
+        },
+        "rf": {
+          "condition": "variant1_start",
+          "method": "rf",
+          "method_label": "REINFORCE",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 31.4608,
+          "std_return": 90.16316134297865,
+          "sem_return": 1.8036239877368165,
+          "ci95_return": 43.64037460590424,
+          "std_across_blocks": 35.15232139133916,
+          "block_kind": "training seed",
+          "block_means": [
+            -5.162,
+            38.138,
+            -5.162,
+            64.638,
+            64.852
+          ],
+          "success_rate": 0.8888,
+          "std_success": 0.3143796431068653,
+          "std_success_across_blocks": 0.0894046978631436,
+          "timeout_fraction": 0.1112,
+          "mean_steps": 68.6904,
+          "std_steps": 67.23553932140352,
+          "mean_treasures": 0.5016,
+          "mean_traps": 0.0108,
+          "per_policy": {
+            "42": {
+              "mean_return": -5.162,
+              "std_return": 101.70398102336016,
+              "success_rate": 0.796,
+              "mean_steps": 98.256,
+              "mean_treasures": 0.61,
+              "mean_traps": 0.008,
+              "timeout_fraction": 0.204,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 38.138,
+              "std_return": 85.73222822253018,
+              "success_rate": 0.904,
+              "mean_steps": 62.084,
+              "mean_treasures": 0.426,
+              "mean_traps": 0.002,
+              "timeout_fraction": 0.096,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": -5.162,
+              "std_return": 101.70398102336016,
+              "success_rate": 0.796,
+              "mean_steps": 98.256,
+              "mean_treasures": 0.61,
+              "mean_traps": 0.008,
+              "timeout_fraction": 0.204,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 64.638,
+              "std_return": 62.10306720283629,
+              "success_rate": 0.974,
+              "mean_steps": 42.598,
+              "mean_treasures": 0.434,
+              "mean_traps": 0.018,
+              "timeout_fraction": 0.026,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 64.852,
+              "std_return": 61.72544123779108,
+              "success_rate": 0.974,
+              "mean_steps": 42.258,
+              "mean_treasures": 0.428,
+              "mean_traps": 0.018,
+              "timeout_fraction": 0.026,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -88.2776,
+          "delta_return_pct": -73.725388012534,
+          "delta_success_pp": -11.119999999999997,
+          "relative_return": 0.26274611987466007,
+          "rank_return": 2
+        }
+      },
+      "ranking": [
+        "vi",
+        "rf",
+        "ql"
+      ]
+    },
+    "variant2_transition": {
+      "spec": {
+        "key": "variant2_transition",
+        "label": "V2: Dynamics",
+        "factor": "transition dynamics",
+        "description": "Transition dynamics only: SLIP_PROB is raised from 0.10 to 0.30. The intended action executes with P=0.775 (instead of 0.925) and each other action with P=0.075 (instead of 0.025). Start, map and rewards are unchanged.",
+        "slip_prob": 0.3,
+        "start_positions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "n_start_positions": 1,
+        "rewards": {
+          "goal": 100.0,
+          "treasure": 20.0,
+          "trap": -15.0,
+          "step": -1.0
+        },
+        "max_steps": 200
+      },
+      "methods": {
+        "vi": {
+          "condition": "variant2_transition",
+          "method": "vi",
+          "method_label": "Value Iteration",
+          "n_policies": 1,
+          "n_episodes": 500,
+          "mean_return": 142.378,
+          "std_return": 9.989750547436108,
+          "sem_return": 0.44720265252438934,
+          "ci95_return": 1.9984770852386495,
+          "std_across_blocks": 1.6097732759615497,
+          "block_kind": "evaluation seed block (deterministic planner)",
+          "block_means": [
+            142.49,
+            141.65,
+            142.12,
+            144.98,
+            140.65
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 42.244,
+          "std_steps": 8.269489947995584,
+          "mean_treasures": 4.102,
+          "mean_traps": 0.18,
+          "per_policy": {
+            "0": {
+              "mean_return": 142.378,
+              "std_return": 9.989750547436108,
+              "success_rate": 1.0,
+              "mean_steps": 42.244,
+              "mean_treasures": 4.102,
+              "mean_traps": 0.18,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -11.312000000000012,
+          "delta_return_pct": -7.360270674734863,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.9263972932526514,
+          "rank_return": 1
+        },
+        "ql": {
+          "condition": "variant2_transition",
+          "method": "ql",
+          "method_label": "Q-Learning",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 132.3232,
+          "std_return": 12.489625365078009,
+          "sem_return": 0.24984248079556856,
+          "ci95_return": 6.495799332659025,
+          "std_across_blocks": 5.232366309806682,
+          "block_kind": "training seed",
+          "block_means": [
+            137.708,
+            128.7,
+            128.508,
+            128.314,
+            138.386
+          ],
+          "success_rate": 0.9996,
+          "std_success": 0.01999599959991998,
+          "std_success_across_blocks": 0.0008944271909999166,
+          "timeout_fraction": 0.0004,
+          "mean_steps": 36.1304,
+          "std_steps": 8.380154881623609,
+          "mean_treasures": 3.3148,
+          "mean_traps": 0.1512,
+          "per_policy": {
+            "42": {
+              "mean_return": 137.708,
+              "std_return": 15.567489714144667,
+              "success_rate": 0.998,
+              "mean_steps": 41.434,
+              "mean_treasures": 3.812,
+              "mean_traps": 0.122,
+              "timeout_fraction": 0.002,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 128.7,
+              "std_return": 9.728823155962905,
+              "success_rate": 1.0,
+              "mean_steps": 33.046,
+              "mean_treasures": 2.994,
+              "mean_traps": 0.152,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 128.508,
+              "std_return": 9.371762694392128,
+              "success_rate": 1.0,
+              "mean_steps": 32.412,
+              "mean_treasures": 2.948,
+              "mean_traps": 0.142,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 128.314,
+              "std_return": 10.446406272015272,
+              "success_rate": 1.0,
+              "mean_steps": 32.634,
+              "mean_treasures": 2.992,
+              "mean_traps": 0.206,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 138.386,
+              "std_return": 11.682850850712766,
+              "success_rate": 1.0,
+              "mean_steps": 41.126,
+              "mean_treasures": 3.828,
+              "mean_traps": 0.134,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -11.394799999999975,
+          "delta_return_pct": -7.928582362682459,
+          "delta_success_pp": -0.039999999999995595,
+          "relative_return": 0.9207141763731754,
+          "rank_return": 2
+        },
+        "rf": {
+          "condition": "variant2_transition",
+          "method": "rf",
+          "method_label": "REINFORCE",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 109.3256,
+          "std_return": 13.7917215981182,
+          "sem_return": 0.275889615404341,
+          "ci95_return": 0.6914110481056499,
+          "std_across_blocks": 0.5569315936450326,
+          "block_kind": "training seed",
+          "block_means": [
+            108.84,
+            110.24,
+            109.396,
+            109.216,
+            108.936
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 26.666,
+          "std_steps": 6.243464102563576,
+          "mean_treasures": 1.7516,
+          "mean_traps": 0.128,
+          "per_policy": {
+            "42": {
+              "mean_return": 108.84,
+              "std_return": 13.961747741597396,
+              "success_rate": 1.0,
+              "mean_steps": 26.824,
+              "mean_treasures": 1.736,
+              "mean_traps": 0.128,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 110.24,
+              "std_return": 12.644777578115006,
+              "success_rate": 1.0,
+              "mean_steps": 25.522,
+              "mean_treasures": 1.746,
+              "mean_traps": 0.136,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 109.396,
+              "std_return": 13.952748259751553,
+              "success_rate": 1.0,
+              "mean_steps": 26.576,
+              "mean_treasures": 1.744,
+              "mean_traps": 0.118,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 109.216,
+              "std_return": 14.074279519748071,
+              "success_rate": 1.0,
+              "mean_steps": 27.218,
+              "mean_treasures": 1.774,
+              "mean_traps": 0.13,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 108.936,
+              "std_return": 14.220826417617227,
+              "success_rate": 1.0,
+              "mean_steps": 27.19,
+              "mean_treasures": 1.758,
+              "mean_traps": 0.128,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -10.412800000000004,
+          "delta_return_pct": -8.696291248254532,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.9130370875174547,
+          "rank_return": 3
+        }
+      },
+      "ranking": [
+        "vi",
+        "ql",
+        "rf"
+      ]
+    },
+    "variant3_reward": {
+      "spec": {
+        "key": "variant3_reward",
+        "label": "V3: Reward",
+        "factor": "reward schedule",
+        "description": "Reward schedule only: treasure reward +20 -> +5, trap penalty -15 -> -30, step cost -1 -> -2; goal reward +100 unchanged. Terminal conditions (goal terminal, 200-step truncation) unchanged.",
+        "slip_prob": 0.1,
+        "start_positions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "n_start_positions": 1,
+        "rewards": {
+          "goal": 100.0,
+          "treasure": 5.0,
+          "trap": -30.0,
+          "step": -2.0
+        },
+        "max_steps": 200
+      },
+      "methods": {
+        "vi": {
+          "condition": "variant3_reward",
+          "method": "vi",
+          "method_label": "Value Iteration",
+          "n_policies": 1,
+          "n_episodes": 500,
+          "mean_return": 65.63,
+          "std_return": 8.084126421574567,
+          "sem_return": 0.3618952006763077,
+          "ci95_return": 0.5976464319311151,
+          "std_across_blocks": 0.48140419607643176,
+          "block_kind": "evaluation seed block (deterministic planner)",
+          "block_means": [
+            65.01,
+            65.69,
+            65.73,
+            66.32,
+            65.4
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 31.996,
+          "std_steps": 3.5883121380392757,
+          "mean_treasures": 4.05,
+          "mean_traps": 0.026,
+          "per_policy": {
+            "0": {
+              "mean_return": 65.63,
+              "std_return": 8.084126421574567,
+              "success_rate": 1.0,
+              "mean_steps": 31.996,
+              "mean_treasures": 4.05,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -88.06,
+          "delta_return_pct": -57.297156613963175,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.42702843386036826,
+          "rank_return": 3
+        },
+        "ql": {
+          "condition": "variant3_reward",
+          "method": "ql",
+          "method_label": "Q-Learning",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 69.318,
+          "std_return": 9.047036862973423,
+          "sem_return": 0.1809769362669847,
+          "ci95_return": 3.8889637817903115,
+          "std_across_blocks": 3.1325602947110216,
+          "block_kind": "training seed",
+          "block_means": [
+            65.898,
+            71.88,
+            71.898,
+            70.992,
+            65.922
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 27.492,
+          "std_steps": 4.160905670644313,
+          "mean_treasures": 3.3748,
+          "mean_traps": 0.0472,
+          "per_policy": {
+            "42": {
+              "mean_return": 65.898,
+              "std_return": 7.563834741716665,
+              "success_rate": 1.0,
+              "mean_steps": 31.47,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.028,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 71.88,
+              "std_return": 8.543161007495996,
+              "success_rate": 1.0,
+              "mean_steps": 24.888,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 71.898,
+              "std_return": 8.358205309754002,
+              "success_rate": 1.0,
+              "mean_steps": 24.816,
+              "mean_treasures": 2.982,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 70.992,
+              "std_return": 10.319686816953313,
+              "success_rate": 1.0,
+              "mean_steps": 24.856,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.082,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 65.922,
+              "std_return": 7.964917827573615,
+              "success_rate": 1.0,
+              "mean_steps": 31.43,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -74.39999999999999,
+          "delta_return_pct": -51.7680457562727,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.48231954243727304,
+          "rank_return": 2
+        },
+        "rf": {
+          "condition": "variant3_reward",
+          "method": "rf",
+          "method_label": "REINFORCE",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 72.7948,
+          "std_return": 14.700526961983371,
+          "sem_return": 0.29406935899403,
+          "ci95_return": 1.4614395360489743,
+          "std_across_blocks": 1.177189534442097,
+          "block_kind": "training seed",
+          "block_means": [
+            72.892,
+            74.312,
+            73.2,
+            71.068,
+            72.502
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 20.862,
+          "std_steps": 6.628284544284441,
+          "mean_treasures": 1.9052,
+          "mean_traps": 0.0292,
+          "per_policy": {
+            "42": {
+              "mean_return": 72.892,
+              "std_return": 14.160237851109704,
+              "success_rate": 1.0,
+              "mean_steps": 20.77,
+              "mean_treasures": 1.896,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 74.312,
+              "std_return": 7.194904863860258,
+              "success_rate": 1.0,
+              "mean_steps": 20.074,
+              "mean_treasures": 1.9,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 73.2,
+              "std_return": 12.2997560951427,
+              "success_rate": 1.0,
+              "mean_steps": 20.714,
+              "mean_treasures": 1.908,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 71.068,
+              "std_return": 21.986072318629354,
+              "success_rate": 1.0,
+              "mean_steps": 21.766,
+              "mean_treasures": 1.92,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 72.502,
+              "std_return": 13.712548851325927,
+              "success_rate": 1.0,
+              "mean_steps": 20.986,
+              "mean_treasures": 1.902,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -46.9436,
+          "delta_return_pct": -39.205133858478156,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.6079486614152185,
+          "rank_return": 1
+        }
+      },
+      "ranking": [
+        "rf",
+        "ql",
+        "vi"
+      ]
+    },
+    "variant3b_treasure_only": {
+      "spec": {
+        "key": "variant3b_treasure_only",
+        "label": "V3b: Treasure only",
+        "factor": "one reward component (treasure reward)",
+        "description": "One reward component only: treasure reward +20 -> +5. Goal reward (+100), trap penalty (-15), step cost (-1), start, map and terminal conditions are unchanged. Strict single-factor counterpart of V3.",
+        "slip_prob": 0.1,
+        "start_positions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "n_start_positions": 1,
+        "rewards": {
+          "goal": 100.0,
+          "treasure": 5.0,
+          "trap": -15.0,
+          "step": -1.0
+        },
+        "max_steps": 200
+      },
+      "methods": {
+        "vi": {
+          "condition": "variant3b_treasure_only",
+          "method": "vi",
+          "method_label": "Value Iteration",
+          "n_policies": 1,
+          "n_episodes": 500,
+          "mean_return": 92.94,
+          "std_return": 3.833588397311323,
+          "sem_return": 0.17161498596222194,
+          "ci95_return": 0.3053600000000034,
+          "std_across_blocks": 0.24596747752497963,
+          "block_kind": "evaluation seed block (deterministic planner)",
+          "block_means": [
+            92.63,
+            92.97,
+            92.94,
+            93.31,
+            92.85
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 31.996,
+          "std_steps": 3.5883121380392757,
+          "mean_treasures": 4.05,
+          "mean_traps": 0.026,
+          "per_policy": {
+            "0": {
+              "mean_return": 92.94,
+              "std_return": 3.833588397311323,
+              "success_rate": 1.0,
+              "mean_steps": 31.996,
+              "mean_treasures": 4.05,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -60.75,
+          "delta_return_pct": -39.52762053484287,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.6047237946515713,
+          "rank_return": 2
+        },
+        "ql": {
+          "condition": "variant3b_treasure_only",
+          "method": "ql",
+          "method_label": "Q-Learning",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 93.096,
+          "std_return": 4.322821300956124,
+          "sem_return": 0.0864737224934416,
+          "ci95_return": 0.38043558284051426,
+          "std_across_blocks": 0.3064408588945038,
+          "block_kind": "training seed",
+          "block_means": [
+            92.814,
+            93.44,
+            93.404,
+            92.996,
+            92.826
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 27.492,
+          "std_steps": 4.160905670644313,
+          "mean_treasures": 3.3748,
+          "mean_traps": 0.0472,
+          "per_policy": {
+            "42": {
+              "mean_return": 92.814,
+              "std_return": 3.8109584096392344,
+              "success_rate": 1.0,
+              "mean_steps": 31.47,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.028,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 93.44,
+              "std_return": 4.271580503747998,
+              "success_rate": 1.0,
+              "mean_steps": 24.888,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 93.404,
+              "std_return": 4.192944550074565,
+              "success_rate": 1.0,
+              "mean_steps": 24.816,
+              "mean_treasures": 2.982,
+              "mean_traps": 0.048,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 92.996,
+              "std_return": 5.1598434084766565,
+              "success_rate": 1.0,
+              "mean_steps": 24.856,
+              "mean_treasures": 3.0,
+              "mean_traps": 0.082,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 92.826,
+              "std_return": 4.010451844867359,
+              "success_rate": 1.0,
+              "mean_steps": 31.43,
+              "mean_treasures": 3.946,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -50.621999999999986,
+          "delta_return_pct": -35.22314532626393,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.6477685467373607,
+          "rank_return": 1
+        },
+        "rf": {
+          "condition": "variant3b_treasure_only",
+          "method": "rf",
+          "method_label": "REINFORCE",
+          "n_policies": 5,
+          "n_episodes": 2500,
+          "mean_return": 91.1604,
+          "std_return": 7.594542240319689,
+          "sem_return": 0.15192123209184463,
+          "ci95_return": 0.7097236934555321,
+          "std_across_blocks": 0.5716824293259339,
+          "block_kind": "training seed",
+          "block_means": [
+            91.186,
+            91.906,
+            91.37,
+            90.334,
+            91.006
+          ],
+          "success_rate": 1.0,
+          "std_success": 0.0,
+          "std_success_across_blocks": 0.0,
+          "timeout_fraction": 0.0,
+          "mean_steps": 20.862,
+          "std_steps": 6.628284544284441,
+          "mean_treasures": 1.9052,
+          "mean_traps": 0.0292,
+          "per_policy": {
+            "42": {
+              "mean_return": 91.186,
+              "std_return": 7.295711342974035,
+              "success_rate": 1.0,
+              "mean_steps": 20.77,
+              "mean_treasures": 1.896,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "123": {
+              "mean_return": 91.906,
+              "std_return": 3.867449288613879,
+              "success_rate": 1.0,
+              "mean_steps": 20.074,
+              "mean_treasures": 1.9,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "456": {
+              "mean_return": 91.37,
+              "std_return": 6.380368327925905,
+              "success_rate": 1.0,
+              "mean_steps": 20.714,
+              "mean_treasures": 1.908,
+              "mean_traps": 0.026,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "789": {
+              "mean_return": 90.334,
+              "std_return": 11.26811625783121,
+              "success_rate": 1.0,
+              "mean_steps": 21.766,
+              "mean_treasures": 1.92,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            },
+            "1024": {
+              "mean_return": 91.006,
+              "std_return": 7.156393225640973,
+              "success_rate": 1.0,
+              "mean_steps": 20.986,
+              "mean_treasures": 1.902,
+              "mean_traps": 0.03,
+              "timeout_fraction": 0.0,
+              "n_episodes": 500
+            }
+          },
+          "delta_return": -28.578000000000003,
+          "delta_return_pct": -23.86703012567397,
+          "delta_success_pp": 0.0,
+          "relative_return": 0.7613296987432603,
+          "rank_return": 3
+        }
+      },
+      "ranking": [
+        "ql",
+        "vi",
+        "rf"
+      ]
+    }
+  },
+  "wall_time_s": 23.95,
+  "raw_arrays_file": "robustness_raw.npz",
+  "failure_cases_file": "failure_cases.json"
+}

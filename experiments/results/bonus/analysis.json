@@ -1,0 +1,1264 @@
+{
+  "table": [
+    {
+      "condition": "Original",
+      "method": "Value Iteration",
+      "mean": 153.69,
+      "ci": 0.42145860627113474,
+      "sd": 4.160997476567368,
+      "succ": 100.0,
+      "steps": 31.996,
+      "trap": 0.026,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "rank": 1
+    },
+    {
+      "condition": "Original",
+      "method": "Q-Learning",
+      "mean": 143.718,
+      "ci": 9.39941925314384,
+      "sd": 8.451891859222998,
+      "succ": 100.0,
+      "steps": 27.492,
+      "trap": 0.0472,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "rank": 2
+    },
+    {
+      "condition": "Original",
+      "method": "REINFORCE",
+      "mean": 119.7384,
+      "ci": 0.5979336458191337,
+      "sd": 10.218471776151265,
+      "succ": 100.0,
+      "steps": 20.862,
+      "trap": 0.0292,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "rank": 3
+    },
+    {
+      "condition": "V1: Start state",
+      "method": "Value Iteration",
+      "mean": 170.704,
+      "ci": 0.5801507933080854,
+      "sd": 5.062843469829973,
+      "succ": 100.0,
+      "steps": 34.4,
+      "trap": 0.064,
+      "delta": 17.01400000000001,
+      "delta_pct": 11.070336391437316,
+      "rank": 1
+    },
+    {
+      "condition": "V1: Start state",
+      "method": "Q-Learning",
+      "mean": -131.3268,
+      "ci": 111.7928064213502,
+      "sd": 134.4098865476792,
+      "succ": 22.12,
+      "steps": 173.1868,
+      "trap": 0.8576,
+      "delta": -275.0448,
+      "delta_pct": -191.37811547614078,
+      "rank": 3
+    },
+    {
+      "condition": "V1: Start state",
+      "method": "REINFORCE",
+      "mean": 31.4608,
+      "ci": 43.64037460590424,
+      "sd": 90.16316134297865,
+      "succ": 88.88000000000001,
+      "steps": 68.6904,
+      "trap": 0.0108,
+      "delta": -88.2776,
+      "delta_pct": -73.725388012534,
+      "rank": 2
+    },
+    {
+      "condition": "V2: Dynamics",
+      "method": "Value Iteration",
+      "mean": 142.378,
+      "ci": 1.9984770852386495,
+      "sd": 9.989750547436108,
+      "succ": 100.0,
+      "steps": 42.244,
+      "trap": 0.18,
+      "delta": -11.312000000000012,
+      "delta_pct": -7.360270674734863,
+      "rank": 1
+    },
+    {
+      "condition": "V2: Dynamics",
+      "method": "Q-Learning",
+      "mean": 132.3232,
+      "ci": 6.495799332659025,
+      "sd": 12.489625365078009,
+      "succ": 99.96000000000001,
+      "steps": 36.1304,
+      "trap": 0.1512,
+      "delta": -11.394799999999975,
+      "delta_pct": -7.928582362682459,
+      "rank": 2
+    },
+    {
+      "condition": "V2: Dynamics",
+      "method": "REINFORCE",
+      "mean": 109.3256,
+      "ci": 0.6914110481056499,
+      "sd": 13.7917215981182,
+      "succ": 100.0,
+      "steps": 26.666,
+      "trap": 0.128,
+      "delta": -10.412800000000004,
+      "delta_pct": -8.696291248254532,
+      "rank": 3
+    },
+    {
+      "condition": "V3: Reward",
+      "method": "Value Iteration",
+      "mean": 65.63,
+      "ci": 0.5976464319311151,
+      "sd": 8.084126421574567,
+      "succ": 100.0,
+      "steps": 31.996,
+      "trap": 0.026,
+      "delta": -88.06,
+      "delta_pct": -57.297156613963175,
+      "rank": 3
+    },
+    {
+      "condition": "V3: Reward",
+      "method": "Q-Learning",
+      "mean": 69.318,
+      "ci": 3.8889637817903115,
+      "sd": 9.047036862973423,
+      "succ": 100.0,
+      "steps": 27.492,
+      "trap": 0.0472,
+      "delta": -74.39999999999999,
+      "delta_pct": -51.7680457562727,
+      "rank": 2
+    },
+    {
+      "condition": "V3: Reward",
+      "method": "REINFORCE",
+      "mean": 72.7948,
+      "ci": 1.4614395360489743,
+      "sd": 14.700526961983371,
+      "succ": 100.0,
+      "steps": 20.862,
+      "trap": 0.0292,
+      "delta": -46.9436,
+      "delta_pct": -39.205133858478156,
+      "rank": 1
+    },
+    {
+      "condition": "V3b: Treasure only",
+      "method": "Value Iteration",
+      "mean": 92.94,
+      "ci": 0.3053600000000034,
+      "sd": 3.833588397311323,
+      "succ": 100.0,
+      "steps": 31.996,
+      "trap": 0.026,
+      "delta": -60.75,
+      "delta_pct": -39.52762053484287,
+      "rank": 2
+    },
+    {
+      "condition": "V3b: Treasure only",
+      "method": "Q-Learning",
+      "mean": 93.096,
+      "ci": 0.38043558284051426,
+      "sd": 4.322821300956124,
+      "succ": 100.0,
+      "steps": 27.492,
+      "trap": 0.0472,
+      "delta": -50.621999999999986,
+      "delta_pct": -35.22314532626393,
+      "rank": 1
+    },
+    {
+      "condition": "V3b: Treasure only",
+      "method": "REINFORCE",
+      "mean": 91.1604,
+      "ci": 0.7097236934555321,
+      "sd": 7.594542240319689,
+      "succ": 100.0,
+      "steps": 20.862,
+      "trap": 0.0292,
+      "delta": -28.578000000000003,
+      "delta_pct": -23.86703012567397,
+      "rank": 3
+    }
+  ],
+  "rankings": {
+    "original": [
+      "vi",
+      "ql",
+      "rf"
+    ],
+    "variant1_start": [
+      "vi",
+      "rf",
+      "ql"
+    ],
+    "variant2_transition": [
+      "vi",
+      "ql",
+      "rf"
+    ],
+    "variant3_reward": [
+      "rf",
+      "ql",
+      "vi"
+    ],
+    "variant3b_treasure_only": [
+      "ql",
+      "vi",
+      "rf"
+    ]
+  },
+  "rank_changes": [
+    {
+      "condition": "V1: Start state",
+      "order": [
+        "Value Iteration",
+        "REINFORCE",
+        "Q-Learning"
+      ],
+      "changed": true,
+      "positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 2,
+        "REINFORCE": 3
+      },
+      "new_positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 3,
+        "REINFORCE": 2
+      }
+    },
+    {
+      "condition": "V2: Dynamics",
+      "order": [
+        "Value Iteration",
+        "Q-Learning",
+        "REINFORCE"
+      ],
+      "changed": false,
+      "positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 2,
+        "REINFORCE": 3
+      },
+      "new_positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 2,
+        "REINFORCE": 3
+      }
+    },
+    {
+      "condition": "V3: Reward",
+      "order": [
+        "REINFORCE",
+        "Q-Learning",
+        "Value Iteration"
+      ],
+      "changed": true,
+      "positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 2,
+        "REINFORCE": 3
+      },
+      "new_positions": {
+        "Value Iteration": 3,
+        "Q-Learning": 2,
+        "REINFORCE": 1
+      }
+    },
+    {
+      "condition": "V3b: Treasure only",
+      "order": [
+        "Q-Learning",
+        "Value Iteration",
+        "REINFORCE"
+      ],
+      "changed": true,
+      "positions": {
+        "Value Iteration": 1,
+        "Q-Learning": 2,
+        "REINFORCE": 3
+      },
+      "new_positions": {
+        "Value Iteration": 2,
+        "Q-Learning": 1,
+        "REINFORCE": 3
+      }
+    }
+  ],
+  "retention": {
+    "original": {
+      "vi": 1.0,
+      "ql": 1.0,
+      "rf": 1.0
+    },
+    "variant1_start": {
+      "vi": 1.110703363914373,
+      "ql": -0.9137811547614078,
+      "rf": 0.26274611987466007
+    },
+    "variant2_transition": {
+      "vi": 0.9263972932526514,
+      "ql": 0.9207141763731754,
+      "rf": 0.9130370875174547
+    },
+    "variant3_reward": {
+      "vi": 0.42702843386036826,
+      "ql": 0.48231954243727304,
+      "rf": 0.6079486614152185
+    },
+    "variant3b_treasure_only": {
+      "vi": 0.6047237946515713,
+      "ql": 0.6477685467373607,
+      "rf": 0.7613296987432603
+    }
+  },
+  "failure_loop_stats": [
+    {
+      "condition": "V1: Start state",
+      "method": "Q-Learning",
+      "n_cases": 10,
+      "median_distinct_cells": 7.0,
+      "max_share_single_cell": 0.715,
+      "example_start": "[8, 0]",
+      "example_most_visited": "[7, 1]",
+      "example_visits": 98,
+      "example_steps": 200,
+      "example_return": -179.0
+    },
+    {
+      "condition": "V1: Start state",
+      "method": "REINFORCE",
+      "n_cases": 10,
+      "median_distinct_cells": 4.0,
+      "max_share_single_cell": 0.925,
+      "example_start": "[9, 1]",
+      "example_most_visited": "[9, 0]",
+      "example_visits": 147,
+      "example_steps": 200,
+      "example_return": -200.0
+    },
+    {
+      "condition": "V2: Dynamics",
+      "method": "Q-Learning",
+      "n_cases": 1,
+      "median_distinct_cells": 44.0,
+      "max_share_single_cell": 0.225,
+      "example_start": "[0, 0]",
+      "example_most_visited": "[8, 1]",
+      "example_visits": 45,
+      "example_steps": 200,
+      "example_return": -95.0
+    }
+  ],
+  "reward_arithmetic": {
+    "shortest_path_steps": 18,
+    "shortest_path_return_original": 83.0,
+    "shortest_path_return_variant3": 66.0,
+    "explanation": "The goal transition pays +100 instead of the step cost, so a path with n steps, T treasures and no traps returns 100 + T*R_treasure + (n-1-T)*R_step.",
+    "detour_extra_steps": 10.0,
+    "detour_extra_treasures": 2.0,
+    "detour_marginal_original": 30.0,
+    "detour_marginal_variant3": -10.0,
+    "detour_note": "The frozen VI route walks about ten further steps than the REINFORCE route to collect two more treasures. Under the training schedule that detour is worth about +30; under variant 3 it is worth about -10, so the very same policy is no longer reward-optimal."
+  },
+  "deterministic_counterfactual": [
+    {
+      "method": "vi",
+      "policy_seed": 0,
+      "condition": "original",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 42,
+      "condition": "original",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 123,
+      "condition": "original",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 456,
+      "condition": "original",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 789,
+      "condition": "original",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 1024,
+      "condition": "original",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 42,
+      "condition": "original",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 123,
+      "condition": "original",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 456,
+      "condition": "original",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 789,
+      "condition": "original",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 1024,
+      "condition": "original",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "vi",
+      "policy_seed": 0,
+      "condition": "variant1_start",
+      "return": 176.0,
+      "steps": 30,
+      "treasures": 5,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 42,
+      "condition": "variant1_start",
+      "return": -179.0,
+      "steps": 200,
+      "treasures": 1,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 123,
+      "condition": "variant1_start",
+      "return": -179.0,
+      "steps": 200,
+      "treasures": 1,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        8,
+        0
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 456,
+      "condition": "variant1_start",
+      "return": -179.0,
+      "steps": 200,
+      "treasures": 1,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        8,
+        0
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 789,
+      "condition": "variant1_start",
+      "return": -179.0,
+      "steps": 200,
+      "treasures": 1,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        7,
+        1
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 1024,
+      "condition": "variant1_start",
+      "return": -179.0,
+      "steps": 200,
+      "treasures": 1,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        0
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 42,
+      "condition": "variant1_start",
+      "return": -200.0,
+      "steps": 200,
+      "treasures": 0,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 123,
+      "condition": "variant1_start",
+      "return": -200.0,
+      "steps": 200,
+      "treasures": 0,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 456,
+      "condition": "variant1_start",
+      "return": -200.0,
+      "steps": 200,
+      "treasures": 0,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 789,
+      "condition": "variant1_start",
+      "return": -200.0,
+      "steps": 200,
+      "treasures": 0,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 1024,
+      "condition": "variant1_start",
+      "return": -200.0,
+      "steps": 200,
+      "treasures": 0,
+      "traps": 0,
+      "goal_reached": false,
+      "final_position": [
+        9,
+        1
+      ]
+    },
+    {
+      "method": "vi",
+      "policy_seed": 0,
+      "condition": "variant2_transition",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 42,
+      "condition": "variant2_transition",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 123,
+      "condition": "variant2_transition",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 456,
+      "condition": "variant2_transition",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 789,
+      "condition": "variant2_transition",
+      "return": 142.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 1024,
+      "condition": "variant2_transition",
+      "return": 157.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 42,
+      "condition": "variant2_transition",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 123,
+      "condition": "variant2_transition",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 456,
+      "condition": "variant2_transition",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 789,
+      "condition": "variant2_transition",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 1024,
+      "condition": "variant2_transition",
+      "return": 125.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "vi",
+      "policy_seed": 0,
+      "condition": "variant3_reward",
+      "return": 74.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 42,
+      "condition": "variant3_reward",
+      "return": 74.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 123,
+      "condition": "variant3_reward",
+      "return": 79.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 456,
+      "condition": "variant3_reward",
+      "return": 79.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 789,
+      "condition": "variant3_reward",
+      "return": 79.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 1024,
+      "condition": "variant3_reward",
+      "return": 74.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 42,
+      "condition": "variant3_reward",
+      "return": 80.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 123,
+      "condition": "variant3_reward",
+      "return": 80.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 456,
+      "condition": "variant3_reward",
+      "return": 80.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 789,
+      "condition": "variant3_reward",
+      "return": 80.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 1024,
+      "condition": "variant3_reward",
+      "return": 80.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "vi",
+      "policy_seed": 0,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 42,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 123,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 456,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 789,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 22,
+      "treasures": 3,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "ql",
+      "policy_seed": 1024,
+      "condition": "variant3b_treasure_only",
+      "return": 97.0,
+      "steps": 28,
+      "treasures": 4,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 42,
+      "condition": "variant3b_treasure_only",
+      "return": 95.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 123,
+      "condition": "variant3b_treasure_only",
+      "return": 95.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 456,
+      "condition": "variant3b_treasure_only",
+      "return": 95.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 789,
+      "condition": "variant3b_treasure_only",
+      "return": 95.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    },
+    {
+      "method": "rf",
+      "policy_seed": 1024,
+      "condition": "variant3b_treasure_only",
+      "return": 95.0,
+      "steps": 18,
+      "treasures": 2,
+      "traps": 0,
+      "goal_reached": true,
+      "final_position": [
+        9,
+        9
+      ]
+    }
+  ],
+  "deterministic_summary": {
+    "original": {
+      "vi": {
+        "mean_return": 157.0,
+        "mean_steps": 28.0,
+        "mean_treasures": 4.0,
+        "goal_reached_fraction": 1.0
+      },
+      "ql": {
+        "mean_return": 148.0,
+        "mean_steps": 24.4,
+        "mean_treasures": 3.4,
+        "goal_reached_fraction": 1.0
+      },
+      "rf": {
+        "mean_return": 125.0,
+        "mean_steps": 18.0,
+        "mean_treasures": 2.0,
+        "goal_reached_fraction": 1.0
+      }
+    },
+    "variant1_start": {
+      "vi": {
+        "mean_return": 176.0,
+        "mean_steps": 30.0,
+        "mean_treasures": 5.0,
+        "goal_reached_fraction": 1.0
+      },
+      "ql": {
+        "mean_return": -179.0,
+        "mean_steps": 200.0,
+        "mean_treasures": 1.0,
+        "goal_reached_fraction": 0.0
+      },
+      "rf": {
+        "mean_return": -200.0,
+        "mean_steps": 200.0,
+        "mean_treasures": 0.0,
+        "goal_reached_fraction": 0.0
+      }
+    },
+    "variant2_transition": {
+      "vi": {
+        "mean_return": 157.0,
+        "mean_steps": 28.0,
+        "mean_treasures": 4.0,
+        "goal_reached_fraction": 1.0
+      },
+      "ql": {
+        "mean_return": 148.0,
+        "mean_steps": 24.4,
+        "mean_treasures": 3.4,
+        "goal_reached_fraction": 1.0
+      },
+      "rf": {
+        "mean_return": 125.0,
+        "mean_steps": 18.0,
+        "mean_treasures": 2.0,
+        "goal_reached_fraction": 1.0
+      }
+    },
+    "variant3_reward": {
+      "vi": {
+        "mean_return": 74.0,
+        "mean_steps": 28.0,
+        "mean_treasures": 4.0,
+        "goal_reached_fraction": 1.0
+      },
+      "ql": {
+        "mean_return": 77.0,
+        "mean_steps": 24.4,
+        "mean_treasures": 3.4,
+        "goal_reached_fraction": 1.0
+      },
+      "rf": {
+        "mean_return": 80.0,
+        "mean_steps": 18.0,
+        "mean_treasures": 2.0,
+        "goal_reached_fraction": 1.0
+      }
+    },
+    "variant3b_treasure_only": {
+      "vi": {
+        "mean_return": 97.0,
+        "mean_steps": 28.0,
+        "mean_treasures": 4.0,
+        "goal_reached_fraction": 1.0
+      },
+      "ql": {
+        "mean_return": 97.0,
+        "mean_steps": 24.4,
+        "mean_treasures": 3.4,
+        "goal_reached_fraction": 1.0
+      },
+      "rf": {
+        "mean_return": 95.0,
+        "mean_steps": 18.0,
+        "mean_treasures": 2.0,
+        "goal_reached_fraction": 1.0
+      }
+    }
+  },
+  "most_robust": {
+    "worst_case_retention": {
+      "vi": 0.42702843386036826,
+      "ql": -0.9137811547614078,
+      "rf": 0.26274611987466007
+    },
+    "by_worst_case_retention": "vi",
+    "by_success_preservation": "vi",
+    "note": "VI has the best worst-case retention and the only method whose success rate never drops. Under variant 3 it nevertheless has the lowest absolute return, because its frozen policy keeps optimising the training reward."
+  }
+}

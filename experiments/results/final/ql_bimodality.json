@@ -1,0 +1,786 @@
+{
+  "seed_42": {
+    "seed": 42,
+    "greedy_det_path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "greedy_det_steps": 28,
+    "greedy_det_return": 157.0,
+    "greedy_det_treasure_set": [
+      "T0",
+      "T1",
+      "T2",
+      "T4"
+    ],
+    "greedy_det_goal_reached": true,
+    "v_start_mask0": 117.54151355671151,
+    "best_first_action": "DOWN",
+    "q_start_mask0": {
+      "UP": 113.2129950286806,
+      "DOWN": 117.54151355671151,
+      "LEFT": 112.0213878191282,
+      "RIGHT": 109.3595629820517
+    },
+    "training_treasure_analysis": {
+      "ep0-1000": {
+        "mean_treasures": 2.983,
+        "max_treasures": 5,
+        "frac_collecting_4plus": 0.123
+      },
+      "ep1000-2500": {
+        "mean_treasures": 3.022666666666667,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.023333333333333334
+      },
+      "ep2500-5000": {
+        "mean_treasures": 3.846,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.846
+      }
+    },
+    "t0t1_first_episode": "MISSING (per-treasure identity not logged during training)",
+    "per_treasure_freq_stoch": {
+      "T0": 1.0,
+      "T1": 1.0,
+      "T2": 1.0,
+      "T3": 0.0,
+      "T4": 0.946
+    }
+  },
+  "seed_123": {
+    "seed": 123,
+    "greedy_det_path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "greedy_det_steps": 22,
+    "greedy_det_return": 142.0,
+    "greedy_det_treasure_set": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "greedy_det_goal_reached": true,
+    "v_start_mask0": 112.4656118774357,
+    "best_first_action": "DOWN",
+    "q_start_mask0": {
+      "UP": 111.04815980310445,
+      "DOWN": 112.4656118774357,
+      "LEFT": 111.19973692631956,
+      "RIGHT": 109.21260231103564
+    },
+    "training_treasure_analysis": {
+      "ep0-1000": {
+        "mean_treasures": 2.913,
+        "max_treasures": 5,
+        "frac_collecting_4plus": 0.077
+      },
+      "ep1000-2500": {
+        "mean_treasures": 2.990666666666667,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.0006666666666666666
+      },
+      "ep2500-5000": {
+        "mean_treasures": 2.9932,
+        "max_treasures": 3,
+        "frac_collecting_4plus": 0.0
+      }
+    },
+    "t0t1_first_episode": "MISSING (per-treasure identity not logged during training)",
+    "per_treasure_freq_stoch": {
+      "T0": 0.0,
+      "T1": 0.0,
+      "T2": 1.0,
+      "T3": 1.0,
+      "T4": 1.0
+    }
+  },
+  "seed_456": {
+    "seed": 456,
+    "greedy_det_path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "greedy_det_steps": 22,
+    "greedy_det_return": 142.0,
+    "greedy_det_treasure_set": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "greedy_det_goal_reached": true,
+    "v_start_mask0": 112.86883506176375,
+    "best_first_action": "DOWN",
+    "q_start_mask0": {
+      "UP": 111.09190537352924,
+      "DOWN": 112.86883506176375,
+      "LEFT": 110.98647695987019,
+      "RIGHT": 108.44337055367276
+    },
+    "training_treasure_analysis": {
+      "ep0-1000": {
+        "mean_treasures": 2.907,
+        "max_treasures": 5,
+        "frac_collecting_4plus": 0.071
+      },
+      "ep1000-2500": {
+        "mean_treasures": 2.989333333333333,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.0006666666666666666
+      },
+      "ep2500-5000": {
+        "mean_treasures": 2.9956,
+        "max_treasures": 3,
+        "frac_collecting_4plus": 0.0
+      }
+    },
+    "t0t1_first_episode": "MISSING (per-treasure identity not logged during training)",
+    "per_treasure_freq_stoch": {
+      "T0": 0.0,
+      "T1": 0.0,
+      "T2": 1.0,
+      "T3": 1.0,
+      "T4": 0.982
+    }
+  },
+  "seed_789": {
+    "seed": 789,
+    "greedy_det_path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "greedy_det_steps": 22,
+    "greedy_det_return": 142.0,
+    "greedy_det_treasure_set": [
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "greedy_det_goal_reached": true,
+    "v_start_mask0": 113.16050562709786,
+    "best_first_action": "DOWN",
+    "q_start_mask0": {
+      "UP": 110.9440672137193,
+      "DOWN": 113.16050562709786,
+      "LEFT": 110.86366887609506,
+      "RIGHT": 109.84349011309388
+    },
+    "training_treasure_analysis": {
+      "ep0-1000": {
+        "mean_treasures": 2.924,
+        "max_treasures": 5,
+        "frac_collecting_4plus": 0.085
+      },
+      "ep1000-2500": {
+        "mean_treasures": 2.985333333333333,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.0006666666666666666
+      },
+      "ep2500-5000": {
+        "mean_treasures": 2.9908,
+        "max_treasures": 3,
+        "frac_collecting_4plus": 0.0
+      }
+    },
+    "t0t1_first_episode": "MISSING (per-treasure identity not logged during training)",
+    "per_treasure_freq_stoch": {
+      "T0": 0.0,
+      "T1": 0.0,
+      "T2": 1.0,
+      "T3": 1.0,
+      "T4": 1.0
+    }
+  },
+  "seed_1024": {
+    "seed": 1024,
+    "greedy_det_path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "greedy_det_steps": 28,
+    "greedy_det_return": 157.0,
+    "greedy_det_treasure_set": [
+      "T0",
+      "T1",
+      "T2",
+      "T4"
+    ],
+    "greedy_det_goal_reached": true,
+    "v_start_mask0": 118.22699634322223,
+    "best_first_action": "DOWN",
+    "q_start_mask0": {
+      "UP": 116.21677648508125,
+      "DOWN": 118.22699634322223,
+      "LEFT": 116.02570120193367,
+      "RIGHT": 113.12914205913795
+    },
+    "training_treasure_analysis": {
+      "ep0-1000": {
+        "mean_treasures": 3.007,
+        "max_treasures": 5,
+        "frac_collecting_4plus": 0.134
+      },
+      "ep1000-2500": {
+        "mean_treasures": 3.7786666666666666,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.7793333333333333
+      },
+      "ep2500-5000": {
+        "mean_treasures": 3.9416,
+        "max_treasures": 4,
+        "frac_collecting_4plus": 0.9416
+      }
+    },
+    "t0t1_first_episode": "MISSING (per-treasure identity not logged during training)",
+    "per_treasure_freq_stoch": {
+      "T0": 1.0,
+      "T1": 1.0,
+      "T2": 1.0,
+      "T3": 0.0,
+      "T4": 0.946
+    }
+  },
+  "group_analysis": {
+    "high_return_seeds": [
+      42,
+      1024
+    ],
+    "high_return_mean": 157.0,
+    "high_return_treasure_sets": [
+      [
+        "T0",
+        "T1",
+        "T2",
+        "T4"
+      ],
+      [
+        "T0",
+        "T1",
+        "T2",
+        "T4"
+      ]
+    ],
+    "low_return_seeds": [
+      123,
+      456,
+      789
+    ],
+    "low_return_mean": 142.0,
+    "low_return_treasure_sets": [
+      [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      [
+        "T2",
+        "T3",
+        "T4"
+      ]
+    ]
+  }
+}

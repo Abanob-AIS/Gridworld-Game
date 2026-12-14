@@ -1,0 +1,548 @@
+{
+  "unit_between_runs": "training seed (QL, REINFORCE) / planning seed (VI)",
+  "unit_within_run": "episode, inside one frozen policy",
+  "rows": [
+    {
+      "condition": "original",
+      "condition_label": "Original",
+      "method": "vi",
+      "method_label": "Value Iteration",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 153.69,
+      "sd_return_episodes": 4.161829925805779,
+      "between_seed_sd": 0.0,
+      "between_seed_ci95": 0.0,
+      "between_seed_min": 153.69,
+      "between_seed_max": 153.69,
+      "within_policy_sd": 4.165164725960881,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 31.996,
+      "policy_means": {
+        "42": 153.69,
+        "123": 153.69,
+        "456": 153.69,
+        "789": 153.69,
+        "1024": 153.69
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      }
+    },
+    {
+      "condition": "original",
+      "condition_label": "Original",
+      "method": "ql",
+      "method_label": "Q-Learning",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 143.718,
+      "sd_return_episodes": 8.453582744877451,
+      "between_seed_sd": 7.5712321322225975,
+      "between_seed_ci95": 9.39941925314384,
+      "between_seed_min": 137.996,
+      "between_seed_max": 152.016,
+      "within_policy_sd": 5.041117374127911,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 27.492,
+      "policy_means": {
+        "42": 152.004,
+        "123": 138.44,
+        "456": 138.134,
+        "789": 137.996,
+        "1024": 152.016
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      }
+    },
+    {
+      "condition": "original",
+      "condition_label": "Original",
+      "method": "rf",
+      "method_label": "REINFORCE",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 119.7384,
+      "sd_return_episodes": 10.220516083819243,
+      "between_seed_sd": 0.4816355468609027,
+      "between_seed_ci95": 0.5979336458191337,
+      "between_seed_min": 119.134,
+      "between_seed_max": 120.406,
+      "within_policy_sd": 10.00362901997312,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 20.862,
+      "policy_means": {
+        "42": 119.626,
+        "123": 120.406,
+        "456": 119.99,
+        "789": 119.134,
+        "1024": 119.536
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      }
+    },
+    {
+      "condition": "variant1_start",
+      "condition_label": "V1: Start state",
+      "method": "vi",
+      "method_label": "Value Iteration",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 170.704,
+      "sd_return_episodes": 5.063856342395839,
+      "between_seed_sd": 0.0,
+      "between_seed_ci95": 0.0,
+      "between_seed_min": 170.704,
+      "between_seed_max": 170.704,
+      "within_policy_sd": 5.067913920244306,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 34.4,
+      "policy_means": {
+        "42": 170.704,
+        "123": 170.704,
+        "456": 170.704,
+        "789": 170.704,
+        "1024": 170.704
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": 17.01400000000001,
+      "delta_return_pct": 11.070336391437316,
+      "delta_success_pp": 0.0
+    },
+    {
+      "condition": "variant1_start",
+      "condition_label": "V1: Start state",
+      "method": "ql",
+      "method_label": "Q-Learning",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": -131.3268,
+      "sd_return_episodes": 134.4367765922711,
+      "between_seed_sd": 90.04910466628749,
+      "between_seed_ci95": 111.7928064213502,
+      "between_seed_min": -203.928,
+      "between_seed_max": 23.794,
+      "within_policy_sd": 97.27759440743499,
+      "success_rate": 0.2212,
+      "success_ci95": [
+        0.20536446618096577,
+        0.2378910496631675
+      ],
+      "between_seed_success_sd": 0.32600184048560216,
+      "mean_steps": 173.1868,
+      "policy_means": {
+        "42": -177.172,
+        "123": -136.864,
+        "456": -162.464,
+        "789": 23.794,
+        "1024": -203.928
+      },
+      "policy_success": {
+        "42": 0.008,
+        "123": 0.142,
+        "456": 0.068,
+        "789": 0.798,
+        "1024": 0.09
+      },
+      "delta_return": -275.0448,
+      "delta_return_pct": -191.37811547614078,
+      "delta_success_pp": -77.88
+    },
+    {
+      "condition": "variant1_start",
+      "condition_label": "V1: Start state",
+      "method": "rf",
+      "method_label": "REINFORCE",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 31.4608,
+      "sd_return_episodes": 90.18119938684083,
+      "between_seed_sd": 35.15232139133916,
+      "between_seed_ci95": 43.64037460590424,
+      "between_seed_min": -5.162,
+      "between_seed_max": 64.852,
+      "within_policy_sd": 82.6764575791735,
+      "success_rate": 0.8888,
+      "success_ci95": [
+        0.8758748064990798,
+        0.9005321355375091
+      ],
+      "between_seed_success_sd": 0.0894046978631436,
+      "mean_steps": 68.6904,
+      "policy_means": {
+        "42": -5.162,
+        "123": 38.138,
+        "456": -5.162,
+        "789": 64.638,
+        "1024": 64.852
+      },
+      "policy_success": {
+        "42": 0.796,
+        "123": 0.904,
+        "456": 0.796,
+        "789": 0.974,
+        "1024": 0.974
+      },
+      "delta_return": -88.2776,
+      "delta_return_pct": -73.725388012534,
+      "delta_success_pp": -11.119999999999997
+    },
+    {
+      "condition": "variant2_transition",
+      "condition_label": "V2: Dynamics",
+      "method": "vi",
+      "method_label": "Value Iteration",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 142.378,
+      "sd_return_episodes": 9.991749097130493,
+      "between_seed_sd": 0.0,
+      "between_seed_ci95": 0.0,
+      "between_seed_min": 142.378,
+      "between_seed_max": 142.378,
+      "within_policy_sd": 9.999755307627526,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 42.244,
+      "policy_means": {
+        "42": 142.378,
+        "123": 142.378,
+        "456": 142.378,
+        "789": 142.378,
+        "1024": 142.378
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -11.312000000000012,
+      "delta_return_pct": -7.360270674734863,
+      "delta_success_pp": 0.0
+    },
+    {
+      "condition": "variant2_transition",
+      "condition_label": "V2: Dynamics",
+      "method": "ql",
+      "method_label": "Q-Learning",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 132.3232,
+      "sd_return_episodes": 12.492124039778428,
+      "between_seed_sd": 5.232366309806682,
+      "between_seed_ci95": 6.495799332659025,
+      "between_seed_min": 128.314,
+      "between_seed_max": 138.386,
+      "within_policy_sd": 11.370843071631253,
+      "success_rate": 0.9996,
+      "success_ci95": [
+        0.9977375565610859,
+        0.9999293885044483
+      ],
+      "between_seed_success_sd": 0.0008944271909999166,
+      "mean_steps": 36.1304,
+      "policy_means": {
+        "42": 137.708,
+        "123": 128.7,
+        "456": 128.508,
+        "789": 128.314,
+        "1024": 138.386
+      },
+      "policy_success": {
+        "42": 0.998,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -11.394799999999975,
+      "delta_return_pct": -7.928582362682459,
+      "delta_success_pp": -0.039999999999995595
+    },
+    {
+      "condition": "variant2_transition",
+      "condition_label": "V2: Dynamics",
+      "method": "rf",
+      "method_label": "REINFORCE",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 109.3256,
+      "sd_return_episodes": 13.79448077021705,
+      "between_seed_sd": 0.5569315936450326,
+      "between_seed_ci95": 0.6914110481056499,
+      "between_seed_min": 108.84,
+      "between_seed_max": 110.24,
+      "within_policy_sd": 13.78466747007062,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 26.666,
+      "policy_means": {
+        "42": 108.84,
+        "123": 110.24,
+        "456": 109.396,
+        "789": 109.216,
+        "1024": 108.936
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -10.412800000000004,
+      "delta_return_pct": -8.696291248254532,
+      "delta_success_pp": 0.0
+    },
+    {
+      "condition": "variant3b_treasure_only",
+      "condition_label": "V3b: Treasure only",
+      "method": "vi",
+      "method_label": "Value Iteration",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 92.94,
+      "sd_return_episodes": 3.834355345082788,
+      "between_seed_sd": 0.0,
+      "between_seed_ci95": 0.0,
+      "between_seed_min": 92.94,
+      "between_seed_max": 92.94,
+      "within_policy_sd": 3.837427745692004,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 31.996,
+      "policy_means": {
+        "42": 92.94,
+        "123": 92.94,
+        "456": 92.94,
+        "789": 92.94,
+        "1024": 92.94
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -60.75,
+      "delta_return_pct": -39.52762053484287,
+      "delta_success_pp": 0.0
+    },
+    {
+      "condition": "variant3b_treasure_only",
+      "condition_label": "V3b: Treasure only",
+      "method": "ql",
+      "method_label": "Q-Learning",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 93.096,
+      "sd_return_episodes": 4.32368612467208,
+      "between_seed_sd": 0.3064408588945038,
+      "between_seed_ci95": 0.38043558284051426,
+      "between_seed_min": 92.814,
+      "between_seed_max": 93.44,
+      "within_policy_sd": 4.293451343579827,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 27.492,
+      "policy_means": {
+        "42": 92.814,
+        "123": 93.44,
+        "456": 93.404,
+        "789": 92.996,
+        "1024": 92.826
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -50.621999999999986,
+      "delta_return_pct": -35.22314532626393,
+      "delta_success_pp": 0.0
+    },
+    {
+      "condition": "variant3b_treasure_only",
+      "condition_label": "V3b: Treasure only",
+      "method": "rf",
+      "method_label": "REINFORCE",
+      "n_policies": 5,
+      "n_episodes": 2500,
+      "mean_return": 91.1604,
+      "sd_return_episodes": 7.596061604592231,
+      "between_seed_sd": 0.5716824293259339,
+      "between_seed_ci95": 0.7097236934555321,
+      "between_seed_min": 90.334,
+      "between_seed_max": 91.906,
+      "within_policy_sd": 7.200812104712878,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.9984657176396461,
+        0.9999999999999998
+      ],
+      "between_seed_success_sd": 0.0,
+      "mean_steps": 20.862,
+      "policy_means": {
+        "42": 91.186,
+        "123": 91.906,
+        "456": 91.37,
+        "789": 90.334,
+        "1024": 91.006
+      },
+      "policy_success": {
+        "42": 1.0,
+        "123": 1.0,
+        "456": 1.0,
+        "789": 1.0,
+        "1024": 1.0
+      },
+      "delta_return": -28.578000000000003,
+      "delta_return_pct": -23.86703012567397,
+      "delta_success_pp": 0.0
+    }
+  ],
+  "rankings": {
+    "original": [
+      "vi",
+      "ql",
+      "rf"
+    ],
+    "variant1_start": [
+      "vi",
+      "rf",
+      "ql"
+    ],
+    "variant2_transition": [
+      "vi",
+      "ql",
+      "rf"
+    ],
+    "variant3b_treasure_only": [
+      "ql",
+      "vi",
+      "rf"
+    ]
+  },
+  "protocol_checks": {
+    "conditions_are_exactly_four": 4,
+    "official_variants_are_exactly_three": 3,
+    "policies_per_method": {
+      "vi": [
+        5
+      ],
+      "ql": [
+        5
+      ],
+      "rf": [
+        5
+      ]
+    },
+    "episodes_per_policy_per_condition": {
+      "Original/vi": [
+        500
+      ],
+      "Original/ql": [
+        500
+      ],
+      "Original/rf": [
+        500
+      ],
+      "V1: Start state/vi": [
+        500
+      ],
+      "V1: Start state/ql": [
+        500
+      ],
+      "V1: Start state/rf": [
+        500
+      ],
+      "V2: Dynamics/vi": [
+        500
+      ],
+      "V2: Dynamics/ql": [
+        500
+      ],
+      "V2: Dynamics/rf": [
+        500
+      ],
+      "V3b: Treasure only/vi": [
+        500
+      ],
+      "V3b: Treasure only/ql": [
+        500
+      ],
+      "V3b: Treasure only/rf": [
+        500
+      ]
+    },
+    "total_episodes": 30000,
+    "evaluation_seed_blocks": [
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ]
+  }
+}

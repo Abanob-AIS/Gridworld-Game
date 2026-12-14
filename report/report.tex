@@ -1,0 +1,2408 @@
+% =====================================================================
+%  Smart Treasure Hunter — Final Report (AIE322 Advanced Machine Learning)
+%  Compile from the report/ directory:
+%      pdflatex report.tex
+%      pdflatex report.tex
+%  Figures are in report/figures/ (PDF vector + PNG).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[algorithm]{font=small,labelfont=bf}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Smart Treasure Hunter}\\[2pt]
+\large A Comparative Study of Value Iteration, Q-Learning and REINFORCE\\[2pt]
+\large with a Robustness Study under Unseen Environments}
+\author{AIE322 --- Advanced Machine Learning\\Alamein International University --- Faculty of Computer Science \& Engineering}
+\date{December 2026}
+
+\begin{document}
+
+% =====================================================================
+% TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\centering
+{\Large\bfseries Alamein International University\\[2pt]}
+{\large Faculty of Computer Science \& Engineering\\[18pt]}
+{\LARGE\bfseries AIE322 --- Advanced Machine Learning\\[10pt]}
+{\LARGE\bfseries Smart Treasure Hunter\\[6pt]}
+{\Large A Comparative Study of Value Iteration, Q-Learning and REINFORCE\\
+with a Robustness Study under Unseen Environments\\[22pt]}
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.7cm}p{2.1cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\textbf{Team member} & \textbf{Student ID} & \textbf{Primary responsibility}\\
+\midrule
+Abanob Yousry Fahmy Abdelmaseh & 23101861 & Q-Learning; overview \& pipeline\\
+Omar Mohamed Ahmed Abdelal Hussein & 23101872 & Value Iteration\\
+Peter Moawad Moawad & 23101374 & REINFORCE\\
+Ahmed Tariq Mohammed Alsaid Youssef & 23101354 & Results \& evaluation\\
+\bottomrule
+\end{tabular}
+
+\vspace{12pt}
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{Note.} Section B1C. The names and student IDs are those supplied by the
+team. The official spelling of the names of Ahmed Tariq Mohammed Alsaid Youssef
+and Peter Moawad Moawad is pending confirmation against the registration record.
+\end{minipage}
+
+\vfill
+{\large December 2026}
+\end{titlepage}
+
+% =====================================================================
+\begin{abstract}
+\noindent
+This report presents a complete reinforcement-learning (RL) study of a custom
+$10\times10$ gridworld, \emph{Smart Treasure Hunter}. An agent must travel from
+a start cell to a goal cell, collect five one-shot treasures and avoid two
+traps while paying a cost for every step, under stochastic action execution.
+Three fundamentally different algorithms were implemented \emph{from scratch in
+NumPy}: model-based Value Iteration (VI), tabular Q-Learning (QL) and the
+policy-gradient algorithm REINFORCE with a hand-written multi-layer perceptron
+and Adam. All algorithms share one environment, one reward schedule and one
+evaluation protocol (five independent training seeds for the learned methods,
+five disjoint evaluation seed blocks, 100 episodes per block, greedy action
+selection). VI reaches a mean undiscounted return of $153.69$, Q-Learning
+$143.72\pm7.57$ across its five policies, and REINFORCE $119.74\pm0.48$.
+Beyond the mandatory comparison, the report contains the full optional bonus:
+the frozen policies are evaluated on the original environment and three
+held-out variants that each change exactly one design factor (starting-state
+distribution, transition dynamics, single reward component), with 30\,000
+official evaluation episodes. A separate exploratory five-condition study adds
+27\,500 episodes and includes a three-value reward-schedule condition. The bonus exposes a
+qualitative weakness that the original benchmark hides: the ranking of the
+methods \emph{is not robust}. Under a new start distribution Q-Learning
+collapses from $143.72$ to $-131.33$ (success $22.1\%$) because its greedy
+policy loops: start states that were never reached keep an all-zero Q-row, and
+routes learned from the original start form closed cycles when entered from the
+south-west. The policy-gradient ranking reverses under a changed reward schedule.
+VI is the most robust method overall (100\,\% success in every condition and
+the best worst-case retention: $0.61$ over the three official variants, $0.43$
+if the exploratory V3 condition is also counted), yet it obtains the
+\emph{lowest} return under the three-value reward variant because its frozen
+policy keeps optimising the old reward. Two controlled extensions are reported as well: a tabular
+Actor-Critic, whose hyperparameters were fixed once instead of tuned like the
+baselines, reaches $134.88\pm0.09$ with $100\%$ success, while an
+optimistic-initialisation Q-Learning candidate fails and is documented as a
+negative result. All code, configurations, seeds and raw evaluation data are
+included for exact reproduction.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Project objective and game description}
+\label{sec:intro}
+
+\subsection{Objective}
+The project has four objectives:
+\begin{enumerate}
+  \item design a non-trivial but fully specified Markov decision process (MDP)
+        and implement it as a reproducible environment;
+  \item implement one model-based dynamic-programming method, one temporal-difference
+        method and one policy-gradient method entirely in NumPy, without any RL
+        library or automatic differentiation;
+  \item compare the three methods under identical rewards, episode limits and
+        evaluation protocols, with variability across seeds and with statistical
+        tests;
+  \item measure how the trained, \emph{frozen} policies behave when the
+        environment changes in ways that were never seen during training
+        (the optional bonus).
+\end{enumerate}
+The guiding question is not only \emph{which algorithm wins} on the training
+distribution, but also \emph{why} it wins and whether that conclusion survives a
+change of the environment.
+
+\subsection{The game}
+\emph{Smart Treasure Hunter} is a $10\times10$ gridworld (Figure~\ref{fig:map}).
+The agent starts at the top-left cell $(0,0)$, the goal is the bottom-right cell
+$(9,9)$, and the map contains 16 walls, 5 treasures $T_0,\dots,T_4$ and 2 traps.
+At every cell the agent chooses one of four moves; the environment may execute a
+different move with a small probability. Each treasure pays its reward once and
+then behaves like an empty cell. Reaching the goal terminates the episode; after
+200 steps the episode is truncated. The undiscounted episode return is the sum of
+the rewards actually received, which is the quantity reported in every table.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.70\textwidth]{figures/fig_env_map.pdf}
+  \caption{The training environment. Rows increase downwards, columns to the
+  right; the agent starts at \textit{S}\,$=(0,0)$ and the goal \textit{G}\,$=(9,9)$
+  ends the episode with $+100$. Treasures $T_0$--$T_4$ pay $+20$ once, traps
+  pay $-15$ on every entry, walls are impassable and every other transition pays
+  the step cost $-1$. Map validated by breadth-first search: 18 steps from start
+  to goal, all treasures reachable, a trap-free route exists.}
+  \label{fig:map}
+\end{figure}
+
+\subsection{Why this environment}
+The map was designed so that several behaviours are plausible and the optimal
+policy is not obvious. The shortest start--goal path (18 steps) collects no
+treasure; a northern loop collects $\{T_0,T_1,T_2,T_4\}$ in 28 steps; a southern
+loop collects $\{T_2,T_3,T_4\}$ in 22 steps; a full tour of all five treasures
+needs 38 steps. The environment therefore separates \emph{going to the goal
+quickly} from \emph{collecting rewards on the way}, which is exactly the tension
+that distinguishes the three algorithms. Walls create bottlenecks that make
+rarely-visited state--action pairs likely, and the two traps create asymmetric
+risk.
+
+\subsection{Deliverables}
+The repository contains the environment, the three agents, the training and
+evaluation pipeline, the bonus evaluation, every figure of this report (vector
+PDF and 300-dpi PNG), the raw results (JSON/CSV/NPZ), a 58-test suite, the
+contribution log, and this report with its LaTeX source.
+
+% =====================================================================
+\section{MDP design: state, action, transition, reward, termination}
+\label{sec:mdp}
+
+\subsection{State}
+A state records the agent position $p=(r,c)$ and which treasures have already
+been collected. Because a treasure is one-shot, the second component is a
+bitmask
+\begin{equation}
+  m=\sum_{i=0}^{4} b_i 2^{i},\qquad b_i\in\{0,1\},
+  \label{eq:mask}
+\end{equation}
+where $b_i=1$ means treasure $T_i$ has been collected. The state is the pair
+$s=(p,m)$. For tabular methods it is mapped to a single integer
+\begin{equation}
+  s_{\text{idx}} = p_{\text{idx}}\cdot 2^{5} + m,
+  \qquad p_{\text{idx}}=10r+c,
+  \label{eq:stateindex}
+\end{equation}
+so the tabular state space has $100\times 32 = 3200$ entries
+(Figure~\ref{fig:state}). Wall cells are unreachable and are excluded from the
+transition model; goal states are terminal and are not source states.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_state_representation.pdf}
+  \caption{State representation. (a) The position index $p=10r+c$. (b) The
+  learned methods use either a 100-dimensional one-hot position vector plus five
+  treasure bits (105 inputs) or, in the ablation of Section~\ref{sec:ablation},
+  two normalised coordinates plus five bits (7 inputs). (c) The integer state
+  index combines both components; the tabular state space therefore contains
+  $3200$ states.}
+  \label{fig:state}
+\end{figure}
+
+\subsection{Action space}
+$\Acal=\{0,1,2,3\}$ in the fixed order UP, DOWN, LEFT, RIGHT, with the
+row/column deltas $(-1,0)$, $(1,0)$, $(0,-1)$, $(0,1)$. The action interface is
+identical for all algorithms and for all bonus variants.
+
+\subsection{Transition function}
+Let $\sigma=0.1$ be the slip probability. The executed action is
+\begin{equation}
+  \tilde a =
+  \begin{cases}
+    a, & \text{with probability } 1-\sigma,\\
+    u\sim\text{Uniform}(\Acal), & \text{with probability } \sigma,
+  \end{cases}
+  \label{eq:slip}
+\end{equation}
+so the intended action is executed with probability
+$1-\sigma+\sigma/4=0.925$ and each other action with $\sigma/4=0.025$.
+Given the executed action, the transition is deterministic: moving outside the
+grid or into a wall leaves the agent in place, and entering a treasure cell sets
+the corresponding bit if it was unset. Formally,
+\begin{equation}
+  P(s'\mid s,a)=\sum_{\tilde a\in\Acal} \Pr(\tilde a\mid a)\,
+  \mathbf{1}\!\left[s'=f(s,\tilde a)\right],
+  \label{eq:transition}
+\end{equation}
+where $f$ is the deterministic step function. A single implementation of $f$ is
+shared by the interactive environment and by the transition model used by VI;
+this removes any possibility of the planner and the simulator disagreeing
+(Figures~\ref{fig:mdp} and~\ref{fig:envlogic}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_mdp.pdf}
+  \caption{MDP transition diagram for one decision step. The intended action is
+  executed with probability $0.925$; each of the other three actions is executed
+  with probability $0.025$. Entering a treasure cell updates the bitmask; entering
+  the goal cell terminates the episode; exceeding the 200-step limit truncates it.
+  The optimal value satisfies the Bellman optimality equation shown at the bottom.}
+  \label{fig:mdp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_env_logic.pdf}
+  \caption{Environment logic for one interaction. The slip draw, the shared
+  deterministic move, the cell reward and the two episode-ending conditions are
+  the complete transition semantics; the model used by VI is generated from the
+  same move function.}
+  \label{fig:envlogic}
+\end{figure}
+
+\subsection{Reward}
+The reward depends only on the cell entered and on whether the treasure was
+already collected:
+\begin{equation}
+  R(s,a,s')=
+  \begin{cases}
+    +100 & \text{goal cell},\\
+    +20 & \text{uncollected treasure},\\
+    -15 & \text{trap},\\
+    -1 & \text{any other transition, including bumping a wall}.
+  \end{cases}
+  \label{eq:reward}
+\end{equation}
+The same schedule is used for all three algorithms; it was never modified to
+favour a method. The reward is deliberately sparse in one respect (the goal is
+worth 100) and dense in another (step cost and treasure rewards shape the route).
+
+\subsection{Termination and truncation}
+There are two distinct ways for an episode to end:
+\begin{itemize}
+  \item \textbf{true termination}: the agent enters the goal cell, receives
+        $+100$ and the episode ends. Goal states have $V=0$ and no bootstrap;
+  \item \textbf{truncation}: the step counter reaches 200. The episode ends but
+        the state is not terminal, so Q-Learning \emph{does} bootstrap from
+        $Q(s',\cdot)$ on that transition. VI, being an infinite-horizon planner,
+        does not model the step limit at all; this is a deliberate,
+        method-specific approximation discussed in Section~\ref{sec:limits}.
+\end{itemize}
+An episode is a \emph{success} if and only if the goal was reached within the
+limit. This definition is used unchanged in the original evaluation and in every
+bonus variant.
+
+\subsection{Objective}
+All methods optimise the discounted return
+\begin{equation}
+  G_t=\sum_{k=0}^{T-t-1}\gamma^{k}r_{t+k+1},\qquad \gamma=0.99,
+  \label{eq:return}
+\end{equation}
+while the reported metric is the undiscounted episode return. The two differ by
+a small, quantified amount (Section~\ref{sec:optimality}).
+
+\FloatBarrier
+\subsection{Algorithm 1: General Agent--Environment Interaction Workflow}
+\label{sec:interaction}
+
+Figure~\ref{fig:envlogic} fixes the semantics of a single transition. The loop
+that surrounds it --- environment construction, reset, action selection, step,
+bookkeeping and episode end --- is identical for the three methods, because all
+of them are evaluated by the same \code{evaluate\_policy} function of
+\code{evaluation/evaluator.py}. Algorithm~\ref{alg:interaction} states that
+workflow as it is executed in the experiments.
+
+\begin{algorithm}[t]
+\caption{Evaluation loop shared by the three agents. The body of the
+method-specific action statement is given in the text.}
+\label{alg:interaction}
+\begin{algorithmic}[1]
+\Require policy $\pi$ (VI table, QL table or REINFORCE network), seeds $S$,
+         $N$ episodes per seed
+\Ensure mean and standard deviation of the return and of the length, and the
+        success rate
+\For{each seed $k\in S$}
+  \For{$e=1$ \textbf{to} $N$}
+    \State $env\gets$ \code{TreasureHunterEnv(slip\_prob=0.1,
+           max\_steps=200, seed=10000k+e)}
+    \State $s\gets$ \code{env.reset()} \Comment{start cell, treasure mask 0}
+    \State $G\gets 0$;\quad $T\gets 0$;\quad $done\gets$ \textbf{false}
+    \While{not $done$}
+      \State $a\gets\pi(s)$ \Comment{greedy; ties to lowest action index}
+      \State $s',r,done,info\gets$ \code{env.step(a)}
+             \Comment{slip draw, move; done at goal or timeout}
+      \State $G\gets G+r$;\quad $T\gets T+1$;\quad $s\gets s'$
+    \EndWhile
+    \State store $G$, $T$ and \code{info[goal\_reached]} in block $k$
+  \EndFor
+\EndFor
+\State \Return the aggregate statistics of $G$, $T$ and the success flags
+\end{algorithmic}
+\end{algorithm}
+
+The loop is shared, but one statement is method-specific: the action
+$a\gets\pi(s)$. VI reads its precomputed array (Eq.~\ref{eq:vi-policy}), QL
+takes $\argmax_a Q(s,a)$ from the frozen table, and REINFORCE encodes $s$,
+evaluates the network and takes the $\argmax$ of the softmax output, with the
+same lowest-index tie-break in all three cases. No Bellman backup, no
+Q-Learning update (Eq.~\ref{eq:ql}), no $\varepsilon$-exploration and no
+gradient step occurs inside this loop: training
+(Sections~\ref{sec:vi}--\ref{sec:rf}) ends before evaluation starts and all
+three policies are frozen. The only reward that enters the return is the one
+returned by \code{env.step}, i.e. the schedule of Eq.~\ref{eq:reward}.
+
+% =====================================================================
+\section{Algorithms}
+\label{sec:algorithms}
+
+The three algorithms differ in what they assume and what they represent:
+VI assumes a known model and computes the optimal value function exactly; QL
+learns action values from interaction; REINFORCE directly parameterises the
+policy and follows an estimate of the policy gradient.
+
+\subsection{Value Iteration (model-based dynamic programming)}
+\label{sec:vi}
+The value-iteration loop is summarised in Figure~\ref{fig:algovi}. It applies
+the Bellman optimality operator to the full model
+$P(s'\mid s,a)$ until the value function stops changing:
+\begin{equation}
+  V_{k+1}(s)=\max_{a\in\Acal}\sum_{s'}P(s'\mid s,a)
+  \left[R(s,a,s')+\gamma V_k(s')\right],
+  \qquad V_0(s)=0 .
+  \label{eq:vi}
+\end{equation}
+The loop stops when $\max_s|V_{k+1}(s)-V_k(s)|<\theta$ with $\theta=10^{-6}$.
+The policy is then extracted greedily,
+\begin{equation}
+  \pi(s)=\argmax_{a}\sum_{s'}P(s'\mid s,a)\left[R(s,a,s')+\gamma V(s')\right],
+  \label{eq:vi-policy}
+\end{equation}
+with ties broken towards the lowest action index so that the result is
+deterministic. Because a full sweep touches every one of the 3200 states, the
+resulting table defines an action for \emph{every} reachable state, including
+states that are never visited under the training start distribution. This
+property turns out to be decisive for robustness (Section~\ref{sec:bonus}).
+The implementation converges in 44 sweeps in $0.81$~s; a deterministic
+($\sigma=0$) sanity version converges in 27 sweeps and yields
+$V(0,0)=125.64$ (Figure~\ref{fig:convergence}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig_algo_vi.pdf}
+  \caption{Value Iteration: initialise $V_0=0$, sweep every state with the
+  Bellman optimality operator until $\max_s|\Delta V|<\theta$, then extract the
+  greedy policy.}
+  \label{fig:algovi}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig_algo_ql.pdf}
+  \caption{Q-Learning: one table update per interaction, $\varepsilon$ decayed
+  once per episode, greedy policy returned after 5000 episodes.}
+  \label{fig:algoql}
+\end{figure}
+
+\subsection{Q-Learning (temporal-difference control)}
+\label{sec:ql}
+The Q-Learning loop is summarised in Figure~\ref{fig:algoql}. QL estimates
+$Q(s,a)$ from experience with the update
+\begin{equation}
+  Q(s,a)\leftarrow Q(s,a)+\alpha\left[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\right].
+  \label{eq:ql}
+\end{equation}
+The target is corrected at the two kinds of episode end: on a true terminal
+(goal) the target is $r$ with no bootstrap, whereas on truncation the target is
+$r+\gamma\max_{a'}Q(s',a')$ because the step limit is not part of the state.
+Exploration is $\varepsilon$-greedy with multiplicative per-episode decay
+\begin{equation}
+  \varepsilon_{t+1}=\max\!\left(\varepsilon_{\min},\,
+  \varepsilon_t\cdot 0.999\right),\qquad
+  \varepsilon_0=1.0,\ \varepsilon_{\min}=0.01,
+  \label{eq:epsilon}
+\end{equation}
+so $\varepsilon$ reaches $0.01$ at episode $4603$. The Q-table is initialised to
+zero and ties are broken towards the lowest action index, the same rule used by
+VI. With $\alpha=0.1$ and 5000 episodes the agent performs between 208\,000 and
+244\,000 environment steps.
+
+\subsection{REINFORCE (Monte-Carlo policy gradient)}
+\label{sec:rf}
+REINFORCE parameterises the policy directly by a softmax over a one-hidden-layer
+network and performs gradient ascent on
+\begin{equation}
+  J(\theta)=\E_{\pi_\theta}\!\left[\sum_{t=0}^{T-1}\gamma^{t}r_{t+1}\right],
+  \qquad
+  \nabla_\theta J(\theta)=\E_{\pi_\theta}\!\left[\sum_{t}
+  \nabla_\theta\log\pi_\theta(a_t\mid s_t)\,G_t\right].
+  \label{eq:reinforce}
+\end{equation}
+The architecture is $105\to128\ (\text{ReLU})\to4\ (\text{softmax})$; the input is
+the one-hot position plus the five treasure bits. Forward pass, backpropagation
+and Adam are implemented manually in NumPy:
+\begin{align}
+  \vect{z}_1&=\vect{x}W_1+\vect{b}_1, &
+  \vect{h}&=\max(0,\vect{z}_1), &
+  \vect{\ell}&=\vect{h}W_2+\vect{b}_2, \label{eq:mlp}\\
+  \pi_\theta(a\mid s)&=\frac{e^{\ell_a}}{\sum_{b}e^{\ell_b}}, &
+  \nabla_{\ell}\mathcal{L}&=\frac{1}{N}\left(\vect{1}_{a}-\pi\right)\hat G . \label{eq:backprop}
+\end{align}
+Returns-to-go are normalised per batch of ten episodes,
+$\hat G=(G-\bar G)/(\mathrm{sd}(G)+\epsilon)$, which reduces the variance of the
+Monte-Carlo gradient. An entropy bonus with coefficient $\beta=0.01$ is added to
+discourage premature collapse, gradients are clipped by global norm at $1.0$, and
+a NaN guard aborts training if a parameter becomes non-finite. The finite-difference
+gradient check passes with a maximum relative error of $6.8\times10^{-8}$
+(Figure~\ref{fig:rf}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_algo_rf.pdf}
+  \caption{REINFORCE: the NumPy policy network (left) and the training loop
+  (right). Ten episodes are collected per update, returns-to-go are normalised
+  across the batch, and Adam applies 500 updates in total.}
+  \label{fig:rf}
+\end{figure}
+
+\subsection{Method-specific differences}
+Table~\ref{tab:differences} lists the differences that are intrinsic to the
+algorithms rather than artefacts of tuning. They matter for interpreting every
+result in Section~\ref{sec:results}: VI uses the model and is exact, QL is
+off-policy and reuses experience, REINFORCE is on-policy and has no value
+function. In addition, VI is deterministic and has no training seed, while QL and
+REINFORCE are trained five times with seeds $[42,123,456,789,1024]$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Method-specific differences.}
+\label{tab:differences}
+\begin{tabular}{@{}p{3.4cm}p{3.5cm}p{3.5cm}p{3.6cm}@{}}
+\toprule
+Aspect & Value Iteration & Q-Learning & REINFORCE\\
+\midrule
+Transition model & required & not used & not used\\
+Representation & table $V(s)$, $\pi(s)$ & table $Q(s,a)$ & MLP $\pi_\theta(a\mid s)$\\
+Goal handling & $V=0$, not a source state & no bootstrap & no bootstrap (MC)\\
+Truncation handling & not modelled & bootstrap & no bootstrap (MC)\\
+Exploration & none (exact max) & $\varepsilon$-greedy & stochastic policy\\
+Training seeds & none (deterministic) & 5 & 5\\
+Reuse of experience & full model sweeps & off-policy, full table & on-policy only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Implementation and training setup}
+\label{sec:implementation}
+
+\subsection{Software architecture}
+The code base is organised as a small library with a thin command-line entry
+point (Figure~\ref{fig:pipeline}). \code{config.py} is the single source of all
+hyperparameters; every module imports from it, so the environment, the agents,
+the evaluation and the bonus use exactly the same constants. The environment
+exposes \code{reset()}, \code{step(action)} and \code{get\_transition\_model()};
+the three agents implement a common interface
+(\code{select\_action}, \code{get\_policy}, \code{save}, \code{load}) which lets
+the evaluator treat them uniformly. All random streams are isolated: one
+generator for environment slip, one for $\varepsilon$-greedy or action sampling,
+one for weight initialisation, and one for the start-state sampling introduced
+for the bonus.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_pipeline.pdf}
+  \caption{Reproducible experiment pipeline. Tuning uses validation seeds that
+  are disjoint from training and evaluation. The bonus stage consumes the frozen
+  checkpoints produced by the training stage and never retrains or re-plans.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Hyperparameters}
+Table~\ref{tab:hyper} lists every hyperparameter and the values actually used.
+QL's learning rate and REINFORCE's configuration were selected on three
+validation seeds $[7000,8000,9000]$ that appear nowhere else; the selection is
+reported in Section~\ref{sec:tuning}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete training configuration. The wall-clock column holds one
+measurement per unit from the original run; repeated measurements, timer
+boundaries and the machine context are in Table~\ref{tab:timing}.}
+\label{tab:hyper}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Parameter & Value\\
+\midrule
+\multirow{7}{*}{Environment}
+ & grid size & $10\times10$ \\
+ & actions & 4 (UP, DOWN, LEFT, RIGHT) \\
+ & slip probability $\sigma$ & $0.10$ \\
+ & episode limit & 200 steps \\
+ & rewards & $+100$ goal, $+20$ treasure, $-15$ trap, $-1$ step \\
+ & discount $\gamma$ & $0.99$ \\
+ & training seeds & $42,123,456,789,1024$ \\
+\midrule
+\multirow{4}{*}{Value Iteration}
+ & convergence threshold $\theta$ & $10^{-6}$ \\
+ & tie tolerance & $10^{-9}$ (ties $\to$ lowest action) \\
+ & sweeps (stochastic / deterministic) & $44$ / $27$ \\
+ & wall-clock time & $0.81$~s \\
+\midrule
+\multirow{7}{*}{Q-Learning}
+ & learning rate $\alpha$ & $0.10$ (selected from $\{0.05,0.1,0.2\}$) \\
+ & initial / minimum $\varepsilon$ & $1.0$ / $0.01$ \\
+ & $\varepsilon$ decay & $0.999$ per episode \\
+ & episodes & 5000 \\
+ & environment steps & $2.08$--$2.44\times10^{5}$ \\
+ & wall-clock time & $2.1$--$2.9$~s per seed \\
+ & tie-breaking & lowest action index \\
+\midrule
+\multirow{9}{*}{REINFORCE}
+ & state encoding & one-hot position + 5 bits (105) \\
+ & hidden layer & 128 units, ReLU \\
+ & optimiser & Adam, lr $10^{-3}$, $\beta_1=0.9$, $\beta_2=0.999$ \\
+ & batch & 10 episodes per update (500 updates) \\
+ & return normalisation & per batch, $\epsilon=10^{-8}$ \\
+ & entropy bonus $\beta$ & $0.01$ \\
+ & gradient clip & global norm $1.0$ \\
+ & episodes / steps & 5000 / $1.91$--$2.12\times10^{5}$ \\
+ & wall-clock time & $11.8$--$16.8$~s per seed \\
+\midrule
+\multirow{4}{*}{Evaluation}
+ & evaluation seeds & $2000,3000,4000,5000,6000$ \\
+ & episodes per seed & 100 \\
+ & action selection & greedy / deterministic \\
+ & success definition & goal reached within 200 steps \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility and testing}
+Every random stream is seeded, training and evaluation seeds are disjoint, and
+\code{OMP\_NUM\_THREADS=1} is set for timing. Re-running REINFORCE with the
+same seed reproduces the training curves exactly (maximum absolute difference
+$0.0$ over all five seeds). The test suite contains 160 tests: 15 environment
+tests (state round-trips, wall bumps, one-shot treasures, traps, goal
+termination, truncation, transition-model normalisation, empirical frequencies),
+4 pre-training sanity checks (probability sums, terminal goal, deterministic
+consistency), 10 VI tests (including planner reproducibility and the existence
+of action-value ties), 6 QL tests, 3 finite-difference gradient checks, 8
+REINFORCE tests, 15 tests for the bonus variants (default-path preservation,
+interface compatibility in all five conditions, start-distribution sampling,
+invalid-start rejection, reward overrides, transition model and frozen loading),
+9 tests for the official compliance run (variant identity, frozen-policy hashes
+and episode accounting), 9 tests for evaluation aggregation and reproducibility,
+4 headless renderer /
+demo tests (including environment-variant selection), 5 Actor-Critic tests
+(softmax is a distribution, greedy argmax with lowest-index tie-break, sampled
+actions are valid, one episode updates both tables and logs, save/load
+round-trip), 3 optimistic-Q-Learning tests (the baseline still starts at zero,
+the extension starts optimistic and trains, the initial value survives
+save/load) and 69 tests for the estimated-model VI extension (dataset
+statistics, transition and reward estimation, planning on the estimate,
+frozen evaluation, the four fallback treatments and the goal-identity
+diagnostic). The finite-difference gradient check is part of the suite.
+
+The aggregation is checked twice. \code{evaluation.comparison.validate\_aggregation}
+raises if \code{mean\_return} is not the arithmetic mean of
+\code{per\_policy\_means}, and \code{tests/test\_evaluation.py} re-validates the
+stored \code{evaluation\_results.json}. This closes the defect described in
+Section~\ref{sec:protocol}.
+
+\subsection{Timing measurements and their context}
+\label{sec:timing}
+
+The wall-clock entries in Table~\ref{tab:hyper} are single measurements taken
+during the original training run. The CPU, operating system and library versions
+were not recorded at that time. To supply the missing context,
+\code{analysis\_scripts/timing\_benchmark.py} re-measures the same units on the
+project machine with one warm-up run and three repetitions, and stores the result
+in \code{experiments/results/timing\_benchmark.json}. Table~\ref{tab:timing}
+summarises it.
+
+The machine is an AMD Ryzen 7 6800H (8 cores, 16 logical processors) running
+Windows 11 Home Single Language (version 10.0.26300, build 26300, update 26H2),
+with Python 3.10.11, NumPy 1.26.4 and SciPy 1.15.3,
+and with \code{OMP\_NUM\_THREADS}, \code{OPENBLAS\_NUM\_THREADS} and
+\code{MKL\_NUM\_THREADS} all set to 1. No GPU is used: every agent is NumPy code
+on the CPU. The re-measured values agree with the stored single measurements
+within the same range (Q-Learning $2.60$~s against $2.1$--$2.9$~s, REINFORCE
+$12.41$~s against $11.8$--$16.8$~s, VI $0.97$~s against $0.81$~s), which supports
+using the stored values in the comparison.
+
+\paragraph{What the timers cover.} The training timers wrap the episode loop
+only. They exclude environment and agent construction, checkpoint saving,
+plotting and evaluation. The VI timer starts inside \code{solve()}, after the
+transition model is built, so the model build ($0.06\pm0.01$~s) is a separate
+row and is not part of either the $0.81$~s or the $0.97$~s; together they are
+approximately $1.03$~s for producing one VI policy from the model. Every
+$\pm$ value in Table~\ref{tab:timing} is one standard deviation over three runs,
+not a confidence interval. Evaluation is timed
+separately: 500 greedy episodes cost $0.06$~s (VI), $0.15$~s (Q-Learning) and
+$0.43$~s (REINFORCE). Constructing an environment costs less than $0.1$~ms and
+loading a checkpoint $1$--$2$~ms. The stored times in Table~\ref{tab:hyper} had
+no warm-up; the benchmark uses one warm-up and reports the mean, the standard
+deviation and the median with range.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Repeated timing measurements on the project machine
+(\code{experiments/results/timing\_benchmark.json}). Values are mean $\pm$
+standard deviation over 3 runs; the range is median (min--max).
+Training timers exclude environment construction, checkpoint I/O and
+evaluation.} 
+\label{tab:timing}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Unit & Work & Mean $\pm$ SD (s) & Median (range) (s)\\
+\midrule
+VI transition-model build & 2{,}656 states $\times$ 4 actions & $0.06\pm0.01$ & $0.05$ ($0.05$--$0.07$)\\
+VI planning (\code{solve}) & 44 sweeps, $\theta=10^{-6}$ & $0.97\pm0.03$ & $0.97$ ($0.94$--$1.00$)\\
+Q-Learning training & 5{,}000 episodes, 1 seed & $2.60\pm0.05$ & $2.60$ ($2.55$--$2.64$)\\
+REINFORCE training & 5{,}000 episodes, 1 seed & $12.41\pm0.19$ & $12.47$ ($12.20$--$12.56$)\\
+\midrule
+Evaluation, VI & 500 greedy episodes & $0.059\pm0.001$ & $0.059$ ($0.057$--$0.060$)\\
+Evaluation, Q-Learning & 500 greedy episodes & $0.150\pm0.002$ & $0.149$ ($0.148$--$0.152$)\\
+Evaluation, REINFORCE & 500 greedy episodes & $0.428\pm0.008$ & $0.425$ ($0.421$--$0.437$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Units of work and interpretation.} These are wall-clock times of one
+implementation on one machine. They are not a statement about the computational
+complexity of the algorithms. VI performs 44 sweeps over the 2{,}656
+non-terminal states of the full model; Q-Learning makes $2.08$--$2.44\times
+10^{5}$ environment interactions; REINFORCE performs 500 batched gradient
+updates through a $105\to128\to4$ network. The unit of work therefore differs,
+and different hardware, a different thread count or a vectorised implementation
+would change the ratios. In addition, the $0.97$~s is \emph{planning} time for a
+known model, whereas $2.60$~s and $12.41$~s are episode-based \emph{learning}
+times without a model. The comparison answers ``what does it cost to obtain a
+policy with this code on this machine'', not ``which algorithm is cheaper in
+general''. Per-seed times are listed, so obtaining all five policies costs about
+$13$~s (Q-Learning) and $62$~s (REINFORCE) here, against about $1$~s for the
+single VI solution.
+
+% =====================================================================
+\section{Evaluation protocol, results and comparative analysis}
+\label{sec:results}
+
+\subsection{Protocol}
+\label{sec:protocol}
+Each trained policy is evaluated greedily (no exploration noise) on five
+disjoint evaluation seed blocks; each block runs 100 episodes, giving 500
+episodes per policy and 2500 episodes for each of the two learned methods
+(Table~\ref{tab:protocol}). VI has a single deterministic policy, so its 500
+episodes come from the five evaluation blocks; all variability reported for VI
+is therefore environment stochasticity, not policy quality. Returns are
+undiscounted episode returns; success is goal reaching.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Evaluation protocol (identical for the original benchmark and the bonus).}
+\label{tab:protocol}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value\\
+\midrule
+Policies evaluated & VI: 1 deterministic policy; QL: 5; REINFORCE: 5\\
+Evaluation seeds & $[2000,3000,4000,5000,6000]$, disjoint from training/validation\\
+Episodes per seed & 100\\
+Episodes per policy & 500\\
+Environment & $\sigma=0.10$, 200-step limit, training rewards\\
+Action selection & greedy (argmax), ties $\to$ lowest index\\
+Metrics & mean return, std, success rate, steps, treasures, traps, timeouts\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What each reported number is.}
+Every evaluation entry names its statistical population. For Q-Learning and
+REINFORCE, \code{mean\_return} is the unweighted mean of the five per-policy
+means and therefore equals \code{mean(per\_policy\_means)};
+\code{std\_across\_policies} is the spread across those policies and
+\code{pooled\_std\_return} the per-episode spread over all 2\,500 episodes.
+Best-policy numbers are stored separately under \code{best\_policy} and are not
+reported as results. An earlier version of the pipeline overwrote
+\code{mean\_return} with the best policy's mean while keeping all five
+\code{per\_policy\_means}, so the file mixed two populations (QL: $152.02$ next
+to a five-policy mean of $143.72$). The aggregation was rebuilt, the file was
+regenerated through the pipeline, and a validation check plus a regression test
+now prevent the two populations from being mixed again.
+
+\paragraph{Value Iteration is a planner, not a learner.}
+VI solves the MDP once from the full transition model: its solution is
+deterministic and reproducible bit-for-bit (tested). There is therefore one
+policy, not five training runs, and the five evaluation seed blocks are
+independent replicates of the \emph{evaluation}, not of the training. Its spread
+($\pm0.30$ across blocks) measures environment stochasticity, not policy-quality
+variance, and the report says so wherever VI variability appears. Ties matter
+only for the tie-break rule: at $\sigma=0.10$ no state has two actions within
+$10^{-9}$ of the maximum, whereas the deterministic reconstruction ($\sigma=0$)
+has $1\,024$ tied states out of $2\,656$, so the documented lowest-index rule is
+needed and is tested.
+
+\subsection{Main results}
+Table~\ref{tab:main} and Figure~\ref{fig:evalbar} summarise the benchmark.
+VI attains the highest mean return ($153.69$), Q-Learning is second
+($143.72\pm7.57$ across policies) and REINFORCE is clearly third
+($119.74\pm0.48$). All three reach the goal in every episode. The methods differ
+in \emph{how} they reach it: VI and the good QL policies collect about four
+treasures in 28--32 steps, whereas REINFORCE follows a short 21-step route with
+only two treasures.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Grand-mean evaluation results (500 episodes per policy, greedy policies,
+$\sigma=0.10$). The $\pm$ value is the sample standard deviation ($n=5$) across
+the five independent policies for QL/REINFORCE and across the five evaluation
+seed blocks for the deterministic VI planner; the pooled per-episode standard
+deviation is given separately. The stored JSON field
+\code{std\_across\_policies} uses the population formula ($6.77$ for QL, $0.43$
+for REINFORCE); this table and the official bonus table use the sample formula
+($7.57$ and $0.48$).}
+\label{tab:main}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & Mean return & Var.\ across seeds & Pooled SD & Success & Steps & Treasures\\
+\midrule
+Value Iteration & $\mathbf{153.69}$ & $\pm0.30$ & $4.16$ & $100\%$ & $32.0$ & $4.05$\\
+Q-Learning & $143.72$ & $\pm7.57$ & $8.45$ & $100\%$ & $27.5$ & $3.37$\\
+REINFORCE & $119.74$ & $\pm0.48$ & $10.22$ & $100\%$ & $20.9$ & $1.91$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.66\textwidth]{figures/evaluation_bar.pdf}
+  \caption{Grand-mean evaluation return per method. Error bars show the spread
+  across the five independent training seeds (QL, REINFORCE) or across the five
+  evaluation seed blocks (VI).}
+  \label{fig:evalbar}
+\end{figure}
+
+\subsection{Per-policy behaviour and Q-Learning bimodality}
+Table~\ref{tab:perpolicy} shows that the Q-Learning average hides two distinct
+outcomes. Seeds 42 and 1024 converge to the VI-like northern route
+($\{T_0,T_1,T_2,T_4\}$, 28 steps, deterministic return $157$), while seeds
+123, 456 and 789 converge to the shorter southern route
+($\{T_2,T_3,T_4\}$, 22 steps, deterministic return $142$). The resulting
+evaluation means are tightly clustered at $152.0$ and $138.2$ respectively
+(Figure~\ref{fig:box}). The split appears early in training: seeds that discover
+the northern loop while $\varepsilon$ is still large refine it, whereas seeds
+that lock into the southern route cannot escape once $\varepsilon$ has decayed.
+Between episodes 2500 and 5000 the fraction of training episodes that collect at
+least four treasures is $85$--$94\%$ for the high seeds and $0\%$ for the low
+seeds. This is a genuine exploration--exploitation phenomenon, not noise, and it
+is the main reason the QL mean is not representative of any single policy.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Per-policy evaluation (500 episodes each). QL and REINFORCE have five
+independently trained policies; VI is deterministic.}
+\label{tab:perpolicy}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Method & Training seed & Mean return & Std & Steps & Treasures & Strategy\\
+\midrule
+VI & --- & $153.69$ & $4.16$ & $32.0$ & $4.05$ & $\{T_0,T_1,T_2,T_4\}$\\
+\midrule
+QL & 42 & $152.00$ & $5.41$ & $31.5$ & $3.95$ & northern loop\\
+QL & 123 & $138.44$ & $4.27$ & $24.9$ & $3.00$ & southern loop\\
+QL & 456 & $138.13$ & $4.79$ & $24.8$ & $2.98$ & southern loop\\
+QL & 789 & $138.00$ & $5.16$ & $24.9$ & $3.00$ & southern loop\\
+QL & 1024 & $152.02$ & $5.55$ & $31.4$ & $3.95$ & northern loop\\
+\midrule
+RF & 42 & $119.63$ & $9.97$ & $20.8$ & $1.90$ & short route\\
+RF & 123 & $120.41$ & $7.19$ & $20.1$ & $1.90$ & short route\\
+RF & 456 & $119.99$ & $9.06$ & $20.7$ & $1.91$ & short route\\
+RF & 789 & $119.13$ & $13.61$ & $21.8$ & $1.92$ & short route\\
+RF & 1024 & $119.54$ & $10.14$ & $21.0$ & $1.90$ & short route\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/boxplot_returns.pdf}
+  \caption{Per-episode return distributions under greedy evaluation. The two QL
+  clusters around $152$ and $138$ are clearly separated; REINFORCE is consistent
+  but lower, with a long lower tail caused by unlucky slip sequences.}
+  \label{fig:box}
+\end{figure}
+
+\subsection{Statistical comparison}
+\label{sec:statistics}
+With only five independent policies per learned method, tests are indicative
+rather than definitive. A bootstrap 95\,\% confidence interval for the QL mean
+over policies is $[138.14,\,149.30]$; the VI mean of $153.69$ lies outside it,
+and a one-sample $t$-test against the VI value gives $t=-2.95$, $p=0.042$.
+The caveat is important: the QL distribution is bimodal, so the $t$-test's
+normality assumption is violated and the significance is driven by the three
+suboptimal seeds. For REINFORCE the gap is unambiguous
+($t=-157.6$, $p\approx9.7\times10^{-9}$, bootstrap CI $[119.39,120.15]$).
+The state-encoding ablation is significant as well
+(Welch $t=3.20$, $p=0.033$; Table~\ref{tab:ablation}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Statistical comparisons (bootstrap 95\,\% CI over policies where
+applicable).}
+\label{tab:stats}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & Test & Statistic & $p$\\
+\midrule
+QL vs.\ VI & one-sample $t$ ($n=5$), bootstrap CI $[138.14,149.30]$ & $t=-2.95$ & $0.042$\\
+REINFORCE vs.\ VI & one-sample $t$ ($n=5$), CI $[119.39,120.15]$ & $t=-157.6$ & $<10^{-8}$\\
+one-hot vs.\ compact RF & Welch $t$ ($n_1=n_2=5$) & $t=3.20$ & $0.033$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training dynamics}
+Figure~\ref{fig:curves} shows the training curves. QL rises quickly, then splits
+into the two plateaus described above; REINFORCE rises smoothly and plateaus
+around $120$ without ever approaching the VI level. Figure~\ref{fig:convergence}
+shows the geometric convergence of VI. Figure~\ref{fig:sample} quantifies sample
+efficiency against $90\,\%$ of the VI return ($138.32$): QL crosses this
+threshold between episodes $1610$ and $4092$ (median $3458$, about
+$1.69\times10^{5}$ environment steps), whereas REINFORCE never crosses it within
+5000 episodes. The entropy and gradient-norm traces of REINFORCE
+(Figure~\ref{fig:entropy}) show a controlled contraction from
+$\ln 4=1.386$ to $0.20$--$0.27$~nats, no clipped update and no NaN.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/training_curves.pdf}
+  \caption{Training return (100-episode rolling mean) for Q-Learning (left) and
+  REINFORCE (right), five seeds each. QL separates into two plateaus
+  ($\approx152$ and $\approx138$); REINFORCE converges consistently to
+  $\approx120$.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vi_convergence.pdf}
+    \caption{VI convergence ($\max|\Delta V|$).}
+    \label{fig:convergence}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/sample_efficiency.pdf}
+    \caption{Sample efficiency vs.\ the $90\,\%$ VI threshold.}
+    \label{fig:sample}
+  \end{subfigure}
+  \caption{Convergence and sample efficiency. VI needs 44 sweeps; QL needs
+  roughly 1600--4100 episodes to reach $90\,\%$ of the VI return; REINFORCE never
+  reaches it.}
+  \label{fig:convsample}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/entropy_and_gradnorm.pdf}
+  \caption{REINFORCE instrumentation: policy entropy per update (left) and
+  pre-clipping gradient norm (right). The entropy contracts from $1.386$ to
+  $0.20$--$0.27$~nats; the maximum gradient norm is $0.50$, below the clipping
+  threshold of $1.0$, so no update was clipped.}
+  \label{fig:entropy}
+\end{figure}
+
+\subsection{Greedy demonstrations (Pygame renderer)}
+\label{sec:demo}
+Every agent can be watched in the real environment: \code{python main.py demo
+--method vi|ql|rf} opens a window and replays the frozen policy. The actions come
+from \code{select\_action(..., greedy=True)} on the loaded checkpoint; the
+renderer only reads the state, so it cannot change a decision.
+\code{tests/test\_demo.py} checks that the rendered episode is identical to a
+plain rollout and that a missing checkpoint produces a clear message instead of
+a traceback. Figure~\ref{fig:demo} shows the final frame of a headless
+recording (\code{python main.py demo --method all --headless --record
+results/demo --fps 0}); \code{results/demo/} also contains the start frame and
+the full animated GIF of each episode, plus \code{demo\_summary.json}.
+
+\paragraph{Animated demonstration assets.} The GIFs are real greedy episodes,
+not animations of a simulated paper figure. They are not embedded in this PDF
+(large animations would harm readability), so their exact paths are listed here
+and in \code{README.md}:
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm}p{8.6cm}@{}}
+\toprule
+File & What it shows\\
+\midrule
+\code{results/demo/demo\_vi.gif} & VI from $(0,0)$: four treasures, goal in 31 steps, return $154.0$\\
+\code{results/demo/demo\_ql\_seed42.gif} & QL seed 42: northern route, four treasures, goal in 30 steps, return $155.0$\\
+\code{results/demo/demo\_rf\_seed42.gif} & REINFORCE seed 42: two treasures, goal in 19 steps, return $124.0$\\
+\code{results/demo/comparison\_vi\_ql\_rf.gif} & the three recordings side by side, labelled\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four files use environment seed $42$ and $\sigma=0.10$. No video file is
+stored in the repository; an optional MP4 conversion is described in
+\code{README.md}. Screen recordings of the three algorithms are linked in
+Section~\ref{sec:demos}.
+Episode outcome at environment seed $42$, $\sigma=0.10$: VI return $154.0$ in
+$31$ steps with four treasures, QL (seed 42) $155.0$ in $30$ steps with four
+treasures, REINFORCE (seed 42) $124.0$ in $19$ steps with two treasures; all
+three reach the goal.
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/demo_vi.png}
+    \caption{Value Iteration}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/demo_ql.png}
+    \caption{Q-Learning (seed 42)}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/demo_rf.png}
+    \caption{REINFORCE (seed 42)}
+  \end{subfigure}
+  \caption{Final frames of real greedy episodes rendered by the Pygame renderer
+  (headless recording). The circle is the agent; collected treasures are marked
+  OK, the uncollected treasure $T_3$ stays gold. The HUD shows the method, step,
+  return and treasure count of the episode.}
+  \label{fig:demo}
+\end{figure}
+
+\subsection{Which treasures are collected}
+Figure~\ref{fig:treasures} explains the return gap at the level of behaviour:
+VI collects $T_0,T_1,T_2,T_4$ almost always and $T_3$ rarely; the two QL groups
+mirror the VI and the southern patterns; REINFORCE collects mainly $T_2$ and
+$T_4$, which lie on the shortest route. The policy and value visualisations
+(Figures~\ref{fig:vivalue0}, \ref{fig:vipolicy0}, \ref{fig:vivalue5}
+and~\ref{fig:vipolicy5}) show the same structure:
+VI's arrows form a coherent northern loop for the empty mask, and after
+collecting $T_0$ and $T_2$ (mask $00101$) they redirect towards the remaining
+treasures and the goal.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/per_treasure_freq.pdf}
+  \caption{Collection frequency of each treasure under greedy evaluation. The two
+  QL strategies are visible as complementary patterns.}
+  \label{fig:treasures}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vi_policy_mask0.pdf}
+    \caption{Policy, mask $00000$.}
+    \label{fig:vipolicy0}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vi_value_mask0.pdf}
+    \caption{Value function, mask $00000$.}
+  \end{subfigure}
+  \caption{VI policy and value function with no treasure collected. Values are
+  high near the goal and along the northern treasure corridor.}
+  \label{fig:vivalue0}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vi_policy_mask5.pdf}
+    \caption{Policy, mask $00101$.}
+    \label{fig:vipolicy5}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vi_value_mask5.pdf}
+    \caption{Value function, mask $00101$.}
+  \end{subfigure}
+  \caption{VI policy and value function after collecting $T_0$ and $T_2$. The
+  policy switches to the remaining treasures $T_1,T_4$ and then to the goal.}
+  \label{fig:vivalue5}
+\end{figure}
+
+\subsection{Discounted optimality versus undiscounted return}
+\label{sec:optimality}
+Four related numbers describe VI. They use the same reward and terminal
+conventions, but they answer different questions.
+\begin{itemize}
+  \item $153.69$ is the mean undiscounted return of the frozen VI policy over
+        the 500 stochastic evaluation episodes ($\sigma=0.10$, five blocks of
+        100). Slips add steps, can miss a treasure and can enter a trap, so this
+        average is below the no-slip return of the same policy.
+  \item $157$ is the undiscounted return of one deterministic rollout
+        ($\sigma=0$) of that policy: 28 steps, four treasures
+        $\{T_0,T_1,T_2,T_4\}$ and no trap (\code{vi\_sanity.json}). The reward
+        sum is $4\times20+100-23\times1=157$: the four treasure arrivals and the
+        goal arrival pay their own reward instead of the $-1$ step cost, so only
+        23 of the 28 steps pay it.
+  \item $125.64$ is the discounted return of that same path with $\gamma=0.99$,
+        and it equals $V(0,0)$ from the deterministic planner. Discounting, not
+        a different reward, produces the lower value.
+  \item $168$ is the best undiscounted return over all deterministic routes:
+        all five treasures in 38 steps, $5\times20+100-32\times1=168$. An
+        independent enumeration of all $2^5$ subsets and visiting orders
+        (\code{task3\_optimality.py}) gives this value under a deterministic
+        shortest-path assumption between waypoints; it does not model slip.
+\end{itemize}
+The best \emph{discounted} route from the start is the four-treasure one
+($125.64$). Adding $T_3$ costs ten steps and its $+20$ arrives too late: the
+marginal value is $+11$ undiscounted but $-0.65$ discounted. VI therefore
+selects the four-treasure route and is 11 points below the undiscounted
+optimum. This is the expected consequence of $\gamma=0.99$, not a bug, and it is
+the reason the reported evaluation uses undiscounted returns while the
+algorithms optimise a discounted objective. VI is not undiscounted-optimal, and
+the stochastic mean $153.69$ need not equal the deterministic $157$.
+
+\subsection{State-representation ablation}
+\label{sec:ablation}
+Replacing the 105-dimensional one-hot input with seven compact inputs
+(two normalised coordinates and five treasure bits), with everything else
+unchanged, destroys performance (Table~\ref{tab:ablation},
+Figure~\ref{fig:ablation}): the grand mean falls from $119.74\pm0.48$ to
+$23.13\pm60.42$, and two of the five compact policies have negative mean return
+($-74.85$ and $-19.70$), i.e.\ they often fail to reach the goal. A single
+hidden layer cannot learn the position-specific action map from two continuous
+coordinates as easily as from a one-hot code, where each cell has its own input
+direction.
+
+\begin{table}[t]
+\centering
+\small
+\caption{REINFORCE state-encoding ablation (same architecture, budget and seeds).}
+\label{tab:ablation}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Encoding & Input dim & Grand mean return & Std across policies & Success\\
+\midrule
+One-hot position + bits & 105 & $\mathbf{119.74}$ & $0.48$ & $100\%$\\
+Compact $(r,c)$ + bits & 7 & $23.13$ & $60.42$ & $85\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/ablation_comparison.pdf}
+  \caption{One-hot versus compact encoding for REINFORCE: training curves (left)
+  and final evaluation returns (right).}
+  \label{fig:ablation}
+\end{figure}
+
+\subsection{Tuning}
+\label{sec:tuning}
+Table~\ref{tab:tuning} reports the validation results. QL prefers $\alpha=0.1$,
+mainly because one of the three validation seeds finds the northern route with
+that learning rate; the other two seeds are insensitive. For REINFORCE the three
+configurations lie within $0.042$ return of each other, so the choice of $C2$
+($\beta=0.01$) is not evidence that the entropy bonus helps; the differences are
+within validation noise. This is reported as a limitation rather than presented
+as a finding.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Tuning on validation seeds $[7000,8000,9000]$ (50 episodes per seed),
+disjoint from training and evaluation.}
+\label{tab:tuning}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Method & Configuration & Validation mean & Per-seed means & Selected\\
+\midrule
+QL & $\alpha=0.05$ & $138.76$ & $138.9,138.6,138.8$ & \\
+QL & $\alpha=0.10$ & $\mathbf{143.06}$ & $151.6,138.9,138.7$ & \checkmark\\
+QL & $\alpha=0.20$ & $138.83$ & $138.4,139.0,139.1$ & \\
+\midrule
+RF & $C1$: $\beta=0$ & $119.611$ & $119.5,119.4,119.9$ & \\
+RF & $C2$: $\beta=0.01$ & $\mathbf{119.624}$ & $119.7,119.8,119.4$ & \checkmark\\
+RF & $C3$: $\beta=0$, batch 5 & $119.582$ & $120.3,119.1,119.4$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hyperparameter sensitivity}
+\label{sec:sensitivity}
+Figure~\ref{fig:sensitivity} and Table~\ref{tab:sensitivity} vary one
+hyperparameter at a time on the validation seeds $[7000,8000,9000]$ (50
+episodes per seed, three training seeds). Every marker is an observed run;
+nothing is interpolated. The error bars are the standard deviation across the
+three training seeds.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/sensitivity.pdf}
+  \caption{Hyperparameter sensitivity on held-out validation seeds. Left: the
+  Q-Learning learning rate (existing tuning experiment). Centre: the
+  per-episode $\varepsilon$ decay factor. Right: the REINFORCE Adam learning
+  rate. Error bars show the spread over three training seeds.}
+  \label{fig:sensitivity}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Sensitivity of the validation mean return (3 training seeds x 3 x 50
+episodes; mean $\pm$ standard deviation across seeds).}
+\label{tab:sensitivity}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Method & Varied parameter & Validation mean & Per-seed means\\
+\midrule
+QL & $\alpha=0.05$ & $138.76\pm0.12$ & $138.9,138.6,138.8$\\
+QL & $\alpha=0.10$ & $143.06\pm7.38$ & $151.6,138.9,138.7$\\
+QL & $\alpha=0.20$ & $138.83\pm0.35$ & $138.4,139.0,139.1$\\
+\midrule
+QL & decay $0.99$ & $138.56\pm0.40$ & $138.5,139.0,138.2$\\
+QL & decay $0.999$ & $143.06\pm7.38$ & $151.6,138.9,138.7$\\
+QL & decay $0.9999$ & $138.76\pm0.21$ & $138.9,138.5,138.8$\\
+\midrule
+RF & lr $5\times10^{-4}$ & $118.17\pm2.87$ & $119.5,114.9,120.1$\\
+RF & lr $1\times10^{-3}$ & $119.63\pm0.30$ & $119.5,119.4,120.0$\\
+RF & lr $2\times10^{-3}$ & $\mathbf{119.95}\pm0.19$ & $119.9,119.8,120.2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The curves are not smooth: they are flat at about $138.7$ and jump only for one
+configuration, where a single seed learns the northern, treasure-rich route
+($151.6$). The middle Q-Learning point ($\alpha=0.1$, decay $0.999$) is the same
+run as the selected configuration, so it reproduces the tuning value $143.06$
+exactly; this is a consistency check, not an independent confirmation. The
+sensitivity is therefore one of \emph{which route a seed discovers}, not a
+smooth dependence on the step size. A slower decay ($0.9999$) keeps exploration
+alive longer but does not recover the northern route within 5{,}000 episodes,
+and a faster decay ($0.99$) exploits too early. The REINFORCE learning rate is
+much less sensitive: the validation return moves by less than two points across
+a four-fold change, and the best value is at the largest rate tried. We do not
+claim $2\times10^{-3}$ is optimal; the curve is still within the seed noise of
+the baseline.
+
+\subsection{State visitation and failure analysis}
+\label{sec:visitation}
+The heatmaps in Figures~\ref{fig:visitation-original} and
+\ref{fig:visitation-v1} count greedy visits to every cell, aggregated over all
+frozen policies of a method and 100 episodes per policy (5 evaluation seed
+blocks $\times$ 20 episodes). The colour scale is shared within each condition.
+``Coverage'' is the fraction of the 2{,}656 non-terminal, non-wall full states
+(position $\times$ treasure mask) that the method entered at least once.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/visitation_original.pdf}
+  \caption{Cell-visitation heatmaps on the original environment. All three
+  policies reach the goal in every episode, yet the visited corridors differ:
+  REINFORCE takes a short southern route and visits the fewest distinct states.}
+  \label{fig:visitation-original}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/visitation_variant1.pdf}
+  \caption{Cell-visitation heatmaps under the V1 start distribution (uniform
+  south-west starts). Q-Learning visits the most distinct states but concentrates
+  them in a small south-west loop and succeeds only $21.6\%$ of the time;
+  REINFORCE visits the fewest states and succeeds $89.2\%$ of the time.}
+  \label{fig:visitation-v1}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Visitation and outcome statistics for the same rollouts as the
+heatmaps (100 episodes per policy; Q-Learning and REINFORCE: five policies).}
+\label{tab:visitation}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Condition & Method & Success & Full-state coverage & Unvisited cells & Mean steps\\
+\midrule
+Original & VI & $100\%$ & $4.7\%$ & $18$ & $32.2$\\
+Original & QL & $100\%$ & $4.1\%$ & $14$ & $27.9$\\
+Original & RF & $100\%$ & $2.8\%$ & $41$ & $20.4$\\
+\midrule
+V1 start & VI & $100\%$ & $3.5\%$ & $19$ & $34.7$\\
+V1 start & QL & $21.6\%$ & $8.0\%$ & $4$ & $172.9$\\
+V1 start & RF & $89.2\%$ & $2.1\%$ & $56$ & $67.4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two conclusions follow, and they are deliberately kept separate from the naive
+``unvisited states caused the failure'' story. First, on the original
+environment all three methods succeed in every episode, and a successful route
+touches only a narrow corridor: visiting few states is not by itself a defect,
+because the task needs one path, not the whole map. Second, under V1 the
+Q-Learning policies visit \emph{more} distinct states ($8.0\%$) than the other
+methods and enter all but four valid cells, yet they fail in $78.4\%$ of episodes
+and need $173$ steps on average.
+The heatmap shows why: the visits pile up in a south-west loop instead of
+progressing towards the goal. Poor performance here is a \emph{policy} failure
+(looping, and all-zero Q-rows at never-trained starts), not a lack of raw
+exploration. REINFORCE, which has the lowest coverage, succeeds $89.2\%$ of the
+time; its short greedy route happens to survive the new starts. Coverage is a
+diagnostic, not a performance target, and no conclusion about causation is drawn
+from the heatmaps alone.
+
+\subsection{Interpretation}
+The ordering VI $>$ QL $>$ REINFORCE on the training distribution has three
+causes. (i) VI has the model and computes the exact optimum of the discounted
+MDP; no sampling error enters. (ii) QL can match VI (seeds 42 and 1024) but its
+greedy behaviour depends on which route exploration happens to discover; the
+bimodality, not the algorithm's capacity, produces the $7.57$ spread. (iii)
+REINFORCE is limited by function approximation and by the number of gradient
+updates (500), and its converged policy is a genuinely different, shorter
+strategy rather than a noisy version of the optimal one: it trades treasure
+reward for path length. That trade is reasonable under the training reward
+(the discounted value of distant treasures is small), which is precisely why the
+reward-schedule variant of Section~\ref{sec:bonus} reverses the ranking.
+
+\subsection{Improved Q-Learning: a rejected candidate}
+\label{sec:improvedql}
+The failure analysis points at tie-breaking and unvisited regions, so the
+candidate extension was optimistic initialisation: start every Q-table entry at
+$165$ instead of $0$. The value $165$ is above the largest entry of the optimal
+value table ($134.42$, at $(8,0)$ with no treasure collected), so every action
+looks better than any optimal action value until it is tried and its value is
+pushed down. Nothing else changed: same $\alpha=0.1$, same
+$\varepsilon$ schedule, same update, same tie-breaking, same seeds, same
+5{,}000-episode budget and the same 5 $\times$ 100 evaluation protocol. The
+class is \code{OptimisticQLearning} in \code{agents/q\_learning\_extensions.py};
+the baseline file was not edited.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Optimistic-initialisation Q-Learning versus the untouched baseline
+(mean over five policies, 500 greedy episodes each). A negative result is
+reported as measured; the extension is not adopted.}
+\label{tab:improvedql}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Condition & Method & Mean return & Std across policies & Success & Steps\\
+\midrule
+Original & Baseline QL & $\mathbf{143.72}$ & $7.57$ & $100\%$ & $27.5$\\
+Original & Optimistic QL & $-149.24$ & $13.50$ & $4.7\%$ & $196.0$\\
+\midrule
+V1 start & Baseline QL & $-131.33$ & --- & $22.1\%$ & ---\\
+V1 start & Optimistic QL & $-176.99$ & --- & $0.4\%$ & $199.6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/ql_optimistic_comparison.pdf}
+  \caption{Optimistic initialisation does not help. Left: per-seed evaluation
+  return on the original environment. Right: success under the V1 start
+  distribution.}
+  \label{fig:improvedql}
+\end{figure}
+
+The candidate fails clearly: the original-condition return falls from $143.72$
+to $-149.24$ and V1 success from $22.1\%$ to $0.4\%$ (Table~\ref{tab:improvedql}).
+The mechanism is visible in the training logs: after 5{,}000 episodes the last
+100 training returns are still between $-109$ and $-77$, and the greedy policy
+spends almost all 200 steps without reaching the goal. With $\alpha=0.1$ and
+this episode budget, the optimistic values are reduced too slowly, so the table
+remains near $165$ and many actions stay tied; the agent keeps exploring
+instead of exploiting. The extension also cannot repair the V1 failure mode by
+construction, because starts that were never visited still have optimistic but
+uninformative values. A longer schedule or a decay of the initial optimism
+might converge, but that was not tested and is not claimed. The baseline
+Q-Learning is therefore kept as the reported method; the experiment is included
+as a negative result rather than hidden.
+
+\subsection{Actor-Critic comparison (extension)}
+\label{sec:actorcritic}
+REINFORCE is present in the project, so a basic Actor-Critic was added as a
+separate extension. The environment has a finite state space, so the extension
+is tabular and introduces no new dependency: a softmax actor over the four
+actions and a state-value critic, one entry per state. The actor is updated
+online with the TD error as the advantage,
+$\theta_{s,a}\leftarrow\theta_{s,a}+\alpha_\theta\,\delta_t(\mathbb{1}[a]-\pi(a\mid s))$,
+and the critic with $V(s)\leftarrow V(s)+\alpha_v\delta_t$, where
+$\delta_t=r_t+\gamma V(s_{t+1})-V(s_t)$ (no bootstrap at the goal, bootstrap at
+truncation). Hyperparameters were fixed once ($\alpha_\theta=10^{-3}$,
+$\alpha_v=0.05$, $\gamma=0.99$, 5{,}000 episodes, the five training seeds);
+they were not selected on the evaluation seeds.
+
+The tuning effort was \emph{not} equal, and this must be stated with the
+result. Q-Learning's learning rate and REINFORCE's configuration were chosen
+from a grid on the validation seeds (Table~\ref{tab:tuning}), and the
+sensitivity analysis (Section~\ref{sec:sensitivity}) explored three settings of
+the Q-Learning learning rate, the exploration schedule and the REINFORCE
+learning rate. The Actor-Critic received none of that: its two learning rates
+are a first plain setting, chosen once and never compared with an alternative.
+The evaluation conditions were controlled -- same reward, same episode budget,
+same training and evaluation seeds and the same greedy protocol -- but the
+selection effort was not. This asymmetry works against the extension, so
+$134.88$ is a lower bound on what this tabular Actor-Critic can reach with more
+tuning, not its maximum achievable performance. It is a measured value under
+one fixed configuration, and no claim is made that a tuned Actor-Critic would
+stay at this number. The implementation is in
+\code{agents/actor\_critic.py} and is covered by five tests.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Actor-Critic versus REINFORCE under the same reward, episode budget,
+training seeds and 5 $\times$ 100 greedy evaluation episodes. The standard
+deviation is across the five policies.}
+\label{tab:actorcritic}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Mean return & Std across policies & Success & Steps / treasures\\
+\midrule
+REINFORCE (baseline) & $119.74$ & $0.48$ & $100\%$ & $20.9$ / $1.91$\\
+Actor-Critic (extension) & $\mathbf{134.88}$ & $0.09$ & $100\%$ & $29.1$ / $3.00$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/actor_critic_comparison.pdf}
+  \caption{Left: training return (100-episode rolling mean, mean $\pm$ std over
+the five seeds). Right: final greedy evaluation, mean $\pm$ std across policies.}
+  \label{fig:actorcritic}
+\end{figure}
+
+The extension reaches $134.88\pm0.09$ with $100\%$ success, about $15$ points
+above REINFORCE, and collects three treasures on average instead of $1.91$.
+This is consistent with the expected bias--variance trade-off, although the
+untuned configuration means the margin is a comparison of fixed settings and
+not of best-achievable performance: REINFORCE uses
+high-variance Monte-Carlo returns, whereas the Actor-Critic bootstraps with a
+learned critic and updates after every step, so its five policies are almost
+identical (spread $0.09$). The comparison is nevertheless not a controlled
+architecture experiment: REINFORCE uses a 105-input neural network while the
+Actor-Critic uses a full state table, which gives the extension an easier
+representation. We therefore report the result as evidence that bootstrapping
+stabilises policy-gradient learning in this small MDP, not as proof that
+Actor-Critic is the better algorithm in general. Actor-Critic remains below
+Q-Learning ($143.72$), so the tabular TD control baseline is still the strongest
+learned method on the original condition. Because only the baselines were tuned,
+this gap is not evidence that Q-Learning is the better algorithm; it shows that
+the tuned baseline is ahead of the untuned extension on this condition.
+
+\FloatBarrier
+
+\subsection{Estimated-Model Value Iteration (extension)}
+\label{sec:emvi}
+Value Iteration (Section~\ref{sec:vi}) is the official model-based baseline of
+this report, and it plans on the exact transition model $P(s'\mid s,a)$ and
+reward table $R(s,a,s')$ of the environment. The estimated-model variant
+(EM-VI) is a \emph{separate extension}, not a replacement: it asks how well the
+same planner performs when the MDP first has to be learned from sampled data.
+The official VI numbers, tables and result files are unchanged, EM-VI writes to
+its own results directory, and the two are never mixed in one result file.
+
+\paragraph{Protocol.}
+Each of the five data seeds collects its own dataset of uniformly random
+transitions: the behaviour policy chooses one of the four legal actions with
+equal probability, and the environment is stepped until the budget $N$ is
+reached. The budgets are nested inside one 20\,000-transition dataset per seed,
+so the estimate at $N=5000$ contains the transitions seen at $N=500$. The
+estimator uses maximum-likelihood transition counts,
+$\hat{P}(s'\mid s,a)=c(s,a,s')/\sum_{s''}c(s,a,s'')$, and the mean observed
+reward of every transition pair for $\hat{R}$. A pair that lies inside an
+observed state but was never sampled falls back to a self-loop with the mean
+observed one-step reward. Value Iteration then runs on the \emph{estimated} MDP
+only ($\gamma=0.99$, $\theta=10^{-6}$, at most 5000 sweeps) and never reads the
+true model. Each resulting policy is frozen and evaluated on the original
+environment with the protocol of Section~\ref{sec:protocol}.
+
+\paragraph{Sample budget and performance.}
+Table~\ref{tab:emvi} and Figure~\ref{fig:emvi} report mean return and success
+rate for budgets from 500 to 20\,000 transitions. The return rises
+monotonically from $-224.90$ to $139.72$ and success from $8.4\%$ to $99.0\%$.
+Most of the 3\,200 states are never visited at these budgets (state coverage
+$3.0\%$ at $N=500$ and $25.4\%$ at $N=20000$), so the estimate is far from the
+true model where little data exist and accurate only where the data fall. At
+$N=20000$ the estimated-model policy is close to the known-model planner
+($139.72$ against $153.69$); the residual gap is consistent with the estimation
+error that remains.
+
+\begin{table}[t]
+\centering
+\small
+\caption{EM-VI: mean return and success rate per transition budget. Five data
+seeds, 100 greedy evaluation episodes per seed and budget (2500 episodes per
+row). The standard deviation and the 95\,\% confidence interval are computed
+across the five seed means, because each seed plans its own policy.}
+\label{tab:emvi}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Transitions $N$ & Mean return & SD across seeds & 95\,\% CI & Success\\
+\midrule
+500 & $-224.90$ & $184.30$ & $\pm228.80$ & $8.4\%$\\
+1000 & $-102.90$ & $132.48$ & $\pm164.47$ & $35.0\%$\\
+2500 & $9.32$ & $77.96$ & $\pm96.79$ & $75.5\%$\\
+5000 & $62.37$ & $94.62$ & $\pm117.47$ & $83.9\%$\\
+10000 & $111.79$ & $33.87$ & $\pm42.04$ & $97.6\%$\\
+20000 & $139.72$ & $3.88$ & $\pm4.82$ & $99.0\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/em_vi_return_vs_samples.pdf}
+  \caption{EM-VI mean return against the number of collected transitions. The
+  solid line joins the mean of the five estimated models at each budget, the
+  bars are the 95\,\% confidence interval across those five seeds, and the
+  pale points are the individual seed means. The dashed and dotted reference
+  lines are the frozen official policies on the original environment; they
+  receive the exact model or learn from interaction, so they are not an
+  equal-data comparison.}
+  \label{fig:emvi}
+\end{figure}
+
+\paragraph{Why the seeds differ.}
+The five curves are not five runs of one policy: at every budget each seed owns
+a different dataset, a different estimated model and therefore a different
+planned policy. The spread in Table~\ref{tab:emvi} is policy variability, not
+evaluation noise. It is largest at $N=5000$ (SD $94.62$) and almost disappears
+at $N=20000$ (SD $3.88$), where all five estimates are close to the true model
+and the planned policies agree.
+
+\paragraph{Not an equal-data or equal-compute benchmark.}
+Official VI receives the exact model and collects no transitions; EM-VI spends
+$N$ environment steps before any planning; Q-Learning and REINFORCE learn from
+interaction and hold no model at all. Sampling cost and planning time are
+different resources and are reported separately. The EM-VI values are therefore
+\emph{not} directly comparable to the official agents as an equal-data or
+equal-compute benchmark, and no ranking between EM-VI and the three baseline
+methods is claimed.
+
+\paragraph{Sensitivity analyses.}
+The fallback rule for unsampled state--action pairs is an assumption, so the
+extension evaluates three alternatives on the same 30 datasets: a step-reward
+($-1$) self-loop prior, an absorbing-unknown treatment, and the combination of
+both. The primary results above stay primary; the alternatives are sensitivity
+analyses, and under the stated assumptions the combined treatment is the most
+defensible while not being the highest-performing variant, which is reported as
+found. A further diagnostic marks the 32 goal-cell states terminal when the goal
+identity is taken from the documented map instead of from the data; it changes
+no policy, return or success rate in the 30 datasets, and it neither reveals
+transition probabilities nor adds the $+100$ goal reward. Protocols,
+per-variant tables and limitations are in
+\code{experiments/estimated\_model\_vi/EXPERIMENT.md}.
+
+% =====================================================================
+\section{Bonus: robustness under unseen environments}
+\label{sec:bonus}
+
+\subsection{Design of the held-out variants}
+The bonus asks whether the conclusions above survive changes that the agents
+never saw. Three \emph{official} variants were built, each changing \emph{one}
+design factor while keeping the observation and action interfaces, the episode
+limit and the success definition identical (Table~\ref{tab:variants},
+Figure~\ref{fig:variants}). An older fourth condition, V3, changes three reward
+values at once and is retained only as an \emph{exploratory} experiment; it is
+not one of the three official single-factor variants and does not enter the
+official aggregates or rankings of Section~\ref{sec:officialbonus}.
+\begin{itemize}
+  \item \textbf{V1 --- starting-state distribution.} The single start $(0,0)$ is
+        replaced by a uniform distribution over eight empty cells of the
+        south-west region,
+        $\{(7,0),(7,1),(7,2),(8,0),$ $\ (8,2),(9,0),(9,1),(9,2)\}$. Map elements,
+        dynamics and rewards are unchanged.
+  \item \textbf{V2 --- transition dynamics.} The slip probability rises from
+        $0.10$ to $0.30$: the intended action executes with probability $0.775$
+        instead of $0.925$, and each other action with $0.075$ instead of
+        $0.025$. Start, map and rewards are unchanged.
+  \item \textbf{V3 --- reward schedule.} Treasure reward $+20\to+5$, trap penalty
+        $-15\to-30$, step cost $-1\to-2$; goal reward $+100$ and both terminal
+        conditions are unchanged. V3 moves three reward values at once, so it
+        tests the reward schedule as one design factor but cannot attribute an
+        effect to a single component. It is kept unchanged as an
+        \emph{exploratory} condition and is not part of the official set.
+  \item \textbf{V3b --- one reward component (control).} Only the treasure
+        reward changes ($+20\to+5$); goal $+100$, trap $-15$, step $-1$, start,
+        map and terminals stay at the baseline. V3b is the strict single-factor
+        counterpart of V3 and is the official third variant.
+\end{itemize}
+The baseline reward values are the training values of \code{config.py}
+(\code{REWARD\_GOAL}=100, \code{REWARD\_TREASURE}=20, \code{REWARD\_TRAP}=-15,
+\code{REWARD\_STEP}=-1); no other environment mechanic was touched.
+The variants are evaluation-only. They were never used for training, for
+hyper-parameter selection or for re-planning, and all evaluated policies are the
+frozen checkpoints of Section~\ref{sec:results}. For V1 and V3 the environment
+was extended with optional start-position and reward overrides that are disabled
+by default; the original condition is therefore byte-identical to the training
+environment, and the original-condition results of this section reproduce the
+benchmark numbers exactly ($153.69$, $143.72$, $119.74$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Held-out variant definitions. Only one factor changes per variant.}
+\label{tab:variants}
+\begin{tabular}{@{}p{2.0cm}p{3.1cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+Condition & Factor changed & Original & Variant\\
+\midrule
+V1 & starting-state distribution & start $=(0,0)$ & uniform over 8 south-west cells\\
+V2 & transition dynamics & $\sigma=0.10$ (intended $0.925$) & $\sigma=0.30$ (intended $0.775$)\\
+V3 & reward schedule (3 values) & $+20$ treasure, $-15$ trap, $-1$ step & $+5$ treasure, $-30$ trap, $-2$ step\\
+V3b & one reward component & treasure $+20$ & treasure $+5$ (rest unchanged)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_bonus_variants.pdf}
+  \caption{The held-out variants: (a) new start set, (b) increased slip
+  probability, (c) modified reward schedule. Percentages in (b) are the
+  probabilities that the intended action is executed.}
+  \label{fig:variants}
+\end{figure}
+
+\subsection{Evaluation protocol}
+The protocol is the original protocol applied to each condition
+(Table~\ref{tab:bonusprotocol}): five evaluation seed blocks $\times$ 100
+episodes, greedy action selection, 200-step limit, success $=$ goal reached.
+Every method $\times$ training seed $\times$ condition is evaluated, giving
+$5$ conditions $\times (1+5+5)$ policies $\times 500$ episodes $=27\,500$
+episodes. This exploratory study uses \emph{one} deterministic VI policy,
+computed once from the original transition model and evaluated on five
+stochastic evaluation blocks; those blocks are replicates of the evaluation,
+not training runs. Section~\ref{sec:officialbonus} reports a separate official
+run with five seeded planning runs for VI. Mean returns
+are reported with a 95\,\%
+confidence interval over the independent replicate means, together with the
+pooled per-episode standard deviation. All raw per-episode returns, success flags
+and start positions are stored in \code{robustness\_raw.npz}; the configuration,
+seeds and protocol are stored in \code{variant\_config.json}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exploratory bonus evaluation protocol and stored artefacts.}
+\label{tab:bonusprotocol}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value\\
+\midrule
+Conditions & original, V1 (start), V2 (dynamics), V3 (reward), V3b (treasure only)\\
+Policies & VI 1, QL 5, REINFORCE 5 (frozen checkpoints)\\
+Episodes per policy per condition & $5\times100=500$\\
+Total episodes & $27\,500$\\
+Episode limit / success & 200 steps / goal reached\\
+Action selection & greedy\\
+Raw data & \code{experiments/results/bonus/robustness\_raw.npz}\\
+Summaries & \code{robustness\_results.json}, \code{robustness\_summary.csv}\\
+Configuration & \code{variant\_config.json} (seeds, variants, protocol)\\
+Failure cases & \code{failure\_cases.json} (trajectories and loop statistics)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results}
+Table~\ref{tab:bonus} and the bonus figures (Figures~\ref{fig:bonusplots}
+and~\ref{fig:bonusperpolicy} to~\ref{fig:bonusdist}) give the complete picture.
+Three observations stand out.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Bonus results by condition and method. ``Var.'' is the 95\,\% CI over
+independent replicate means (training seeds for QL/REINFORCE, evaluation seed
+blocks for VI); ``SD'' is the pooled per-episode standard deviation;
+$\Delta$ is the change of the condition mean with respect to the original
+condition of the same method. 500 episodes per policy.}
+\label{tab:bonus}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Condition & Method & Mean & Var. & SD & Success & Steps & Treasures & $\Delta$ & $\Delta\%$\\
+\midrule
+\multirow{3}{*}{Original}
+ & VI & $153.69$ & $0.42$ & $4.16$ & $100.0\%$ & $32.0$ & $4.05$ & --- & ---\\
+ & QL & $143.72$ & $9.40$ & $8.45$ & $100.0\%$ & $27.5$ & $3.37$ & --- & ---\\
+ & RF & $119.74$ & $0.60$ & $10.22$ & $100.0\%$ & $20.9$ & $1.91$ & --- & ---\\
+\midrule
+\multirow{3}{*}{V1: start}
+ & VI & $\mathbf{170.70}$ & $0.58$ & $5.06$ & $100.0\%$ & $34.4$ & $5.00$ & $+17.01$ & $+11.1\%$\\
+ & QL & $-131.33$ & $111.79$ & $134.41$ & $22.1\%$ & $173.2$ & $1.50$ & $-275.04$ & $-191.4\%$\\
+ & RF & $31.46$ & $43.64$ & $90.16$ & $88.9\%$ & $68.7$ & $0.50$ & $-88.28$ & $-73.7\%$\\
+\midrule
+\multirow{3}{*}{V2: dynamics}
+ & VI & $\mathbf{142.38}$ & $2.00$ & $9.99$ & $100.0\%$ & $42.2$ & $4.10$ & $-11.31$ & $-7.4\%$\\
+ & QL & $132.32$ & $6.50$ & $12.49$ & $100.0\%$ & $36.1$ & $3.31$ & $-11.39$ & $-7.9\%$\\
+ & RF & $109.33$ & $0.69$ & $13.79$ & $100.0\%$ & $26.7$ & $1.75$ & $-10.41$ & $-8.7\%$\\
+\midrule
+\multirow{3}{*}{V3: reward}
+ & VI & $65.63$ & $0.60$ & $8.08$ & $100.0\%$ & $32.0$ & $4.05$ & $-88.06$ & $-57.3\%$\\
+ & QL & $69.32$ & $3.89$ & $9.05$ & $100.0\%$ & $27.5$ & $3.37$ & $-74.40$ & $-51.8\%$\\
+ & RF & $\mathbf{72.79}$ & $1.46$ & $14.70$ & $100.0\%$ & $20.9$ & $1.91$ & $-46.94$ & $-39.2\%$\\
+\midrule
+\multirow{3}{*}{V3b: treasure only}
+ & VI & $92.94$ & $0.31$ & $3.83$ & $100.0\%$ & $32.0$ & $4.05$ & $-60.75$ & $-39.5\%$\\
+ & QL & $\mathbf{93.10}$ & $0.38$ & $4.32$ & $100.0\%$ & $27.5$ & $3.37$ & $-50.62$ & $-35.2\%$\\
+ & RF & $91.16$ & $0.71$ & $7.59$ & $100.0\%$ & $20.9$ & $1.91$ & $-28.58$ & $-23.9\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(1) The start distribution is the hardest shift.}
+Figure~\ref{fig:bonussuccess} shows the effect on the success rate, and
+Figure~\ref{fig:retention} the effect on retention.
+V1 is catastrophic for the model-free methods. Q-Learning falls from $143.72$ to
+$-131.33$ with a success rate of $22.1\%$: four of its five policies time out in
+almost every episode. REINFORCE falls to $31.46$ with $88.9\%$ success, but two
+of its five policies have negative mean return. VI \emph{improves} by $11.1\%$
+($170.70$) and collects all five treasures, because the southern start puts
+$T_3$ directly on its route and its policy is defined for every state.
+
+\paragraph{(2) Dynamics are a mild, uniform shift.}
+Under V2 every method loses $7.4$--$8.7\%$ and keeps $100\%$ success. Paths
+become $7$--$10$ steps longer (VI $32.0\to42.2$, QL $27.5\to36.1$,
+RF $20.9\to26.7$), which is exactly the extra step cost caused by slipping.
+The ranking does not change. A moderate increase of stochasticity is therefore
+\emph{not} discriminative: all three policies are closed-loop state feedback
+controllers and recover from slips.
+
+\paragraph{(3) The reward change reverses the ranking.}
+Under V3 all returns collapse because the reward scale changed, but the
+\emph{ordering} inverts: REINFORCE ($72.79$) beats Q-Learning ($69.32$) beats VI
+($65.63$). The frozen VI policy keeps collecting four treasures and walking 32
+steps for a treasure now worth $+5$ and a step now costing $-2$; REINFORCE's
+short two-treasure route is accidentally much closer to the new optimum. This is
+reward misspecification, not a failure of VI's planner: the policy is optimal
+for the reward it was given.
+
+\paragraph{(4) Changing only the treasure reward does not reproduce the
+inversion.}
+V3b isolates the treasure reward: goal, trap and step keep their training
+values. Returns are $92.94$ (VI), $93.10$ (QL) and $91.16$ (REINFORCE). The
+ranking returns to VI/QL$\gg$REINFORCE rather than the V3 order
+REINFORCE$>$QL$>$VI, and the VI--QL difference ($0.16$) is far inside both
+95\,\% CIs ($\pm0.31$ and $\pm0.38$), i.e.\ statistically indistinguishable.
+Retention is $0.61$ / $0.65$ / $0.76$: VI loses the most because its frozen
+route buys four now-cheaper treasures, REINFORCE the least because it bought
+only two. The qualitative lesson is that the V3 inversion is driven by the trap
+penalty and the step cost, the two components that V3b leaves at their training
+values, not by the treasure reward alone. Since the experiment uses frozen
+policies, this is a statement about these checkpoints, not about the algorithms
+as such.
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/bonus_returns.pdf}
+    \caption{Mean return per condition.}
+    \label{fig:bonusreturns}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/bonus_delta.pdf}
+    \caption{Relative change vs.\ the original condition.}
+    \label{fig:bonusdelta}
+  \end{subfigure}
+  \caption{Bonus performance. Error bars are 95\,\% CIs over replicate means. The
+  QL collapse under V1 and the ranking reversal under V3 are the two dominant
+  effects.}
+  \label{fig:bonusplots}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/bonus_per_policy.pdf}
+  \caption{Per-policy change from the original condition to each variant. Every
+  thin line is one frozen policy; the QL lines under V1 separate into policies
+  that survive ($\approx0$ or positive return) and policies that loop until the
+  step limit ($\approx-180$ to $-200$).}
+  \label{fig:bonusperpolicy}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/bonus_success.pdf}
+    \caption{Success rate per condition.}
+    \label{fig:bonussuccessrate}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/bonus_retention.pdf}
+    \caption{Retention ratio (condition mean / original mean).}
+    \label{fig:retention}
+  \end{subfigure}
+  \caption{Success and retention. Only V1 breaks success for the model-free
+  methods; V2 preserves it completely; V3 changes the reward scale rather than
+  the ability to reach the goal.}
+  \label{fig:bonussuccess}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/bonus_return_dist.pdf}
+  \caption{Per-episode return distributions for every method and condition. The
+  QL distribution under V1 is essentially a point mass at $-179$ (a deterministic
+  loop) plus a small surviving mode; REINFORCE under V1 is bimodal.}
+  \label{fig:bonusdist}
+\end{figure}
+
+\subsection{Which method is most robust?}
+Robustness depends on the metric. Table~\ref{tab:retention} reports the retention
+ratio (condition mean divided by the original mean). VI has the best
+\emph{official} worst-case retention ($0.605$ over V1, V2 and V3b; $0.43$ if the
+exploratory V3 row is also counted), the only method whose success rate never
+drops below $100\%$, and a bounded worst-case loss; it is therefore the most
+robust method overall. QL is the least robust: its worst case is negative
+($-0.91$) and its success rate collapses to $22.1\%$. REINFORCE sits in between
+(worst case $0.26$; Figure~\ref{fig:retention}). At the same time, VI is the
+\emph{worst} method under V3 in absolute terms, which shows that ``robust'' and ``best under every condition''
+are different properties.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Retention ratio (variant mean / original mean) and rank per condition.}
+\label{tab:retention}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & VI & QL & RF & Ranking (mean return)\\
+\midrule
+Original & $1.000$ & $1.000$ & $1.000$ & VI $>$ QL $>$ RF\\
+V1: start & $1.111$ & $-0.914$ & $0.263$ & VI $>$ RF $>$ QL\\
+V2: dynamics & $0.926$ & $0.921$ & $0.913$ & VI $>$ QL $>$ RF\\
+V3: reward (exploratory) & $0.427$ & $0.482$ & $0.608$ & RF $>$ QL $>$ VI\\
+V3b: treasure only (official) & $0.605$ & $0.648$ & $0.761$ & QL $\approx$ VI $>$ RF\\
+\midrule
+Worst case, official (V1, V2, V3b) & $\mathbf{0.605}$ & $-0.914$ & $0.263$ & \\
+Worst case, all five conditions & $0.427$ & $-0.914$ & $0.263$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does the ranking change?}
+Only one of the three \emph{official} variants changes it
+(Table~\ref{tab:retention}). V1 swaps the second and third places
+(VI $>$ RF $>$ QL) because QL breaks completely while REINFORCE breaks
+partially; V2 preserves the original ranking; V3b keeps VI and QL
+indistinguishable at the top and leaves REINFORCE last. The exploratory V3
+condition (three reward values at once, not an official variant) reverses the
+entire order (RF $>$ QL $>$ VI). The original conclusion ``VI best, QL
+second, REINFORCE last'' is therefore conditional on the training distribution:
+it is stable under increased stochasticity but not under a changed start
+distribution or a changed reward.
+
+\subsection{Concrete failure cases}
+The failure logs in \code{failure\_cases.json} contain 21 representative
+timed-out episodes with full trajectories; the 27\,500-episode study contains
+2\,226 timeouts in total. Three representative cases explain the mechanisms.
+
+\paragraph{Failure case 1 --- Q-Learning loops in a corner (V1).}
+QL seed 42 started at $(8,0)$. It collected one treasure, then spent the full 200
+steps alternating inside a nine-cell pocket, visiting $(7,1)$ 98 times, and
+finished at $(7,1)$ with return $-179$ and no goal. QL seed 456 behaved the same
+way from $(8,0)$ and $(9,1)$; seed 1024 visited only six distinct cells and
+finished at $(8,1)$. Why: training always started at $(0,0)$, so the states
+``south-west cell with mask $0$'' were almost never visited. Their Q-values
+remain at (or near) the initial zero, and the tie-breaking rule
+``lowest action index'' resolves every tie to UP, which walks into a wall and
+leaves the agent in place; the greedy policy therefore has a stable attractor in
+the corner. Across the ten logged QL failures the median number of distinct
+cells visited is 7, and the most-visited cell accounts for up to $71.5\%$ of the
+200 steps.
+
+\paragraph{Failure case 2 --- REINFORCE repeats a two-cell cycle (V1).}
+REINFORCE seed 789 started at $(9,0)$, never collected a treasure, visited only
+three distinct cells and spent 185 of its 200 steps on $(9,0)$, finishing there
+with return $-200$. Seeds 42 and 456 show the same pattern from $(9,1)$. Why: the
+one-hot input means that an unseen state has its own untrained input direction,
+and the converged policy is sharp (entropy $\approx0.2$~nats). Instead of
+exploring, the argmax action from these unseen states points back into the same
+short cycle. Across the ten logged REINFORCE failures the median number of
+distinct cells is 4 and the most-visited cell accounts for up to $92.5\%$ of the
+steps --- a tighter loop than QL's.
+
+\paragraph{Failure case 3 --- Q-Learning loses the goal under high slip (V2).}
+QL seed 42 is the single timeout in V2. It collected all five treasures
+(44 distinct cells visited, so it was not stuck in a corner) but then failed to
+reach the goal within 200 steps: with $\sigma=0.30$ each planned move is executed
+only with probability $0.775$, and near the trap corridor the policy oscillates,
+ending at $(7,2)$ with return $-95$. This is a different failure mode from
+V1: coverage is fine, but the policy was tuned for a lower noise level and its
+route is long enough that accumulated slips exhaust the budget.
+
+\paragraph{Failure case 4 --- Reward misspecification (V3).}
+Under V3 no episode fails, but the frozen policies are no longer reward-optimal,
+and this is the most interesting failure of the bonus. In a deterministic
+rollout the VI policy walks 28 steps and collects four treasures, returning
+$74$, whereas the REINFORCE policy walks 18 steps with two treasures and returns
+$80$. The extra ten steps buy two extra treasures: under the training schedule
+this detour is worth $2\times20-10\times1=+30$, but under V3 it is worth
+$2\times5-10\times2=-10$. A policy that optimised the training reward perfectly
+is therefore \emph{systematically wrong} after the reward changes, while a policy
+that under-collected (REINFORCE) is accidentally closer to the new optimum.
+Table~\ref{tab:det} makes the same point with SLIP\_PROB$=0$ rollouts.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Deterministic counterfactual rollouts (SLIP\_PROB$=0$) of the frozen
+policies. Values are means over the method's policies; VI is a single policy.
+Under V3 the ordering reverses even without environment noise.}
+\label{tab:det}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Original} & \multicolumn{3}{c}{V3: reward}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Return & Steps & Treasures & Return & Steps & Treasures\\
+\midrule
+VI & $157.0$ & $28.0$ & $4.00$ & $74.0$ & $28.0$ & $4.00$\\
+QL & $148.0$ & $24.4$ & $3.40$ & $77.0$ & $24.4$ & $3.40$\\
+RF & $125.0$ & $18.0$ & $2.00$ & $80.0$ & $18.0$ & $2.00$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why do the methods degrade differently?}
+Four mechanisms explain the pattern.
+\begin{enumerate}
+  \item \textbf{State coverage.} VI computes an action for all 3200 states by
+        construction. QL only updates the pairs it visits, and REINFORCE only
+        fits the states it samples. A new start distribution moves the agent into
+        states that the model-free methods never trained on, so their behaviour
+        there is arbitrary. VI is immune to this by design.
+  \item \textbf{How ties are broken.} QL's zero-initialised table plus the
+        lowest-index tie-break creates a strong preference for UP in unvisited
+        states. In the south-west corner UP hits a wall and leaves the agent in
+        place, so the loop is stable rather than transient.
+  \item \textbf{Policy sharpness and on-policy data.} REINFORCE's converged policy
+        is nearly deterministic (entropy $0.2$--$0.27$~nats) and was trained only
+        on states reached from $(0,0)$; unseen states receive essentially
+        arbitrary preferences, which produces the tight two-cell cycles. Being
+        on-policy, it cannot reuse the broad exploration that QL's replay-free
+        table nevertheless accumulates.
+  \item \textbf{Objective alignment.} Under V3 the loss is caused by optimising
+        the old reward \emph{too well}. The more closely a method matched the
+        original optimum (VI), the more it over-invests in treasures relative to
+        the new schedule; the method that under-collected for the original reward
+        (REINFORCE) is accidentally better aligned.
+\end{enumerate}
+V2 is the counter-example that confirms the picture: increasing stochasticity
+does not create unseen states and does not change the reward, so all three
+closed-loop policies degrade by roughly the same amount.
+
+\subsection{Reproducibility of the bonus}
+The bonus is fully scripted:
+\begin{verbatim}
+python -m bonus.ql_variant1_diagnosis   # why QL fails under V1 (read-only)
+python -m bonus.evaluate_robustness     # 27,500 episodes, ~90 s
+python -m bonus.analysis                # tables, rankings, failure statistics
+python -m bonus.plots                   # robustness figures (PDF + PNG)
+\end{verbatim}
+The configuration (variants, seeds, episode counts, checkpoint paths) is
+written to \code{experiments/results/bonus/}\allowbreak
+\code{variant\_config.json} before any episode runs.
+The raw per-episode returns, success flags, step counts, treasure counts, trap
+counts, timeout flags and start positions are stored in
+\code{robustness\_raw.npz} with one array per condition/method/seed; the
+summary tables are regenerated from those arrays. Another person can therefore
+re-run the exact experiment with the commands above and either reproduce the
+numbers or diff the raw arrays.
+
+\subsection{Official compliance run}
+\label{sec:officialbonus}
+The rubric asks for at least five independent runs per algorithm and for
+exactly three single-factor variants. The study above reports five conditions
+and, for VI, one policy. A second, stricter experiment was therefore executed
+and stored separately in \code{experiments/official\_bonus/}; no number in this
+section changes an earlier result.
+
+\paragraph{Protocol.} The official set is the original environment, V1 (start
+distribution), V2 (transition dynamics) and V3b (treasure reward only). V3 is
+not part of it. Each variant is checked programmatically at two levels: the set
+of changed configuration fields must equal the allowed set, and the flattened
+MDP (next states, probabilities, transition rewards) must be identical in every
+other entry. For V1 the whole transition model and reward table are bit-identical;
+for V2 only the probabilities change ($0.775$ intended, $0.075$ per slip); for
+V3b only 1\,216 transition rewards change, from $+20$ to $+5$.
+
+\paragraph{Five seeded planning runs.} Value Iteration has no training seed, so
+five \emph{planning} runs were executed: each starts from a random value table
+uniform in $[-1,1)$, fixes terminal values at 0, uses the original model,
+$\gamma=0.99$ and $\theta=10^{-6}$, and breaks ties among actions within the
+convergence tolerance with its own seed. All five converge in 44 iterations
+with a final residual below $10^{-6}$ in about $0.96$\,s. Their policies are
+\emph{identical} to each other and to the canonical planner (0 differing
+entries); no state has tied optimal actions, so the tie-break never chooses.
+The between-run standard deviation of VI is therefore exactly 0. This is
+reported as found: the run is independent, the outcome is the same policy.
+
+\paragraph{Freezing and volume.} Every policy is hashed (SHA-256 of each array
+and of the checkpoint file) before evaluation and after every condition; a
+mismatch stops the run, and a counter proves that no VI planning call occurs
+during evaluation. The matrix is 4 conditions $\times$ 3 algorithms $\times$
+5 seeds $\times$ 500 episodes $=30\,000$ episodes. Of these, 2\,226 are
+timed-out episodes (1\,947 for QL and 278 for REINFORCE under V1, and one for
+QL under V2); 21 representative trajectories are archived. Table~\ref{tab:officialbonus} and
+Figure~\ref{fig:officialbonus} summarise the result; the per-seed tables,
+hashing record and stored trajectories are in
+\code{experiments/official\_bonus/results/}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Official compliance run. Mean return with the standard deviation across
+the five runs in parentheses; $\Delta\%$ is relative to the original condition
+of the same method. 500 episodes per policy per condition.}
+\label{tab:officialbonus}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Condition & Method & Mean (between-run SD) & Success & $\Delta\%$\\
+\midrule
+\multirow{3}{*}{Original} & VI & $153.69$ $(0.00)$ & $100.0\%$ & ---\\
+ & QL & $143.72$ $(7.57)$ & $100.0\%$ & ---\\
+ & RF & $119.74$ $(0.48)$ & $100.0\%$ & ---\\
+\midrule
+\multirow{3}{*}{V1: start} & VI & $170.70$ $(0.00)$ & $100.0\%$ & $+11.1$\%\\
+ & QL & $-131.33$ $(90.05)$ & $22.1\%$ & $-191.4$\%\\
+ & RF & $31.46$ $(35.15)$ & $88.9\%$ & $-73.7$\%\\
+\midrule
+\multirow{3}{*}{V2: dynamics} & VI & $142.38$ $(0.00)$ & $100.0\%$ & $-7.4$\%\\
+ & QL & $132.32$ $(5.23)$ & $100.0\%$ & $-7.9$\%\\
+ & RF & $109.33$ $(0.56)$ & $100.0\%$ & $-8.7$\%\\
+\midrule
+\multirow{3}{*}{V3b: treasure} & VI & $92.94$ $(0.00)$ & $100.0\%$ & $-39.5$\%\\
+ & QL & $93.10$ $(0.31)$ & $100.0\%$ & $-35.2$\%\\
+ & RF & $91.16$ $(0.57)$ & $100.0\%$ & $-23.9$\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/official_bonus_returns.pdf}
+  \caption{Official compliance run: mean episode return per method and
+  condition, with the 95\,\% confidence interval across the five runs.}
+  \label{fig:officialbonus}
+\end{figure}
+
+% =====================================================================
+\section{Challenges, limitations and conclusion}
+\label{sec:limits}
+
+\subsection{Challenges encountered}
+\begin{itemize}
+  \item \textbf{Planner--simulator consistency.} VI needs $P(s'\mid s,a)$, the
+        interactive agent needs \code{step()}. Both call the same deterministic
+        function, and a test verifies that empirical transition frequencies match
+        the model within sampling error. Without this, VI's ``optimal'' policy
+        would be optimal for a different MDP than the one the agents act in.
+  \item \textbf{Terminal versus truncated.} Treating the 200-step limit as a
+        terminal state would bias Q-values downwards; treating the goal as
+        non-terminal would bias them upwards. Both cases are handled explicitly
+        and are covered by tests.
+  \item \textbf{REINFORCE variance.} Monte-Carlo returns over 200-step episodes
+        have high variance; batch normalisation, gradient clipping and an
+        entropy bonus were needed to obtain stable learning, and the finite
+        difference gradient check was essential for trusting the hand-written
+        backpropagation.
+  \item \textbf{QL bimodality.} The average over five seeds is not representative,
+        which forced a per-policy analysis and made the aggregate $t$-test only
+        indicative.
+  \item \textbf{Apples-to-apples evaluation.} Different algorithms optimise
+        different objectives (discounted return, $\varepsilon$-greedy behaviour,
+        stochastic policies). The protocol was fixed once (greedy, disjoint
+        seeds, same episode limit) and applied unchanged to the benchmark and to
+        every variant.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{enumerate}
+  \item \textbf{Small number of training seeds.} Five seeds characterise a bimodal
+        QL distribution poorly; the reported standard deviations are estimates.
+  \item \textbf{VI has no training seed.} Its variability is environment
+        stochasticity, not policy variability; all comparisons involving VI are
+        therefore asymmetric by construction. The official bonus now reports five
+        seeded planning runs (random initial values, seeded tie-breaking) that
+        all converge to the same unique policy, so the between-run variance is 0
+        by convergence rather than by construction. The literal wording ``five
+        independent training seeds'' does not describe a planner, and this
+        report does not claim that it does: the requirement is met by five
+        seeded planning runs whose seeds, iteration counts and convergence are
+        stored, and the zero variance is presented as a property of the MDP, not
+        as an estimate of policy variance. The estimated-model extension
+        (Section~\ref{sec:emvi}) supplies the complementary evidence: there
+        every seed draws its own dataset and its own estimated model, so a
+        changed seed does produce genuine policy and performance variability.
+  \item \textbf{One variant per factor.} V1, V2 and V3 are single instances, not
+        distributions over variants. The conclusions describe these three
+        conditions, not every possible shift of the same factor.
+  \item \textbf{One map.} All results are conditional on this $10\times10$ layout.
+  \item \textbf{Reward-scale comparability.} Under V3 the reward magnitude changes,
+        so absolute returns are not comparable across conditions; success,
+        steps, treasures and retention are the meaningful cross-condition
+        metrics, and they are reported alongside the return.
+  \item \textbf{Evaluation noise.} The environment is stochastic; 500 episodes per
+        policy give a pooled standard deviation of $4$--$15$ return points, which
+        is why confidence intervals rather than point estimates are reported.
+  \item \textbf{REINFORCE budget.} 500 gradient updates are few; a longer
+        schedule or a learned baseline could change the original ranking, though
+        it would not remove the V1 generalisation problem, which is structural.
+  \item \textbf{Unequal tuning effort.} Q-Learning and REINFORCE were tuned on
+        validation seeds; the Actor-Critic was not tuned at all. Evaluation
+        conditions were controlled, but the selection effort was not, so the
+        Actor-Critic result is a lower bound rather than its best achievable
+        performance, and no ranking between the methods is claimed on it.
+\end{enumerate}
+
+\subsection{Threats to validity}
+\emph{Internal validity.} Five training seeds are few, and the Q-Learning
+return distribution is bimodal, so its mean and standard deviation are unstable
+estimates. Hyperparameters were selected on three validation seeds; the
+REINFORCE configurations differ by at most $0.042$, so the selected
+configuration cannot be distinguished from the others. The sensitivity
+analysis (Section~\ref{sec:sensitivity}) shows that the Q-Learning learning
+rate and the exploration schedule change the validation return by about four
+points, which is a real selection risk. Greedy evaluation removes
+policy-sampling noise but changes the behaviour of stochastic policies.
+
+\emph{External validity.} All conclusions are conditional on one $10\times10$
+map, one reward schedule and one slip probability. Each robustness variant is
+a single condition, not a distribution over shifts, so the reported retention
+factors describe these conditions only. The tabular methods also use the full
+state index; the results do not transfer directly to continuous observations.
+
+\emph{Construct validity.} The agents optimise discounted return while results
+are reported as undiscounted return; Section~\ref{sec:optimality} shows that
+this gap is real (the discounted optimum collects four treasures, the
+undiscounted optimum five). ``Success'' means reaching the goal, not collecting
+every treasure, which favours short policies such as the REINFORCE policy.
+
+\emph{Conclusion validity.} The statistical tests in
+Section~\ref{sec:statistics} treat policies as independent samples, but the five
+Q-Learning policies come from one algorithm and share its inductive bias; the
+$t$-test is therefore indicative rather than a test of algorithm superiority.
+Multiple comparisons were not corrected, and no result is presented as a
+pre-registered hypothesis.
+
+\emph{Reproducibility.} All seeds are fixed and stored, checkpoint loading is
+separated from evaluation, and the analysis scripts regenerate every reported
+number. The remaining non-reproducible input is the team's identity on the
+title page.
+
+\subsection{Future work}
+\begin{itemize}
+  \item \textbf{More seeds and cross-validation.} Ten to twenty training seeds
+        per method would estimate the bimodal Q-Learning distribution and the
+        sensitivity curves more reliably.
+  \item \textbf{More environments.} Several maps with different wall, trap and
+        treasure layouts would separate map-specific effects from algorithm
+        properties, and would allow a held-out-map evaluation.
+  \item \textbf{Stronger policy-gradient baselines.} A learned state-value
+        baseline, generalized advantage estimation, or a neural Actor-Critic
+        would reduce the variance that limits REINFORCE here.
+  \item \textbf{Directed exploration.} Count-based bonuses, optimistic
+        initialization (tested here in a tabular form) or intrinsic motivation
+        could improve coverage of the $3{,}200$ states, especially for unseen
+        start distributions.
+  \item \textbf{Robust and constrained objectives.} Training with a worst-case or
+        CVaR objective, or with a penalty on trap visits, would target the
+        failure modes exposed by the robustness study instead of only the mean
+        return.
+  \item \textbf{Generalization.} Function approximation over positions and
+        treasure masks, or meta-learning across maps, would test whether the
+        policies transfer beyond the state indices seen in training.
+  \item \textbf{Interactive demonstration.} The Pygame demo currently selects
+        method and environment variant from the command line; an in-window menu
+        and recorded MP4 export would make the presentation easier without
+        changing the experimental pipeline.
+\end{itemize}
+
+\subsection{Conclusion}
+Three RL algorithms were implemented from scratch and compared on one MDP under
+one protocol. On the training distribution, VI is best ($153.69$), Q-Learning is
+second but bimodal ($143.72\pm7.57$, with individual seeds reaching $152.0$), and
+REINFORCE is last ($119.74\pm0.48$) with a consistent but treasure-light policy.
+Two extensions were tested under the same protocol: a tabular Actor-Critic
+improves on REINFORCE ($134.88\pm0.09$, $100\%$ success), while optimistic
+initialisation of the Q-table collapses performance and is kept as a negative
+result. The bonus shows that this ranking is not a property of the algorithms alone.
+Changing only the start distribution destroys Q-Learning (success $22.1\%$,
+return $-131.33$) because its greedy policy loops, both at never-trained start
+states and on routes learned from the original start, while VI improves. Changing only the reward schedule reverses the ranking, because the
+frozen VI policy keeps maximising the old reward. Increasing stochasticity
+leaves the ranking intact and costs every method about the same $8\%$.
+
+The practical lesson is that \emph{state coverage} and \emph{objective alignment}
+matter as much as average return. A model-based planner is robust to distribution
+shift in the start state because it defines a policy everywhere, but it is not
+robust to a changed objective, which it cannot detect. Model-free policies are
+cheap to train and can match the planner on the training distribution, yet their
+behaviour outside it is only as good as their exploration and function
+approximation. Reporting a single leaderboard number hides exactly the failure
+modes that matter in deployment.
+
+% =====================================================================
+\section{Team contributions}
+\label{sec:contributions}
+
+The team has four members. Each member owns one core algorithm or the results
+area, one bonus task, and one part of the presentation. Table~\ref{tab:contrib}
+records this agreed division. It is a task organisation, not a record of who
+wrote each line of code: the repository history does not attribute individual
+files, and no member claims historical authorship that the project cannot show.
+The detailed log is in \code{CONTRIBUTION\_LOG.md}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Agreed responsibility distribution (four members). Core algorithm,
+bonus task and presentation section per member.}
+\label{tab:contrib}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Member & Core algorithm & Bonus task & Presentation\\
+\midrule
+Abanob Yousry Fahmy Abdelmaseh &
+Q-Learning &
+Variant 1 (new start distribution) &
+Overview, environment, pipeline, Q-Learning\\
+\midrule
+Omar Mohamed Ahmed Abdelal Hussein &
+Value Iteration &
+Variant 3 and Actor-Critic &
+Value Iteration\\
+\midrule
+Peter Moawad Moawad &
+REINFORCE &
+Variant 2 and Optimistic Q-Learning &
+REINFORCE\\
+\midrule
+Ahmed Tariq Mohammed Alsaid Youssef &
+Results \& evaluation &
+Estimated-Model VI and consolidated bonus results &
+Results \& evaluation\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Presentation order.} Abanob opens with the project overview,
+the environment and the pipeline, then explains Q-Learning. Omar presents Value
+Iteration, Peter presents REINFORCE, and Ahmed Tariq closes with the results and
+the evaluation. Every member should be able to explain the whole project, not
+only the assigned part.
+
+\paragraph{Cross-review.} The code, the results and the report were checked by a
+member other than the owner of each part: the environment and the VI tests, the
+evaluation and statistics, the REINFORCE implementation, the bonus evaluation,
+and the official run with its demonstration assets and LaTeX source. Review
+comments and resolutions are recorded in \code{CONTRIBUTION\_LOG.md}.
+
+% =====================================================================
+\section{Project demonstrations}
+\label{sec:demos}
+
+Three short screen recordings show the frozen policy of each core algorithm in
+the real environment. Each recording replays a greedy episode with the Pygame
+renderer. The renderer only reads the state, so it cannot change a decision. The
+three files are in one shared Google Drive folder:
+
+\begin{center}
+\small
+\url{https://drive.google.com/drive/folders/1N-WP4PoVC8hTRgvfOf5HSbCCGhZsoOW4?usp=sharing}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.0cm}p{3.6cm}p{7.6cm}@{}}
+\toprule
+Algorithm & File in the folder & Link\\
+\midrule
+Value Iteration & \code{Value-Itration.mp4} &
+\href{https://drive.google.com/file/d/19NFm6qBzirm9OnRElWoxOCpNqvn1Jp31/view}{Value Iteration demo}\\
+Q-Learning & \code{Q-Learning.mp4} &
+\href{https://drive.google.com/file/d/18JcKeanSRAfKw9BTnEpChFwylF19gIyo/view}{Q-Learning demo}\\
+REINFORCE & \code{Reinforce.mp4} &
+\href{https://drive.google.com/file/d/16JJw9jwWjngb7qpOkQcdxNTUHF3uOZ0K/view}{REINFORCE demo}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each video shows one greedy episode of the named algorithm: the agent moves on
+the $10\times10$ map, collects treasures, avoids the traps and reaches the goal.
+The file names are the names used in the shared folder; the Value Iteration file
+keeps the spelling \code{Value-Itration.mp4} from that folder. The three pages
+resolve to files of 17~s, 18~s and 13~s. The mapping follows the file names and
+page titles; the video frames were not inspected during this audit, so the
+mapping is not confirmed by their content. Access depends on the sharing
+settings of the folder. The videos were not re-recorded for this report, and the
+GIF versions of the same kind of episode are in \code{results/demo/}
+(Section~\ref{sec:demo}).
+
+% =====================================================================
+\appendix
+\section{Reproducibility guide}
+
+\subsection{Environment}
+Python $\geq3.10$ with \code{numpy}, \code{matplotlib}, \code{pygame} (demo only)
+and \code{pytest}. \code{pip install -r requirements.txt}. All experiments run on
+CPU; total runtime is about ten minutes on the machine used for the timing
+benchmark (AMD Ryzen 7 6800H, 8 cores, Windows 11 Home Single Language,
+Python 3.10.11, NumPy 1.26.4,
+\code{OMP\_NUM\_THREADS=1}); timings on other hardware will differ. A repeatable
+timing check is available as \code{python analysis\_scripts/timing\_benchmark.py}.
+
+\subsection{Commands}
+\begin{verbatim}
+python main.py validate-map     # map BFS and element counts
+python main.py test             # 160 tests
+python main.py sanity           # VI reward sanity check
+python main.py tune             # 3 configurations per learned method
+python main.py train            # VI + 5 QL seeds + 5 REINFORCE seeds
+python main.py eval             # evaluation (5 seed blocks x 100 episodes)
+python main.py plots            # training, evaluation, policy and value figures
+
+python main.py demo --method all --headless --record results/demo --fps 0
+                                      # headless demo + screenshots + GIFs
+python -m bonus.evaluate_robustness   # bonus: 5 conditions x 11 policies
+python -m bonus.analysis              # bonus tables, rankings, failure stats
+python -m bonus.ql_variant1_diagnosis # QL V1 diagnosis (read-only)
+python -m bonus.plots                 # bonus figures
+
+python -m visualization.diagrams      # design diagrams (PDF + PNG)
+python analysis_scripts/task1_compact_ablation.py   # encoding ablation
+python analysis_scripts/task3_optimality.py         # optimality check
+python analysis_scripts/task4_statistics.py         # CIs and t-tests
+python analysis_scripts/task5_instrumented_rf.py    # entropy / gradient
+python analysis_scripts/task6_ql_bimodality.py      # QL bimodality
+python analysis_scripts/sensitivity.py       # parameter sweeps
+python analysis_scripts/visitation.py        # visitation maps
+python analysis_scripts/improved_qlearning.py
+python analysis_scripts/actor_critic_experiment.py
+python analysis_scripts/make_comparison_gif.py
+\end{verbatim}
+
+\subsection{Seeds}
+Training seeds $[42,123,456,789,1024]$; evaluation seeds
+$[2000,3000,4000,5000,6000]$; validation seeds $[7000,8000,9000]$. The three sets
+are disjoint. The bonus uses the training seeds to select frozen checkpoints and
+the evaluation seeds for episodes; no new seed set is introduced.
+
+\subsection{Result files}
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.6cm}p{10.2cm}@{}}
+\toprule
+Artefact & Path\\
+\midrule
+Validation & \code{experiments/results/validate\_map.json}\\
+VI sanity / optimality & \code{vi\_sanity.json}, \code{final/optimality\_check.json}\\
+Tuning & \code{experiments/results/tuning\_results.json}\\
+Training summaries & \code{experiments/results/training\_summaries.json}\\
+Evaluation & \code{experiments/results/evaluation\_results.json}\\
+Statistics & \code{experiments/results/final/statistics.json}\\
+Extensions & \code{final/sensitivity.json}, \code{final/visitation.json},\\
+ & \code{final/improved\_qlearning.json}, \code{final/actor\_critic.json}\\
+Demo + comparison GIF & \code{results/demo/}\\
+Bonus config / raw / summary & \code{experiments/results/bonus/}\\
+Figures (PDF + PNG) & \code{report/figures/}, \code{experiments/figures/}\\
+EM-VI extension & \code{experiments/estimated\_model\_vi/}\\
+Number provenance & \code{numbers\_sources.csv}\\
+Contribution log & \code{CONTRIBUTION\_LOG.md}\\
+Presentation and speaker notes & \code{presentation/}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Notation}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$s=(p,m)$ & state: position $p=(r,c)$ and treasure bitmask $m$\\
+$a$, $\Acal$ & action and action set $\{U,D,L,R\}$\\
+$P(s'\mid s,a)$ & transition probability\\
+$R(s,a,s')$ & reward of a transition\\
+$\gamma$ & discount factor ($0.99$)\\
+$\pi$, $\pi_\theta$ & policy, parameterised policy\\
+$V(s)$, $Q(s,a)$ & state value, action value\\
+$\alpha$, $\varepsilon$, $\sigma$ & learning rate, exploration rate, slip probability\\
+$\theta$ & VI convergence threshold ($10^{-6}$) and network parameters\\
+$G_t$ & return from step $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section*{References}
+\begin{thebibliography}{9}
+\small
+\bibitem{sutton}
+R.~S. Sutton and A.~G. Barto.
+\emph{Reinforcement Learning: An Introduction}. 2nd edition, MIT Press, 2018.
+
+\bibitem{puterman}
+M.~L. Puterman.
+\emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming}.
+Wiley, 1994.
+
+\bibitem{watkins}
+C.~J. C. H. Watkins and P.~Dayan.
+Q-learning. \emph{Machine Learning}, 8(3):279--292, 1992.
+
+\bibitem{williams}
+R.~J. Williams.
+Simple statistical gradient-following algorithms for connectionist reinforcement
+learning. \emph{Machine Learning}, 8(3):229--256, 1992.
+
+\bibitem{kingma}
+D.~P. Kingma and J.~Ba.
+Adam: A method for stochastic optimization.
+\emph{International Conference on Learning Representations (ICLR)}, 2015.
+
+\bibitem{mnih}
+V.~Mnih et al.
+Human-level control through deep reinforcement learning.
+\emph{Nature}, 518:529--533, 2015.
+
+\bibitem{efron}
+B.~Efron and R.~J. Tibshirani.
+\emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,74 @@
+{
+  "note": "Genuine rollouts of the frozen checkpoints through the Pygame renderer. Screenshots are rendered frames of those episodes; the GIFs are the full frame sequences of the same episodes.",
+  "environment": {
+    "slip_prob": 0.1,
+    "max_steps": 200,
+    "demo_env_seed": 42,
+    "variant": "original"
+  },
+  "demos": [
+    {
+      "slug": "vi",
+      "seed": null,
+      "variant": "original",
+      "total_return": 154.0,
+      "steps": 31,
+      "goal_reached": true,
+      "truncated": false,
+      "treasures_collected": 4,
+      "final_position": [
+        9,
+        9
+      ],
+      "distinct_cells_visited": 30,
+      "method": "Value Iteration",
+      "headless": true,
+      "frames_rendered": 33,
+      "start_screenshot": "results\\demo\\demo_vi_start.png",
+      "final_screenshot": "results\\demo\\demo_vi_final.png",
+      "gif": "results\\demo\\demo_vi.gif"
+    },
+    {
+      "slug": "ql_seed42",
+      "seed": 42,
+      "variant": "original",
+      "total_return": 155.0,
+      "steps": 30,
+      "goal_reached": true,
+      "truncated": false,
+      "treasures_collected": 4,
+      "final_position": [
+        9,
+        9
+      ],
+      "distinct_cells_visited": 28,
+      "method": "Q-Learning (seed=42)",
+      "headless": true,
+      "frames_rendered": 32,
+      "start_screenshot": "results\\demo\\demo_ql_seed42_start.png",
+      "final_screenshot": "results\\demo\\demo_ql_seed42_final.png",
+      "gif": "results\\demo\\demo_ql_seed42.gif"
+    },
+    {
+      "slug": "rf_seed42",
+      "seed": 42,
+      "variant": "original",
+      "total_return": 124.0,
+      "steps": 19,
+      "goal_reached": true,
+      "truncated": false,
+      "treasures_collected": 2,
+      "final_position": [
+        9,
+        9
+      ],
+      "distinct_cells_visited": 19,
+      "method": "REINFORCE (seed=42)",
+      "headless": true,
+      "frames_rendered": 21,
+      "start_screenshot": "results\\demo\\demo_rf_seed42_start.png",
+      "final_screenshot": "results\\demo\\demo_rf_seed42_final.png",
+      "gif": "results\\demo\\demo_rf_seed42.gif"
+    }
+  ]
+}

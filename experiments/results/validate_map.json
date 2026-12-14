@@ -1,0 +1,130 @@
+{
+  "checks": {
+    "element_counts": {
+      "ok": true,
+      "detail": {
+        "start": {
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        "goal": {
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        "walls": {
+          "expected": 16,
+          "actual": 16,
+          "ok": true
+        },
+        "treasures": {
+          "expected": 5,
+          "actual": 5,
+          "ok": true
+        },
+        "traps": {
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      }
+    },
+    "start_to_goal": {
+      "ok": true
+    },
+    "all_treasures_reachable": {
+      "ok": true,
+      "detail": {
+        "T0_at_(1, 5)": true,
+        "T1_at_(3, 9)": true,
+        "T2_at_(4, 1)": true,
+        "T3_at_(8, 1)": true,
+        "T4_at_(8, 7)": true
+      }
+    },
+    "trap_free_path": {
+      "ok": true,
+      "path_length": 18,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ]
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,1319 @@
+{
+  "label": "post-hoc sensitivity analysis; saved datasets and the same evaluation protocol as the primary run",
+  "not_the_primary_result": true,
+  "episodes_per_policy": 500,
+  "primary_reproduction_max_abs_deviation": 0.0,
+  "planner_replay_matches_plan": true,
+  "variants": {
+    "primary": "self-loop prior at the mean observed reward; unvisited states V = 0",
+    "modal_prior": "self-loop prior at the most frequent observed reward; unvisited states V = 0",
+    "absorbing_unknown": "self-loop prior at the mean observed reward; unknown non-terminal states absorb instead of keeping V = 0, and the planner plans in them",
+    "restricted_policy": "absorbing_unknown model; the frozen policy may only use observed actions"
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "n_transitions": 500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -120.404,
+        "success_rate": 0.042,
+        "mean_length": 194.268,
+        "reported_mean_return": -120.404,
+        "reported_success_rate": 0.042
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -403.514,
+        "success_rate": 0.03,
+        "mean_length": 196.25,
+        "delta_return": -283.11,
+        "policy_agreement_on_observed_states": 0.8095238095238095,
+        "greedy_prior_actions": 11
+      },
+      "absorbing_unknown": {
+        "mean_return": -128.376,
+        "success_rate": 0.014,
+        "mean_length": 198.194,
+        "delta_return": -7.972000000000008,
+        "policy_agreement_on_observed_states": 0.9714285714285714,
+        "converged": true,
+        "iterations": 1385
+      },
+      "restricted_policy": {
+        "mean_return": -128.376,
+        "success_rate": 0.014,
+        "mean_length": 198.194,
+        "delta_return": -7.972000000000008,
+        "policy_agreement_on_observed_states": 0.9714285714285714,
+        "states_changed_by_restriction": 0
+      }
+    },
+    {
+      "seed": 42,
+      "n_transitions": 1000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -134.416,
+        "success_rate": 0.034,
+        "mean_length": 196.006,
+        "reported_mean_return": -134.416,
+        "reported_success_rate": 0.034
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -134.416,
+        "success_rate": 0.034,
+        "mean_length": 196.006,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "greedy_prior_actions": 10
+      },
+      "absorbing_unknown": {
+        "mean_return": -124.924,
+        "success_rate": 0.006,
+        "mean_length": 199.52,
+        "delta_return": 9.49199999999999,
+        "policy_agreement_on_observed_states": 0.9776119402985075,
+        "converged": true,
+        "iterations": 1376
+      },
+      "restricted_policy": {
+        "mean_return": -127.15,
+        "success_rate": 0.006,
+        "mean_length": 199.52,
+        "delta_return": 7.265999999999991,
+        "policy_agreement_on_observed_states": 0.9029850746268657,
+        "states_changed_by_restriction": 10
+      }
+    },
+    {
+      "seed": 42,
+      "n_transitions": 2500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 47.194,
+        "success_rate": 0.874,
+        "mean_length": 82.184,
+        "reported_mean_return": 47.194,
+        "reported_success_rate": 0.874
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 82.268,
+        "success_rate": 0.962,
+        "mean_length": 54.738,
+        "delta_return": 35.074,
+        "policy_agreement_on_observed_states": 0.8526315789473684,
+        "greedy_prior_actions": 13
+      },
+      "absorbing_unknown": {
+        "mean_return": 63.752,
+        "success_rate": 0.934,
+        "mean_length": 71.896,
+        "delta_return": 16.558,
+        "policy_agreement_on_observed_states": 0.9368421052631579,
+        "converged": true,
+        "iterations": 1369
+      },
+      "restricted_policy": {
+        "mean_return": 63.752,
+        "success_rate": 0.934,
+        "mean_length": 71.896,
+        "delta_return": 16.558,
+        "policy_agreement_on_observed_states": 0.8157894736842105,
+        "states_changed_by_restriction": 27
+      }
+    },
+    {
+      "seed": 42,
+      "n_transitions": 5000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 136.018,
+        "success_rate": 1.0,
+        "mean_length": 25.868,
+        "reported_mean_return": 136.018,
+        "reported_success_rate": 1.0
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 136.228,
+        "success_rate": 0.998,
+        "mean_length": 25.75,
+        "delta_return": 0.21000000000000796,
+        "policy_agreement_on_observed_states": 0.7716346153846154,
+        "greedy_prior_actions": 49
+      },
+      "absorbing_unknown": {
+        "mean_return": 134.426,
+        "success_rate": 0.994,
+        "mean_length": 26.952,
+        "delta_return": -1.592000000000013,
+        "policy_agreement_on_observed_states": 0.8413461538461539,
+        "converged": true,
+        "iterations": 1365
+      },
+      "restricted_policy": {
+        "mean_return": 134.426,
+        "success_rate": 0.994,
+        "mean_length": 26.952,
+        "delta_return": -1.592000000000013,
+        "policy_agreement_on_observed_states": 0.7115384615384616,
+        "states_changed_by_restriction": 103
+      }
+    },
+    {
+      "seed": 42,
+      "n_transitions": 10000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 134.888,
+        "success_rate": 0.998,
+        "mean_length": 25.536,
+        "reported_mean_return": 134.888,
+        "reported_success_rate": 0.998
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 137.154,
+        "success_rate": 1.0,
+        "mean_length": 25.18,
+        "delta_return": 2.265999999999991,
+        "policy_agreement_on_observed_states": 0.8117088607594937,
+        "greedy_prior_actions": 60
+      },
+      "absorbing_unknown": {
+        "mean_return": 137.334,
+        "success_rate": 1.0,
+        "mean_length": 25.042,
+        "delta_return": 2.445999999999998,
+        "policy_agreement_on_observed_states": 0.8734177215189873,
+        "converged": true,
+        "iterations": 1360
+      },
+      "restricted_policy": {
+        "mean_return": 137.334,
+        "success_rate": 1.0,
+        "mean_length": 25.042,
+        "delta_return": 2.445999999999998,
+        "policy_agreement_on_observed_states": 0.7768987341772152,
+        "states_changed_by_restriction": 125
+      }
+    },
+    {
+      "seed": 42,
+      "n_transitions": 20000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 137.254,
+        "success_rate": 1.0,
+        "mean_length": 25.78,
+        "reported_mean_return": 137.254,
+        "reported_success_rate": 1.0
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 137.918,
+        "success_rate": 1.0,
+        "mean_length": 25.116,
+        "delta_return": 0.6640000000000157,
+        "policy_agreement_on_observed_states": 0.8253012048192772,
+        "greedy_prior_actions": 80
+      },
+      "absorbing_unknown": {
+        "mean_return": 137.588,
+        "success_rate": 0.998,
+        "mean_length": 25.244,
+        "delta_return": 0.3340000000000032,
+        "policy_agreement_on_observed_states": 0.863855421686747,
+        "converged": true,
+        "iterations": 1360
+      },
+      "restricted_policy": {
+        "mean_return": 137.588,
+        "success_rate": 0.998,
+        "mean_length": 25.244,
+        "delta_return": 0.3340000000000032,
+        "policy_agreement_on_observed_states": 0.7746987951807229,
+        "states_changed_by_restriction": 171
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -154.154,
+        "success_rate": 0.012,
+        "mean_length": 199.172,
+        "reported_mean_return": -154.154,
+        "reported_success_rate": 0.012
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -160.614,
+        "success_rate": 0.002,
+        "mean_length": 199.834,
+        "delta_return": -6.460000000000008,
+        "policy_agreement_on_observed_states": 0.6476190476190476,
+        "greedy_prior_actions": 25
+      },
+      "absorbing_unknown": {
+        "mean_return": -154.154,
+        "success_rate": 0.012,
+        "mean_length": 199.172,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "converged": true,
+        "iterations": 1372
+      },
+      "restricted_policy": {
+        "mean_return": -160.156,
+        "success_rate": 0.0,
+        "mean_length": 200.0,
+        "delta_return": -6.0020000000000095,
+        "policy_agreement_on_observed_states": 0.6095238095238096,
+        "states_changed_by_restriction": 41
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 1000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 53.172,
+        "success_rate": 0.9,
+        "mean_length": 78.132,
+        "reported_mean_return": 53.172,
+        "reported_success_rate": 0.9
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 54.296,
+        "success_rate": 0.906,
+        "mean_length": 74.128,
+        "delta_return": 1.1240000000000023,
+        "policy_agreement_on_observed_states": 0.7120418848167539,
+        "greedy_prior_actions": 28
+      },
+      "absorbing_unknown": {
+        "mean_return": 53.172,
+        "success_rate": 0.9,
+        "mean_length": 78.132,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "converged": true,
+        "iterations": 1329
+      },
+      "restricted_policy": {
+        "mean_return": 52.584,
+        "success_rate": 0.9,
+        "mean_length": 78.132,
+        "delta_return": -0.5879999999999939,
+        "policy_agreement_on_observed_states": 0.7329842931937173,
+        "states_changed_by_restriction": 51
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 2500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -110.254,
+        "success_rate": 0.286,
+        "mean_length": 181.196,
+        "reported_mean_return": -110.254,
+        "reported_success_rate": 0.286
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -119.298,
+        "success_rate": 0.304,
+        "mean_length": 177.05,
+        "delta_return": -9.043999999999997,
+        "policy_agreement_on_observed_states": 0.81,
+        "greedy_prior_actions": 28
+      },
+      "absorbing_unknown": {
+        "mean_return": -101.01,
+        "success_rate": 0.324,
+        "mean_length": 174.068,
+        "delta_return": 9.244,
+        "policy_agreement_on_observed_states": 0.7733333333333333,
+        "converged": true,
+        "iterations": 1356
+      },
+      "restricted_policy": {
+        "mean_return": -101.588,
+        "success_rate": 0.326,
+        "mean_length": 173.63,
+        "delta_return": 8.666000000000011,
+        "policy_agreement_on_observed_states": 0.7133333333333334,
+        "states_changed_by_restriction": 67
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 5000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -94.67,
+        "success_rate": 0.33,
+        "mean_length": 172.086,
+        "reported_mean_return": -94.67,
+        "reported_success_rate": 0.33
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -99.292,
+        "success_rate": 0.294,
+        "mean_length": 173.898,
+        "delta_return": -4.622,
+        "policy_agreement_on_observed_states": 0.8222222222222222,
+        "greedy_prior_actions": 49
+      },
+      "absorbing_unknown": {
+        "mean_return": -74.68,
+        "success_rate": 0.444,
+        "mean_length": 157.744,
+        "delta_return": 19.989999999999995,
+        "policy_agreement_on_observed_states": 0.7858585858585858,
+        "converged": true,
+        "iterations": 1361
+      },
+      "restricted_policy": {
+        "mean_return": -74.106,
+        "success_rate": 0.444,
+        "mean_length": 157.744,
+        "delta_return": 20.564000000000007,
+        "policy_agreement_on_observed_states": 0.7292929292929293,
+        "states_changed_by_restriction": 115
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 10000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 136.292,
+        "success_rate": 1.0,
+        "mean_length": 26.14,
+        "reported_mean_return": 136.292,
+        "reported_success_rate": 1.0
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 135.024,
+        "success_rate": 0.994,
+        "mean_length": 26.732,
+        "delta_return": -1.2680000000000007,
+        "policy_agreement_on_observed_states": 0.8385772913816689,
+        "greedy_prior_actions": 52
+      },
+      "absorbing_unknown": {
+        "mean_return": 136.174,
+        "success_rate": 0.994,
+        "mean_length": 26.338,
+        "delta_return": -0.117999999999995,
+        "policy_agreement_on_observed_states": 0.8440492476060192,
+        "converged": true,
+        "iterations": 1363
+      },
+      "restricted_policy": {
+        "mean_return": 136.174,
+        "success_rate": 0.994,
+        "mean_length": 26.338,
+        "delta_return": -0.117999999999995,
+        "policy_agreement_on_observed_states": 0.7906976744186046,
+        "states_changed_by_restriction": 141
+      }
+    },
+    {
+      "seed": 123,
+      "n_transitions": 20000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 136.468,
+        "success_rate": 0.996,
+        "mean_length": 26.148,
+        "reported_mean_return": 136.468,
+        "reported_success_rate": 0.996
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 137.472,
+        "success_rate": 1.0,
+        "mean_length": 25.548,
+        "delta_return": 1.004000000000019,
+        "policy_agreement_on_observed_states": 0.8952590959206174,
+        "greedy_prior_actions": 39
+      },
+      "absorbing_unknown": {
+        "mean_return": 135.836,
+        "success_rate": 0.996,
+        "mean_length": 26.08,
+        "delta_return": -0.6319999999999766,
+        "policy_agreement_on_observed_states": 0.856670341786108,
+        "converged": true,
+        "iterations": 1364
+      },
+      "restricted_policy": {
+        "mean_return": 135.528,
+        "success_rate": 0.996,
+        "mean_length": 26.08,
+        "delta_return": -0.9399999999999977,
+        "policy_agreement_on_observed_states": 0.8280044101433297,
+        "states_changed_by_restriction": 108
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -120.402,
+        "success_rate": 0.166,
+        "mean_length": 178.832,
+        "reported_mean_return": -120.402,
+        "reported_success_rate": 0.166
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -120.402,
+        "success_rate": 0.166,
+        "mean_length": 178.832,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "greedy_prior_actions": 0
+      },
+      "absorbing_unknown": {
+        "mean_return": -148.204,
+        "success_rate": 0.036,
+        "mean_length": 196.948,
+        "delta_return": -27.802000000000007,
+        "policy_agreement_on_observed_states": 0.6923076923076923,
+        "converged": true,
+        "iterations": 1370
+      },
+      "restricted_policy": {
+        "mean_return": -142.502,
+        "success_rate": 0.076,
+        "mean_length": 195.104,
+        "delta_return": -22.10000000000001,
+        "policy_agreement_on_observed_states": 0.9230769230769231,
+        "states_changed_by_restriction": 23
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 1000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 7.426,
+        "success_rate": 0.802,
+        "mean_length": 114.12,
+        "reported_mean_return": 7.426,
+        "reported_success_rate": 0.802
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 73.482,
+        "success_rate": 0.936,
+        "mean_length": 81.184,
+        "delta_return": 66.056,
+        "policy_agreement_on_observed_states": 0.7926829268292683,
+        "greedy_prior_actions": 14
+      },
+      "absorbing_unknown": {
+        "mean_return": -41.148,
+        "success_rate": 0.662,
+        "mean_length": 146.174,
+        "delta_return": -48.574000000000005,
+        "policy_agreement_on_observed_states": 0.8475609756097561,
+        "converged": true,
+        "iterations": 1360
+      },
+      "restricted_policy": {
+        "mean_return": -41.148,
+        "success_rate": 0.662,
+        "mean_length": 146.174,
+        "delta_return": -48.574000000000005,
+        "policy_agreement_on_observed_states": 0.8048780487804879,
+        "states_changed_by_restriction": 43
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 2500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -28.31,
+        "success_rate": 0.706,
+        "mean_length": 142.974,
+        "reported_mean_return": -28.31,
+        "reported_success_rate": 0.706
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -43.538,
+        "success_rate": 0.642,
+        "mean_length": 148.266,
+        "delta_return": -15.227999999999998,
+        "policy_agreement_on_observed_states": 0.7817109144542773,
+        "greedy_prior_actions": 35
+      },
+      "absorbing_unknown": {
+        "mean_return": -36.192,
+        "success_rate": 0.726,
+        "mean_length": 138.176,
+        "delta_return": -7.8820000000000014,
+        "policy_agreement_on_observed_states": 0.8023598820058997,
+        "converged": true,
+        "iterations": 1370
+      },
+      "restricted_policy": {
+        "mean_return": -36.192,
+        "success_rate": 0.726,
+        "mean_length": 138.176,
+        "delta_return": -7.8820000000000014,
+        "policy_agreement_on_observed_states": 0.7020648967551623,
+        "states_changed_by_restriction": 78
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 5000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 105.416,
+        "success_rate": 0.944,
+        "mean_length": 48.574,
+        "reported_mean_return": 105.416,
+        "reported_success_rate": 0.944
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 77.44,
+        "success_rate": 0.938,
+        "mean_length": 75.902,
+        "delta_return": -27.976,
+        "policy_agreement_on_observed_states": 0.8154506437768241,
+        "greedy_prior_actions": 33
+      },
+      "absorbing_unknown": {
+        "mean_return": 60.302,
+        "success_rate": 0.896,
+        "mean_length": 82.078,
+        "delta_return": -45.114,
+        "policy_agreement_on_observed_states": 0.9184549356223176,
+        "converged": true,
+        "iterations": 1366
+      },
+      "restricted_policy": {
+        "mean_return": 55.268,
+        "success_rate": 0.872,
+        "mean_length": 84.576,
+        "delta_return": -50.147999999999996,
+        "policy_agreement_on_observed_states": 0.8240343347639485,
+        "states_changed_by_restriction": 80
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 10000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 66.956,
+        "success_rate": 0.944,
+        "mean_length": 77.01,
+        "reported_mean_return": 66.956,
+        "reported_success_rate": 0.944
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 81.038,
+        "success_rate": 0.958,
+        "mean_length": 77.264,
+        "delta_return": 14.081999999999994,
+        "policy_agreement_on_observed_states": 0.8427152317880795,
+        "greedy_prior_actions": 31
+      },
+      "absorbing_unknown": {
+        "mean_return": 62.61,
+        "success_rate": 0.93,
+        "mean_length": 79.942,
+        "delta_return": -4.346000000000004,
+        "policy_agreement_on_observed_states": 0.9817880794701986,
+        "converged": true,
+        "iterations": 1379
+      },
+      "restricted_policy": {
+        "mean_return": 62.61,
+        "success_rate": 0.93,
+        "mean_length": 79.942,
+        "delta_return": -4.346000000000004,
+        "policy_agreement_on_observed_states": 0.9817880794701986,
+        "states_changed_by_restriction": 0
+      }
+    },
+    {
+      "seed": 456,
+      "n_transitions": 20000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 144.8,
+        "success_rate": 0.98,
+        "mean_length": 37.55,
+        "reported_mean_return": 144.8,
+        "reported_success_rate": 0.98
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 141.646,
+        "success_rate": 0.97,
+        "mean_length": 39.26,
+        "delta_return": -3.154000000000025,
+        "policy_agreement_on_observed_states": 0.8690058479532163,
+        "greedy_prior_actions": 50
+      },
+      "absorbing_unknown": {
+        "mean_return": 141.918,
+        "success_rate": 0.978,
+        "mean_length": 39.824,
+        "delta_return": -2.882000000000005,
+        "policy_agreement_on_observed_states": 0.847953216374269,
+        "converged": true,
+        "iterations": 1375
+      },
+      "restricted_policy": {
+        "mean_return": 141.918,
+        "success_rate": 0.978,
+        "mean_length": 39.824,
+        "delta_return": -2.882000000000005,
+        "policy_agreement_on_observed_states": 0.7976608187134503,
+        "states_changed_by_restriction": 117
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -177.832,
+        "success_rate": 0.026,
+        "mean_length": 198.504,
+        "reported_mean_return": -177.832,
+        "reported_success_rate": 0.026
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -284.292,
+        "success_rate": 0.05,
+        "mean_length": 196.256,
+        "delta_return": -106.45999999999998,
+        "policy_agreement_on_observed_states": 0.6710526315789473,
+        "greedy_prior_actions": 12
+      },
+      "absorbing_unknown": {
+        "mean_return": -177.832,
+        "success_rate": 0.026,
+        "mean_length": 198.504,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "converged": true,
+        "iterations": 1392
+      },
+      "restricted_policy": {
+        "mean_return": -177.832,
+        "success_rate": 0.026,
+        "mean_length": 198.504,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "states_changed_by_restriction": 0
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 1000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -169.858,
+        "success_rate": 0.004,
+        "mean_length": 199.704,
+        "reported_mean_return": -169.858,
+        "reported_success_rate": 0.004
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -159.162,
+        "success_rate": 0.01,
+        "mean_length": 199.638,
+        "delta_return": 10.695999999999998,
+        "policy_agreement_on_observed_states": 0.6699029126213593,
+        "greedy_prior_actions": 11
+      },
+      "absorbing_unknown": {
+        "mean_return": -169.858,
+        "success_rate": 0.004,
+        "mean_length": 199.704,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "converged": true,
+        "iterations": 1384
+      },
+      "restricted_policy": {
+        "mean_return": -169.858,
+        "success_rate": 0.004,
+        "mean_length": 199.704,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "states_changed_by_restriction": 0
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 2500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 64.51,
+        "success_rate": 0.996,
+        "mean_length": 61.846,
+        "reported_mean_return": 64.51,
+        "reported_success_rate": 0.996
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 57.262,
+        "success_rate": 0.974,
+        "mean_length": 64.758,
+        "delta_return": -7.248000000000005,
+        "policy_agreement_on_observed_states": 0.756578947368421,
+        "greedy_prior_actions": 13
+      },
+      "absorbing_unknown": {
+        "mean_return": 64.51,
+        "success_rate": 0.996,
+        "mean_length": 61.846,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 1.0,
+        "converged": true,
+        "iterations": 1375
+      },
+      "restricted_policy": {
+        "mean_return": 64.51,
+        "success_rate": 0.996,
+        "mean_length": 61.846,
+        "delta_return": 0.0,
+        "policy_agreement_on_observed_states": 0.8026315789473685,
+        "states_changed_by_restriction": 30
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 5000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 121.652,
+        "success_rate": 1.0,
+        "mean_length": 20.62,
+        "reported_mean_return": 121.652,
+        "reported_success_rate": 1.0
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 121.68,
+        "success_rate": 1.0,
+        "mean_length": 20.564,
+        "delta_return": 0.028000000000005798,
+        "policy_agreement_on_observed_states": 0.7248322147651006,
+        "greedy_prior_actions": 35
+      },
+      "absorbing_unknown": {
+        "mean_return": 120.828,
+        "success_rate": 0.998,
+        "mean_length": 21.214,
+        "delta_return": -0.8239999999999981,
+        "policy_agreement_on_observed_states": 0.7348993288590604,
+        "converged": true,
+        "iterations": 1376
+      },
+      "restricted_policy": {
+        "mean_return": 120.828,
+        "success_rate": 0.998,
+        "mean_length": 21.214,
+        "delta_return": -0.8239999999999981,
+        "policy_agreement_on_observed_states": 0.738255033557047,
+        "states_changed_by_restriction": 3
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 10000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 83.584,
+        "success_rate": 0.978,
+        "mean_length": 69.248,
+        "reported_mean_return": 83.584,
+        "reported_success_rate": 0.978
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -10.238,
+        "success_rate": 0.654,
+        "mean_length": 103.886,
+        "delta_return": -93.822,
+        "policy_agreement_on_observed_states": 0.7962184873949579,
+        "greedy_prior_actions": 51
+      },
+      "absorbing_unknown": {
+        "mean_return": 133.056,
+        "success_rate": 1.0,
+        "mean_length": 29.376,
+        "delta_return": 49.47200000000001,
+        "policy_agreement_on_observed_states": 0.8802521008403361,
+        "converged": true,
+        "iterations": 1375
+      },
+      "restricted_policy": {
+        "mean_return": 133.056,
+        "success_rate": 1.0,
+        "mean_length": 29.376,
+        "delta_return": 49.47200000000001,
+        "policy_agreement_on_observed_states": 0.7542016806722689,
+        "states_changed_by_restriction": 108
+      }
+    },
+    {
+      "seed": 789,
+      "n_transitions": 20000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 137.066,
+        "success_rate": 1.0,
+        "mean_length": 25.394,
+        "reported_mean_return": 137.066,
+        "reported_success_rate": 1.0
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 135.956,
+        "success_rate": 0.998,
+        "mean_length": 26.176,
+        "delta_return": -1.1100000000000136,
+        "policy_agreement_on_observed_states": 0.8459119496855346,
+        "greedy_prior_actions": 42
+      },
+      "absorbing_unknown": {
+        "mean_return": 131.968,
+        "success_rate": 0.982,
+        "mean_length": 28.296,
+        "delta_return": -5.098000000000013,
+        "policy_agreement_on_observed_states": 0.8820754716981132,
+        "converged": true,
+        "iterations": 1375
+      },
+      "restricted_policy": {
+        "mean_return": 131.69,
+        "success_rate": 0.982,
+        "mean_length": 28.574,
+        "delta_return": -5.376000000000005,
+        "policy_agreement_on_observed_states": 0.8286163522012578,
+        "states_changed_by_restriction": 96
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -551.714,
+        "success_rate": 0.172,
+        "mean_length": 190.778,
+        "reported_mean_return": -551.714,
+        "reported_success_rate": 0.172
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -235.348,
+        "success_rate": 0.06,
+        "mean_length": 196.09,
+        "delta_return": 316.36600000000004,
+        "policy_agreement_on_observed_states": 0.9805825242718447,
+        "greedy_prior_actions": 1
+      },
+      "absorbing_unknown": {
+        "mean_return": -173.26,
+        "success_rate": 0.0,
+        "mean_length": 200.0,
+        "delta_return": 378.45400000000006,
+        "policy_agreement_on_observed_states": 0.8640776699029126,
+        "converged": true,
+        "iterations": 1379
+      },
+      "restricted_policy": {
+        "mean_return": -173.26,
+        "success_rate": 0.0,
+        "mean_length": 200.0,
+        "delta_return": 378.45400000000006,
+        "policy_agreement_on_observed_states": 0.8640776699029126,
+        "states_changed_by_restriction": 0
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 1000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": -270.828,
+        "success_rate": 0.01,
+        "mean_length": 199.01,
+        "reported_mean_return": -270.828,
+        "reported_success_rate": 0.01
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": -159.816,
+        "success_rate": 0.004,
+        "mean_length": 199.392,
+        "delta_return": 111.01199999999997,
+        "policy_agreement_on_observed_states": 0.7712765957446809,
+        "greedy_prior_actions": 18
+      },
+      "absorbing_unknown": {
+        "mean_return": -171.23,
+        "success_rate": 0.012,
+        "mean_length": 199.154,
+        "delta_return": 99.59799999999998,
+        "policy_agreement_on_observed_states": 0.7446808510638298,
+        "converged": true,
+        "iterations": 1385
+      },
+      "restricted_policy": {
+        "mean_return": -171.706,
+        "success_rate": 0.012,
+        "mean_length": 199.154,
+        "delta_return": 99.12199999999999,
+        "policy_agreement_on_observed_states": 0.75,
+        "states_changed_by_restriction": 1
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 2500,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 73.484,
+        "success_rate": 0.914,
+        "mean_length": 41.454,
+        "reported_mean_return": 73.484,
+        "reported_success_rate": 0.914
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 85.128,
+        "success_rate": 0.962,
+        "mean_length": 32.278,
+        "delta_return": 11.644000000000005,
+        "policy_agreement_on_observed_states": 0.8201892744479495,
+        "greedy_prior_actions": 24
+      },
+      "absorbing_unknown": {
+        "mean_return": 86.312,
+        "success_rate": 0.966,
+        "mean_length": 31.456,
+        "delta_return": 12.828000000000003,
+        "policy_agreement_on_observed_states": 0.8391167192429022,
+        "converged": true,
+        "iterations": 1378
+      },
+      "restricted_policy": {
+        "mean_return": 86.312,
+        "success_rate": 0.966,
+        "mean_length": 31.456,
+        "delta_return": 12.828000000000003,
+        "policy_agreement_on_observed_states": 0.8422712933753943,
+        "states_changed_by_restriction": 1
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 5000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 43.45,
+        "success_rate": 0.92,
+        "mean_length": 88.866,
+        "reported_mean_return": 43.45,
+        "reported_success_rate": 0.92
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 43.418,
+        "success_rate": 0.92,
+        "mean_length": 88.898,
+        "delta_return": -0.03200000000000358,
+        "policy_agreement_on_observed_states": 0.8710462287104623,
+        "greedy_prior_actions": 20
+      },
+      "absorbing_unknown": {
+        "mean_return": 75.998,
+        "success_rate": 0.976,
+        "mean_length": 63.346,
+        "delta_return": 32.548,
+        "policy_agreement_on_observed_states": 0.8418491484184915,
+        "converged": true,
+        "iterations": 1368
+      },
+      "restricted_policy": {
+        "mean_return": 75.998,
+        "success_rate": 0.976,
+        "mean_length": 63.346,
+        "delta_return": 32.548,
+        "policy_agreement_on_observed_states": 0.829683698296837,
+        "states_changed_by_restriction": 70
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 10000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 137.248,
+        "success_rate": 0.96,
+        "mean_length": 41.01,
+        "reported_mean_return": 137.248,
+        "reported_success_rate": 0.96
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 129.578,
+        "success_rate": 0.942,
+        "mean_length": 44.524,
+        "delta_return": -7.6699999999999875,
+        "policy_agreement_on_observed_states": 0.9214659685863874,
+        "greedy_prior_actions": 19
+      },
+      "absorbing_unknown": {
+        "mean_return": 146.72,
+        "success_rate": 0.994,
+        "mean_length": 36.442,
+        "delta_return": 9.472000000000008,
+        "policy_agreement_on_observed_states": 0.8516579406631762,
+        "converged": true,
+        "iterations": 1372
+      },
+      "restricted_policy": {
+        "mean_return": 140.084,
+        "success_rate": 0.97,
+        "mean_length": 40.374,
+        "delta_return": 2.8360000000000127,
+        "policy_agreement_on_observed_states": 0.8638743455497382,
+        "states_changed_by_restriction": 73
+      }
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 20000,
+      "planner_replay_matches_plan": true,
+      "primary": {
+        "mean_return": 143.0,
+        "success_rate": 0.974,
+        "mean_length": 38.058,
+        "reported_mean_return": 143.0,
+        "reported_success_rate": 0.974
+      },
+      "modal_prior": {
+        "prior_reward": -1.0,
+        "mean_return": 139.652,
+        "success_rate": 0.976,
+        "mean_length": 36.82,
+        "delta_return": -3.348000000000013,
+        "policy_agreement_on_observed_states": 0.9060240963855422,
+        "greedy_prior_actions": 30
+      },
+      "absorbing_unknown": {
+        "mean_return": 143.696,
+        "success_rate": 0.984,
+        "mean_length": 38.722,
+        "delta_return": 0.695999999999998,
+        "policy_agreement_on_observed_states": 0.8373493975903614,
+        "converged": true,
+        "iterations": 1372
+      },
+      "restricted_policy": {
+        "mean_return": 134.564,
+        "success_rate": 0.948,
+        "mean_length": 42.622,
+        "delta_return": -8.436000000000007,
+        "policy_agreement_on_observed_states": 0.8554216867469879,
+        "states_changed_by_restriction": 127
+      }
+    }
+  ],
+  "by_sample_size": {
+    "500": {
+      "n_seeds": 5,
+      "primary_return": -224.90119999999996,
+      "primary_success": 0.08360000000000001,
+      "primary_length": 192.3108,
+      "modal_return": -240.834,
+      "modal_success": 0.0616,
+      "modal_length": 193.45239999999998,
+      "modal_delta": -15.932799999999997,
+      "modal_delta_sd": 218.1426773219766,
+      "modal_agreement": 0.8217556025987299,
+      "absorbing_return": -156.36520000000002,
+      "absorbing_success": 0.017599999999999998,
+      "absorbing_length": 198.5636,
+      "absorbing_delta": 68.53600000000002,
+      "absorbing_delta_sd": 173.6217279202117,
+      "absorbing_agreement": 0.9055627867278353,
+      "restricted_return": -156.4252,
+      "restricted_success": 0.0232,
+      "restricted_length": 198.3604,
+      "restricted_delta": 68.47600000000001,
+      "restricted_delta_sd": 173.47233498745558,
+      "restricted_agreement": 0.8736213947864433,
+      "restricted_states_changed": 12.8,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    },
+    "1000": {
+      "n_seeds": 5,
+      "primary_return": -102.90079999999998,
+      "primary_success": 0.35000000000000003,
+      "primary_length": 157.3944,
+      "modal_return": -65.1232,
+      "modal_success": 0.378,
+      "modal_length": 150.06959999999998,
+      "modal_delta": 37.77759999999999,
+      "modal_delta_sd": 49.16043064091281,
+      "modal_agreement": 0.7891808640024125,
+      "absorbing_return": -90.79760000000002,
+      "absorbing_success": 0.3168,
+      "absorbing_length": 164.5368,
+      "absorbing_delta": 12.103199999999994,
+      "absorbing_delta_sd": 53.93712981981892,
+      "absorbing_agreement": 0.9139707533944186,
+      "restricted_return": -91.4556,
+      "restricted_success": 0.3168,
+      "restricted_length": 164.5368,
+      "restricted_delta": 11.445199999999996,
+      "restricted_delta_sd": 53.81166659006204,
+      "restricted_agreement": 0.8381694833202141,
+      "restricted_states_changed": 21.0,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    },
+    "2500": {
+      "n_seeds": 5,
+      "primary_return": 9.3248,
+      "primary_success": 0.7552000000000001,
+      "primary_length": 101.9308,
+      "modal_return": 12.3644,
+      "modal_success": 0.7687999999999999,
+      "modal_length": 95.41799999999999,
+      "modal_delta": 3.039600000000001,
+      "modal_delta_sd": 20.529197470919314,
+      "modal_agreement": 0.8042221430436033,
+      "absorbing_return": 15.4744,
+      "absorbing_success": 0.7891999999999999,
+      "absorbing_length": 95.4884,
+      "absorbing_delta": 6.1496,
+      "absorbing_delta_sd": 9.965120511062574,
+      "absorbing_agreement": 0.8703304079690586,
+      "restricted_return": 15.358800000000002,
+      "restricted_success": 0.7896000000000001,
+      "restricted_length": 95.4008,
+      "restricted_delta": 6.0340000000000025,
+      "restricted_delta_sd": 9.923515606880459,
+      "restricted_agreement": 0.7752181152190938,
+      "restricted_states_changed": 40.6,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    },
+    "5000": {
+      "n_seeds": 5,
+      "primary_return": 62.3732,
+      "primary_success": 0.8388,
+      "primary_length": 71.2028,
+      "modal_return": 55.8948,
+      "modal_success": 0.8300000000000001,
+      "modal_length": 77.00240000000001,
+      "modal_delta": -6.478399999999998,
+      "modal_delta_sd": 12.188283669163596,
+      "modal_agreement": 0.801037184971845,
+      "absorbing_return": 63.37479999999999,
+      "absorbing_success": 0.8615999999999999,
+      "absorbing_length": 70.2668,
+      "absorbing_delta": 1.0015999999999976,
+      "absorbing_delta_sd": 29.548446774746047,
+      "absorbing_agreement": 0.8244816305209218,
+      "restricted_return": 62.4828,
+      "restricted_success": 0.8568,
+      "restricted_length": 70.7664,
+      "restricted_delta": 0.10960000000000036,
+      "restricted_delta_sd": 31.623668680278065,
+      "restricted_agreement": 0.7665608914898447,
+      "restricted_states_changed": 74.2,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    },
+    "10000": {
+      "n_seeds": 5,
+      "primary_return": 111.79360000000001,
+      "primary_success": 0.976,
+      "primary_length": 47.7888,
+      "modal_return": 94.5112,
+      "modal_success": 0.9096,
+      "modal_length": 55.5172,
+      "modal_delta": -17.282400000000003,
+      "modal_delta_sd": 43.511593682603724,
+      "modal_agreement": 0.8421371679821175,
+      "absorbing_return": 123.17880000000002,
+      "absorbing_success": 0.9836,
+      "absorbing_length": 39.428000000000004,
+      "absorbing_delta": 11.385200000000003,
+      "absorbing_delta_sd": 21.874461300795502,
+      "absorbing_agreement": 0.8862330180197435,
+      "restricted_return": 121.8516,
+      "restricted_success": 0.9788,
+      "restricted_length": 40.2144,
+      "restricted_delta": 10.058000000000003,
+      "restricted_delta_sd": 22.218176207780875,
+      "restricted_agreement": 0.8334921028576051,
+      "restricted_states_changed": 89.4,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    },
+    "20000": {
+      "n_seeds": 5,
+      "primary_return": 139.7176,
+      "primary_success": 0.99,
+      "primary_length": 30.585999999999995,
+      "modal_return": 138.5288,
+      "modal_success": 0.9888,
+      "modal_length": 30.584000000000003,
+      "modal_delta": -1.1888000000000034,
+      "modal_delta_sd": 2.0476574908905234,
+      "modal_agreement": 0.8683004389528375,
+      "absorbing_return": 138.2012,
+      "absorbing_success": 0.9875999999999999,
+      "absorbing_length": 31.6332,
+      "absorbing_delta": -1.5163999999999986,
+      "absorbing_delta_sd": 2.4389331274145336,
+      "absorbing_agreement": 0.8575807698271196,
+      "restricted_return": 136.25759999999997,
+      "restricted_success": 0.9803999999999998,
+      "restricted_length": 32.4688,
+      "restricted_delta": -3.460000000000002,
+      "restricted_delta_sd": 3.5181867488807397,
+      "restricted_agreement": 0.8168804125971498,
+      "restricted_states_changed": 123.8,
+      "all_planner_replays_match": true,
+      "all_absorbing_converged": true
+    }
+  }
+}

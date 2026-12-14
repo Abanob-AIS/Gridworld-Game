@@ -1,0 +1,159 @@
+{
+  "method": "Optimistic Q-Learning (extension)",
+  "single_change": "Initial Q-table value 165.0 instead of 0.0. All other components (alpha, epsilon schedule, update rule, tie-breaking, evaluation protocol) are identical to the baseline.",
+  "why_165": "The largest entry of the optimal value table is 134.42 (frozen VI solution), so 165 is above every optimal action value and every action is initially optimistic.",
+  "hyperparameters": {
+    "alpha": 0.1,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_min": 0.01,
+    "epsilon_decay": 0.999,
+    "episodes": 5000,
+    "optimistic_value": 165.0
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "wall_time_s": 10.1019449000014,
+      "mean_return_last100": -94.61,
+      "original": {
+        "mean_return": -133.366,
+        "success_rate": 0.052,
+        "mean_steps": 192.91,
+        "mean_treasures": 2.78
+      },
+      "variant1": {
+        "mean_return": -184.236,
+        "success_rate": 0.0,
+        "mean_steps": 200.0
+      }
+    },
+    {
+      "seed": 123,
+      "wall_time_s": 10.231579200000851,
+      "mean_return_last100": -109.41,
+      "original": {
+        "mean_return": -168.914,
+        "success_rate": 0.006,
+        "mean_steps": 199.242,
+        "mean_treasures": 2.11
+      },
+      "variant1": {
+        "mean_return": -199.384,
+        "success_rate": 0.0,
+        "mean_steps": 200.0
+      }
+    },
+    {
+      "seed": 456,
+      "wall_time_s": 10.048092500001076,
+      "mean_return_last100": -76.73,
+      "original": {
+        "mean_return": -152.114,
+        "success_rate": 0.03,
+        "mean_steps": 196.052,
+        "mean_treasures": 2.284
+      },
+      "variant1": {
+        "mean_return": -145.732,
+        "success_rate": 0.016,
+        "mean_steps": 198.434
+      }
+    },
+    {
+      "seed": 789,
+      "wall_time_s": 10.131467500003055,
+      "mean_return_last100": -108.71,
+      "original": {
+        "mean_return": -151.352,
+        "success_rate": 0.028,
+        "mean_steps": 197.804,
+        "mean_treasures": 2.816
+      },
+      "variant1": {
+        "mean_return": -179.406,
+        "success_rate": 0.0,
+        "mean_steps": 200.0
+      }
+    },
+    {
+      "seed": 1024,
+      "wall_time_s": 10.071682099995087,
+      "mean_return_last100": -86.57,
+      "original": {
+        "mean_return": -140.444,
+        "success_rate": 0.12,
+        "mean_steps": 194.102,
+        "mean_treasures": 2.174
+      },
+      "variant1": {
+        "mean_return": -176.216,
+        "success_rate": 0.004,
+        "mean_steps": 199.818
+      }
+    }
+  ],
+  "original": {
+    "baseline": {
+      "mean_return": 143.718,
+      "std_across_policies": 6.7719158884321615,
+      "success_rate": 1.0,
+      "mean_length": 27.492,
+      "mean_treasures": 3.3748000000000005,
+      "per_policy_means": [
+        152.004,
+        138.44,
+        138.134,
+        137.996,
+        152.016
+      ]
+    },
+    "extension": {
+      "mean_return": -149.238,
+      "std_return_across_policies": 13.50129778947194,
+      "mean_success": 0.0472,
+      "std_success_across_policies": 0.04383149552547803,
+      "per_policy_return": [
+        -133.366,
+        -168.914,
+        -152.114,
+        -151.352,
+        -140.444
+      ],
+      "per_policy_success": [
+        0.052,
+        0.006,
+        0.03,
+        0.028,
+        0.12
+      ]
+    }
+  },
+  "variant1": {
+    "baseline": {
+      "mean_return": -131.3268,
+      "success_rate": 0.2212,
+      "source": "experiments/results/bonus/robustness_results.json"
+    },
+    "extension": {
+      "mean_return": -176.9948,
+      "std_return_across_policies": 19.60544779391687,
+      "mean_success": 0.004,
+      "std_success_across_policies": 0.0069282032302755096,
+      "per_policy_return": [
+        -184.236,
+        -199.384,
+        -145.732,
+        -179.406,
+        -176.216
+      ],
+      "per_policy_success": [
+        0.0,
+        0.0,
+        0.016,
+        0.0,
+        0.004
+      ]
+    }
+  }
+}

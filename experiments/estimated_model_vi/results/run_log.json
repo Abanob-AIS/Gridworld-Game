@@ -1,0 +1,41 @@
+{
+  "commands": [
+    "python -m estimated_model_vi.run_all",
+    "python -m estimated_model_vi.analyze",
+    "python -m estimated_model_vi.plots"
+  ],
+  "python": "3.10.11",
+  "numpy": "1.26.4",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "git_commit": "cc11878da0cc02b414b30e62f9508b153bd7bb2b",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+  ],
+  "sample_sizes": [
+    500,
+    1000,
+    2500,
+    5000,
+    10000,
+    20000
+  ],
+  "runs_completed": 30,
+  "episodes": 15000,
+  "collected_transitions": 195000,
+  "all_plans_converged": true,
+  "all_policies_greedy": true,
+  "official_baseline_unchanged": true,
+  "wall_time_s": 17.44,
+  "outputs": {
+    "results": "experiments/estimated_model_vi/results/em_vi_results.json",
+    "statistics": "experiments/estimated_model_vi/results/em_vi_statistics.json",
+    "diagnostics": "experiments/estimated_model_vi/results/em_vi_diagnostics.json",
+    "tables": "experiments/estimated_model_vi/results/em_vi_tables.md",
+    "data": "experiments/estimated_model_vi/data/",
+    "figures": "experiments/estimated_model_vi/figures/"
+  }
+}

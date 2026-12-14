@@ -1,0 +1,19 @@
+{
+  "agents/value_iteration.py": "7b5b8c7b344e7b41530d8f9411104594cc62c111e84d828c9f50e0fdd39a1ac9",
+  "experiments/checkpoints/vi_stochastic.npz": "ee806c5004f42e1ecbc2fcbfdab1b88db00512d7d2cbf4fd0c48f20d0ee7c350",
+  "experiments/checkpoints/ql_seed42.npz": "5315e0b345d0a89dcae5ee7cd955360d554935312e7b8094867fa5d806669ccf",
+  "experiments/checkpoints/ql_seed123.npz": "03a03d0bb1267c52afde61adbeb9c89040608e5073978bc7e6d0a5b9910671bd",
+  "experiments/checkpoints/ql_seed456.npz": "9b4efcd818e6e1dba6ec3af2ebcd9773433b7b9fdef2495a35c701316a4dc407",
+  "experiments/checkpoints/ql_seed789.npz": "ce46a808ed22258463af04201f90486ef673aa03c1bd61489e34215f1ec3642f",
+  "experiments/checkpoints/ql_seed1024.npz": "0c0de132fc7ec11742ec8737fd11d595611fc43f329a4aff7761e0b1f920fbff",
+  "experiments/checkpoints/rf_seed42.npz": "770097aa1b61358ab2d2ba0309d0a05045089cd48bfeefd7bff603a2b5208fd3",
+  "experiments/checkpoints/rf_seed123.npz": "c74f509bff8ee24120b15d384af0dbcfc723dd5da4a5c8e148f672eebc00a2cb",
+  "experiments/checkpoints/rf_seed456.npz": "9f83d967be6535e3bae36bd1d5662f8634cc683fe84f6028a09312b792857bc4",
+  "experiments/checkpoints/rf_seed789.npz": "3f3ae9c4fec69819b5c888fe79a818bf99b1a788fc9b2654e17accbc8fe4ad82",
+  "experiments/checkpoints/rf_seed1024.npz": "7480eaee8454041aa89b00ba8c98b6baaef161ed42a968e9a74cb03aaf139c3e",
+  "experiments/results/evaluation_results.json": "e6e8abb3ed24615ebe2b9697aa2033ecde7a059da094e197fda221bb1f5200b6",
+  "experiments/official_bonus/results/official_bonus_results.json": "97d5ea6e018bc18eb077402b2418d777db21b5978346aef2a2554a50ba09723d",
+  "experiments/official_bonus/results/official_variants.json": "eb110f2f3fb21cbe8bf89287f917d38420c8fc2c7c6e1b5f3de263b46bc7f207",
+  "experiments/official_bonus/results/official_bonus_statistics.json": "ea239ba19cc878d0da1459b0f754e4bb6b11e768435a60b515400b86db5f56d2",
+  "experiments/official_bonus/results/vi_planning_runs.json": "1560f92d3aa1169b27acba9ab1ec5162cfc518899fdfa906421f32755fd824fa"
+}

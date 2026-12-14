@@ -1,0 +1,234 @@
+{
+  "official_conditions": [
+    "original",
+    "variant1_start",
+    "variant2_transition",
+    "variant3b_treasure_only"
+  ],
+  "original": {
+    "key": "original",
+    "label": "Original",
+    "factor": "none",
+    "description": "Training environment: start (0,0), SLIP_PROB=0.10, rewards goal +100 / treasure +20 / trap -15 / step -1.",
+    "slip_prob": 0.1,
+    "start_positions": [
+      [
+        0,
+        0
+      ]
+    ],
+    "n_start_positions": 1,
+    "rewards": {
+      "goal": 100.0,
+      "treasure": 20.0,
+      "trap": -15.0,
+      "step": -1.0
+    },
+    "max_steps": 200
+  },
+  "official_variants": {
+    "variant1_start": {
+      "key": "variant1_start",
+      "label": "V1: Start state",
+      "factor": "starting-state distribution",
+      "description": "Starting-state distribution only: the agent starts uniformly in one of 8 empty cells of the south-west region [(7, 0), (7, 1), (7, 2), (8, 0), (8, 2), (9, 0), (9, 1), (9, 2)] instead of (0,0). Map elements, dynamics and rewards are unchanged.",
+      "slip_prob": 0.1,
+      "start_positions": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "n_start_positions": 8,
+      "rewards": {
+        "goal": 100.0,
+        "treasure": 20.0,
+        "trap": -15.0,
+        "step": -1.0
+      },
+      "max_steps": 200
+    },
+    "variant2_transition": {
+      "key": "variant2_transition",
+      "label": "V2: Dynamics",
+      "factor": "transition dynamics",
+      "description": "Transition dynamics only: SLIP_PROB is raised from 0.10 to 0.30. The intended action executes with P=0.775 (instead of 0.925) and each other action with P=0.075 (instead of 0.025). Start, map and rewards are unchanged.",
+      "slip_prob": 0.3,
+      "start_positions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "n_start_positions": 1,
+      "rewards": {
+        "goal": 100.0,
+        "treasure": 20.0,
+        "trap": -15.0,
+        "step": -1.0
+      },
+      "max_steps": 200
+    },
+    "variant3b_treasure_only": {
+      "key": "variant3b_treasure_only",
+      "label": "V3b: Treasure only",
+      "factor": "one reward component (treasure reward)",
+      "description": "One reward component only: treasure reward +20 -> +5. Goal reward (+100), trap penalty (-15), step cost (-1), start, map and terminal conditions are unchanged. Strict single-factor counterpart of V3.",
+      "slip_prob": 0.1,
+      "start_positions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "n_start_positions": 1,
+      "rewards": {
+        "goal": 100.0,
+        "treasure": 5.0,
+        "trap": -15.0,
+        "step": -1.0
+      },
+      "max_steps": 200
+    }
+  },
+  "exploratory_only": {
+    "variant3_reward": {
+      "key": "variant3_reward",
+      "label": "V3: Reward",
+      "factor": "reward schedule",
+      "description": "Reward schedule only: treasure reward +20 -> +5, trap penalty -15 -> -30, step cost -1 -> -2; goal reward +100 unchanged. Terminal conditions (goal terminal, 200-step truncation) unchanged.",
+      "slip_prob": 0.1,
+      "start_positions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "n_start_positions": 1,
+      "rewards": {
+        "goal": 100.0,
+        "treasure": 5.0,
+        "trap": -30.0,
+        "step": -2.0
+      },
+      "max_steps": 200
+    }
+  },
+  "verification": {
+    "original": {
+      "slip_prob": 0.1,
+      "start_positions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rewards": {
+        "goal": 100.0,
+        "treasure": 20.0,
+        "trap": -15.0,
+        "step": -1.0
+      },
+      "max_steps": 200
+    },
+    "variants": {
+      "variant1_start": {
+        "allowed_change": [
+          "start_positions"
+        ],
+        "changed_fields": [
+          "start_positions"
+        ],
+        "factor": "starting-state distribution",
+        "n_start_positions": 8,
+        "mdp_identical_to_original": true,
+        "start_positions": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "variant2_transition": {
+        "allowed_change": [
+          "slip_prob"
+        ],
+        "changed_fields": [
+          "slip_prob"
+        ],
+        "factor": "transition dynamics",
+        "n_start_positions": 1,
+        "intended_action_probability": 0.775,
+        "slip_outcome_probability_each": 0.075
+      },
+      "variant3b_treasure_only": {
+        "allowed_change": [
+          "rewards.treasure"
+        ],
+        "changed_fields": [
+          "rewards.treasure"
+        ],
+        "factor": "one reward component (treasure reward)",
+        "n_start_positions": 1,
+        "n_changed_transition_rewards": 1216
+      }
+    }
+  },
+  "note": "V3 (variant3_reward) changes three reward values and is kept as an exploratory experiment. V3b is the official single-reward variant."
+}

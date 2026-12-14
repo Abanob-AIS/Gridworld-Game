@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+
+# Local tool / editor state (not part of the submission)
+.freebuff/
+.vscode/
+.idea/
+.venv/
+venv/
+
+# Office lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx

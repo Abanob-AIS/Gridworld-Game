@@ -1,0 +1,204 @@
+{
+  "method": "Tabular one-step Actor-Critic (extension)",
+  "algorithm": {
+    "actor": "softmax over 4 actions per state (3,200 x 4 table)",
+    "critic": "state-value table V(s) (3,200 entries)",
+    "advantage": "TD error delta = r + gamma V(s') - V(s)",
+    "policy_update": "theta[s,a] += alpha_actor * delta * (1[a] - pi(a|s))",
+    "value_update": "V(s) += alpha_critic * delta",
+    "terminal_handling": "goal is a true terminal (no bootstrap); truncation bootstraps"
+  },
+  "hyperparameters": {
+    "alpha_actor": 0.001,
+    "alpha_critic": 0.05,
+    "gamma": 0.99,
+    "episodes": 5000,
+    "seed_list": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ]
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "wall_time_s": 10.512237999995705,
+      "mean_return": 134.994,
+      "success_rate": 1.0,
+      "mean_steps": 29.006,
+      "mean_treasures": 3.0
+    },
+    {
+      "seed": 123,
+      "wall_time_s": 10.757616599992616,
+      "mean_return": 134.806,
+      "success_rate": 1.0,
+      "mean_steps": 29.194,
+      "mean_treasures": 3.0
+    },
+    {
+      "seed": 456,
+      "wall_time_s": 10.493640500004403,
+      "mean_return": 134.994,
+      "success_rate": 1.0,
+      "mean_steps": 29.006,
+      "mean_treasures": 3.0
+    },
+    {
+      "seed": 789,
+      "wall_time_s": 10.570710700005293,
+      "mean_return": 134.812,
+      "success_rate": 1.0,
+      "mean_steps": 29.188,
+      "mean_treasures": 3.0
+    },
+    {
+      "seed": 1024,
+      "wall_time_s": 10.079163599992171,
+      "mean_return": 134.806,
+      "success_rate": 1.0,
+      "mean_steps": 29.194,
+      "mean_treasures": 3.0
+    }
+  ],
+  "actor_critic": {
+    "population": "Mean over the 5 independently trained Actor-Critic policies; each policy contributes 500 greedy evaluation episodes (5 evaluation seed blocks x 100).",
+    "n_policies": 5,
+    "episodes_per_policy": 500,
+    "n_episodes": 2500,
+    "mean_return": 134.88240000000002,
+    "std_across_policies": 0.09114735322541702,
+    "std_across_blocks": 0.09114735322541702,
+    "block_kind": "training seed",
+    "block_values": [
+      134.994,
+      134.806,
+      134.994,
+      134.812,
+      134.806
+    ],
+    "pooled_mean_return": 134.88240000000002,
+    "pooled_std_return": 2.424328822581623,
+    "success_rate": 1.0,
+    "std_success_across_policies": 0.0,
+    "mean_length": 29.1176,
+    "mean_treasures": 3.0,
+    "mean_traps": 0.0,
+    "timeout_fraction": 0.0,
+    "per_policy_means": [
+      134.994,
+      134.806,
+      134.994,
+      134.812,
+      134.806
+    ],
+    "per_policy": {
+      "42": {
+        "mean_return": 134.994,
+        "std_return": 2.3995757958439237,
+        "mean_length": 29.006,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.0,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 134.75,
+          "3000": 135.0,
+          "4000": 135.02,
+          "5000": 135.09,
+          "6000": 135.11
+        }
+      },
+      "123": {
+        "mean_return": 134.806,
+        "std_return": 2.4356444732349587,
+        "mean_length": 29.194,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.0,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 134.62,
+          "3000": 134.73,
+          "4000": 134.73,
+          "5000": 135.04,
+          "6000": 134.91
+        }
+      },
+      "456": {
+        "mean_return": 134.994,
+        "std_return": 2.3995757958439237,
+        "mean_length": 29.006,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.0,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 134.75,
+          "3000": 135.0,
+          "4000": 135.02,
+          "5000": 135.09,
+          "6000": 135.11
+        }
+      },
+      "789": {
+        "mean_return": 134.812,
+        "std_return": 2.442264522937677,
+        "mean_length": 29.188,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.0,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 134.54,
+          "3000": 134.87,
+          "4000": 134.73,
+          "5000": 134.96,
+          "6000": 134.96
+        }
+      },
+      "1024": {
+        "mean_return": 134.806,
+        "std_return": 2.4356444732349587,
+        "mean_length": 29.194,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.0,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 134.62,
+          "3000": 134.73,
+          "4000": 134.73,
+          "5000": 135.04,
+          "6000": 134.91
+        }
+      }
+    },
+    "checks": {
+      "mean_return_equals_mean_of_per_policy_means": true,
+      "n_policies_matches_per_policy_means": true,
+      "n_episodes_matches_policies": true
+    }
+  },
+  "reinforce": {
+    "mean_return": 119.7384,
+    "std_across_policies": 0.43078792926450554,
+    "success_rate": 1.0,
+    "mean_length": 20.862000000000002,
+    "mean_treasures": 1.9052,
+    "per_policy_means": [
+      119.626,
+      120.406,
+      119.99,
+      119.134,
+      119.536
+    ]
+  }
+}

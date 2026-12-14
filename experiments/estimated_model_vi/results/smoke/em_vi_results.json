@@ -1,0 +1,147 @@
+{
+  "experiment": "Estimated-Model Value Iteration (EM-VI)",
+  "status": "separate extension; not the official Value Iteration baseline",
+  "protocol": {
+    "seeds": [
+      42
+    ],
+    "sample_sizes": [
+      500
+    ],
+    "max_sample_per_seed": 20000,
+    "nested_sampling": true,
+    "behaviour_policy": "uniform random over the four legal actions",
+    "episodes_per_policy": 10,
+    "eval_seed_blocks": [
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "evaluation_env_seed_rule": "block * 10000 + episode",
+    "episode_limit": 200,
+    "success_definition": "goal cell reached within max_steps",
+    "action_selection": "greedy, frozen policy table",
+    "gamma": 0.99,
+    "theta": 1e-06,
+    "tie_tol": 1e-09,
+    "max_iterations": 5000,
+    "unobserved_rule": "self-loop with the mean observed one-step reward",
+    "estimated_model_never_sees_true_model": true,
+    "planner_input": "estimated MDP only"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "n_transitions": 500,
+      "dataset": {
+        "n_transitions": 500,
+        "n_actions_per_state": 4,
+        "declared_states": 3200,
+        "unique_source_states": 105,
+        "unique_next_states": 106,
+        "unique_states_any_role": 106,
+        "states_seen_only_as_next_state": 1,
+        "observed_state_action_pairs": 259,
+        "unobserved_state_action_pairs_in_observed_states": 161,
+        "state_coverage_fraction": 0.033125,
+        "state_action_coverage_fraction": 0.6108490566037735,
+        "episodes_started": 3,
+        "terminal_transitions": 2,
+        "mean_reward": -1.098,
+        "max_reward_observed": 20.0,
+        "treasure_reward_transitions": 7
+      },
+      "estimated_model": {
+        "n_states": 3200,
+        "n_actions": 4,
+        "n_transitions": 500,
+        "observed_states": 105,
+        "observed_state_action_pairs": 259,
+        "unobserved_state_action_pairs_in_observed_states": 161,
+        "state_action_coverage_fraction": 0.6166666666666667,
+        "states_with_no_outgoing_transitions": 3095,
+        "mean_outcomes_per_observed_pair": 1.111969111969112,
+        "max_outcomes_per_observed_pair": 3,
+        "min_transitions_per_observed_pair": 1,
+        "mean_transitions_per_observed_pair": 1.9305019305019304,
+        "prior_rule": "self_loop_mean_observed_reward",
+        "prior_reward": -1.098,
+        "metadata": {
+          "estimator": "maximum-likelihood transition counts, transition-conditioned mean reward",
+          "unobserved_rule": "self_loop_mean_observed_reward",
+          "prior_reward": -1.098,
+          "prior_pairs_filled": 161,
+          "max_within_cell_reward_sd": 0.0,
+          "reward_cells_with_variation": 0,
+          "counts_source": "recorded transitions only; no environment model access"
+        }
+      },
+      "model_digest": "7b0722f5c8d6043c46e6d0f964e2bc6e288f2ed93d27733853a7d77abe556dec",
+      "planning": {
+        "iterations": 1376,
+        "converged": true,
+        "final_bellman_delta": 9.963056157857864e-07,
+        "planning_wall_time_s": 0.416593,
+        "states_planned": 105,
+        "states_without_estimate": 3095,
+        "states_with_tied_actions": 3120,
+        "value_min": -99.99990136574546,
+        "value_max": 26.942909779448488,
+        "policy_actions_used": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seed": 42,
+        "gamma": 0.99,
+        "theta": 1e-06,
+        "tie_window": 1e-06,
+        "max_iterations": 5000,
+        "algorithm": "Value Iteration on the estimated MDP (EM-VI)"
+      },
+      "greedy_check": {
+        "checks": 105,
+        "max_gap_within_tolerance": 0.0,
+        "tolerance": 1e-06,
+        "greedy": true
+      },
+      "policy_digest": "60094a6d90f975298e1741c67e976b076e0610d28e03e7aca97e92bbd69d10da",
+      "evaluation": {
+        "n_episodes": 50,
+        "eval_seeds": [
+          2000,
+          3000,
+          4000,
+          5000,
+          6000
+        ],
+        "episodes_per_seed": 10,
+        "episode_limit": 200,
+        "success_definition": "goal cell reached within max_steps",
+        "mean_return": -124.38,
+        "sd_return_episodes": 41.80659551519866,
+        "success_rate": 0.02,
+        "successes": 1,
+        "timeout_fraction": 0.98,
+        "mean_length": 196.54,
+        "mean_treasures": 3.5,
+        "mean_traps": 0.24,
+        "per_block_return": {
+          "2000": -102.6,
+          "3000": -126.5,
+          "4000": -129.3,
+          "5000": -139.8,
+          "6000": -123.7
+        },
+        "environment_steps": 9827,
+        "policy_unchanged": true
+      }
+    }
+  ],
+  "total_episodes": 50,
+  "total_collected_transitions": 500,
+  "wall_time_s": 0.5
+}

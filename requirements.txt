@@ -1,0 +1,6 @@
+numpy>=1.24
+matplotlib>=3.7
+pygame>=2.5
+pytest>=7.0
+# analysis_scripts/task4_statistics.py (bootstrap CIs, t-tests)
+scipy>=1.10

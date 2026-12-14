@@ -1,0 +1,20 @@
+{
+  "note": "Composed from the recorded per-agent episode GIFs in results/demo. Frames are genuine renderer output; only resizing, labelling and interleaving were applied. Each agent used its own environment instance with seed 42; action sequences differ, so slip draws are not paired across panels.",
+  "agents": [
+    {
+      "label": "Value Iteration",
+      "source": "results\\demo\\demo_vi.gif"
+    },
+    {
+      "label": "Q-Learning (seed 42)",
+      "source": "results\\demo\\demo_ql_seed42.gif"
+    },
+    {
+      "label": "REINFORCE (seed 42)",
+      "source": "results\\demo\\demo_rf_seed42.gif"
+    }
+  ],
+  "frames": 21,
+  "duration_ms": 120,
+  "output": "results\\demo\\comparison_vi_ql_rf.gif"
+}

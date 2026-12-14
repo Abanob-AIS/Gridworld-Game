@@ -1,0 +1,30 @@
+{
+  "extension": "EM-VI",
+  "checks": {
+    "runs": 30,
+    "grid_complete": true,
+    "no_duplicate_rows": true,
+    "episodes_per_row": [
+      500
+    ],
+    "total_episodes": 15000,
+    "max_aggregate_deviation": 0.0,
+    "official_files_checked": 17,
+    "official_files_changed": [],
+    "official_vi_solve_calls": 0,
+    "official_conditions": [
+      "original",
+      "variant1_start",
+      "variant2_transition",
+      "variant3b_treasure_only"
+    ],
+    "em_vi_absent_from_official": true,
+    "policies_verified": 30,
+    "figures": 12,
+    "stale_figures": [],
+    "results_outside_extension": []
+  },
+  "problems": [],
+  "passed": true,
+  "note": "Official baseline files, the official planner and the official result registry are unchanged; all EM-VI artefacts live under experiments/estimated_model_vi/."
+}

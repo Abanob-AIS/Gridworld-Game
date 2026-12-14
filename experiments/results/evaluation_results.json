@@ -1,0 +1,333 @@
+{
+  "ValueIteration": {
+    "population": "Single deterministic Value Iteration policy (no training seed). 500 greedy evaluation episodes = 5 evaluation seed blocks x 100. The reported spread is across the five evaluation seed blocks (environment stochasticity), not across training runs.",
+    "n_policies": 1,
+    "episodes_per_policy": 500,
+    "n_episodes": 500,
+    "mean_return": 153.69,
+    "std_across_policies": 0.0,
+    "std_across_blocks": 0.30364452901378586,
+    "block_kind": "evaluation seed block",
+    "block_values": [
+      153.38,
+      153.72,
+      153.39,
+      154.21,
+      153.75
+    ],
+    "pooled_mean_return": 153.69,
+    "pooled_std_return": 4.160997476567368,
+    "success_rate": 1.0,
+    "std_success_across_policies": 0.0,
+    "mean_length": 31.996,
+    "mean_treasures": 4.05,
+    "mean_traps": 0.026,
+    "timeout_fraction": 0.0,
+    "per_policy_means": [
+      153.69
+    ],
+    "per_policy": {
+      "vi_stochastic": {
+        "mean_return": 153.69,
+        "std_return": 4.160997476567368,
+        "mean_length": 31.996,
+        "mean_treasures": 4.05,
+        "mean_traps": 0.026,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 153.38,
+          "3000": 153.72,
+          "4000": 153.39,
+          "5000": 154.21,
+          "6000": 153.75
+        }
+      }
+    },
+    "per_seed_means": {
+      "2000": 153.38,
+      "3000": 153.72,
+      "4000": 153.39,
+      "5000": 154.21,
+      "6000": 153.75
+    },
+    "checks": {
+      "mean_return_equals_mean_of_per_policy_means": true,
+      "n_policies_matches_per_policy_means": true,
+      "n_episodes_matches_policies": true
+    }
+  },
+  "QLearning": {
+    "population": "Mean over the 5 independently trained Q-Learning policies; each policy contributes 500 greedy evaluation episodes (5 evaluation seed blocks x 100).",
+    "n_policies": 5,
+    "episodes_per_policy": 500,
+    "n_episodes": 2500,
+    "mean_return": 143.718,
+    "std_across_policies": 6.7719158884321615,
+    "std_across_blocks": 6.7719158884321615,
+    "block_kind": "training seed",
+    "block_values": [
+      152.004,
+      138.44,
+      138.134,
+      137.996,
+      152.016
+    ],
+    "pooled_mean_return": 143.718,
+    "pooled_std_return": 8.451891859222997,
+    "success_rate": 1.0,
+    "std_success_across_policies": 0.0,
+    "mean_length": 27.492,
+    "mean_treasures": 3.3748000000000005,
+    "mean_traps": 0.047200000000000006,
+    "timeout_fraction": 0.0,
+    "per_policy_means": [
+      152.004,
+      138.44,
+      138.134,
+      137.996,
+      152.016
+    ],
+    "per_policy": {
+      "42": {
+        "mean_return": 152.004,
+        "std_return": 5.408880105899927,
+        "mean_length": 31.47,
+        "mean_treasures": 3.946,
+        "mean_traps": 0.028,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 151.39,
+          "3000": 152.24,
+          "4000": 152.46,
+          "5000": 152.56,
+          "6000": 151.37
+        }
+      },
+      "123": {
+        "mean_return": 138.44,
+        "std_return": 4.271580503747998,
+        "mean_length": 24.888,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.048,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 138.36,
+          "3000": 138.36,
+          "4000": 138.51,
+          "5000": 138.46,
+          "6000": 138.51
+        }
+      },
+      "456": {
+        "mean_return": 138.134,
+        "std_return": 4.7870705029276515,
+        "mean_length": 24.816,
+        "mean_treasures": 2.982,
+        "mean_traps": 0.048,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 138.34,
+          "3000": 137.76,
+          "4000": 138.55,
+          "5000": 138.32,
+          "6000": 137.7
+        }
+      },
+      "789": {
+        "mean_return": 137.996,
+        "std_return": 5.1598434084766565,
+        "mean_length": 24.856,
+        "mean_treasures": 3.0,
+        "mean_traps": 0.082,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 137.73,
+          "3000": 138.11,
+          "4000": 138.22,
+          "5000": 137.89,
+          "6000": 138.03
+        }
+      },
+      "1024": {
+        "mean_return": 152.016,
+        "std_return": 5.552994147304677,
+        "mean_length": 31.43,
+        "mean_treasures": 3.946,
+        "mean_traps": 0.03,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 151.45,
+          "3000": 152.35,
+          "4000": 152.44,
+          "5000": 152.42,
+          "6000": 151.42
+        }
+      }
+    },
+    "checks": {
+      "mean_return_equals_mean_of_per_policy_means": true,
+      "n_policies_matches_per_policy_means": true,
+      "n_episodes_matches_policies": true
+    },
+    "best_policy": {
+      "label": "best of 5 policies by mean return (informational only, NOT the aggregate reported in any table)",
+      "policy_id": "1024",
+      "mean_return": 152.016,
+      "std_return": 5.552994147304677,
+      "success_rate": 1.0,
+      "mean_length": 31.43,
+      "mean_treasures": 3.946,
+      "mean_traps": 0.03,
+      "timeout_fraction": 0.0,
+      "n_episodes": 500
+    }
+  },
+  "REINFORCE": {
+    "population": "Mean over the 5 independently trained REINFORCE policies; each policy contributes 500 greedy evaluation episodes (5 evaluation seed blocks x 100).",
+    "n_policies": 5,
+    "episodes_per_policy": 500,
+    "n_episodes": 2500,
+    "mean_return": 119.7384,
+    "std_across_policies": 0.43078792926450554,
+    "std_across_blocks": 0.43078792926450554,
+    "block_kind": "training seed",
+    "block_values": [
+      119.626,
+      120.406,
+      119.99,
+      119.134,
+      119.536
+    ],
+    "pooled_mean_return": 119.7384,
+    "pooled_std_return": 10.218471776151265,
+    "success_rate": 1.0,
+    "std_success_across_policies": 0.0,
+    "mean_length": 20.862000000000002,
+    "mean_treasures": 1.9052,
+    "mean_traps": 0.029199999999999997,
+    "timeout_fraction": 0.0,
+    "per_policy_means": [
+      119.626,
+      120.406,
+      119.99,
+      119.134,
+      119.536
+    ],
+    "per_policy": {
+      "42": {
+        "mean_return": 119.626,
+        "std_return": 9.971666059390477,
+        "mean_length": 20.77,
+        "mean_treasures": 1.896,
+        "mean_traps": 0.03,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 120.68,
+          "3000": 119.06,
+          "4000": 120.82,
+          "5000": 118.89,
+          "6000": 118.68
+        }
+      },
+      "123": {
+        "mean_return": 120.406,
+        "std_return": 7.192020856476989,
+        "mean_length": 20.074,
+        "mean_treasures": 1.9,
+        "mean_traps": 0.03,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 120.37,
+          "3000": 120.7,
+          "4000": 120.88,
+          "5000": 120.37,
+          "6000": 119.71
+        }
+      },
+      "456": {
+        "mean_return": 119.99,
+        "std_return": 9.059023126143348,
+        "mean_length": 20.714,
+        "mean_treasures": 1.908,
+        "mean_traps": 0.026,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 120.24,
+          "3000": 120.43,
+          "4000": 120.75,
+          "5000": 119.5,
+          "6000": 119.03
+        }
+      },
+      "789": {
+        "mean_return": 119.134,
+        "std_return": 13.606323676879072,
+        "mean_length": 21.766,
+        "mean_treasures": 1.92,
+        "mean_traps": 0.03,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 118.15,
+          "3000": 119.73,
+          "4000": 120.85,
+          "5000": 118.55,
+          "6000": 118.39
+        }
+      },
+      "1024": {
+        "mean_return": 119.536,
+        "std_return": 10.139068201762921,
+        "mean_length": 20.986,
+        "mean_treasures": 1.902,
+        "mean_traps": 0.03,
+        "success_rate": 1.0,
+        "timeout_fraction": 0.0,
+        "n_episodes": 500,
+        "per_seed_means": {
+          "2000": 120.53,
+          "3000": 119.11,
+          "4000": 120.7,
+          "5000": 119.66,
+          "6000": 117.68
+        }
+      }
+    },
+    "checks": {
+      "mean_return_equals_mean_of_per_policy_means": true,
+      "n_policies_matches_per_policy_means": true,
+      "n_episodes_matches_policies": true
+    },
+    "best_policy": {
+      "label": "best of 5 policies by mean return (informational only, NOT the aggregate reported in any table)",
+      "policy_id": "123",
+      "mean_return": 120.406,
+      "std_return": 7.192020856476989,
+      "success_rate": 1.0,
+      "mean_length": 20.074,
+      "mean_treasures": 1.9,
+      "mean_traps": 0.03,
+      "timeout_fraction": 0.0,
+      "n_episodes": 500
+    }
+  }
+}

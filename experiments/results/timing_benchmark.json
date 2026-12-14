@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_logical_cores": 16,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64",
+    "python": "3.10.11",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "matplotlib": "3.7.1",
+    "pygame": "2.6.1",
+    "gpu_used": false,
+    "gpu_note": "No GPU runtime is installed or imported; all agents are NumPy on the CPU.",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "timer": "time.perf_counter() (monotonic, high resolution)",
+    "os_name": "Windows 11 Home Single Language",
+    "os_version": "10.0.26300",
+    "os_build": "26300",
+    "os_ubr": 10248,
+    "os_display_version": "26H2",
+    "os_source": "Win32_OperatingSystem.Caption and the registry key HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion, checked with PowerShell on 2026-12-12.",
+    "os_note": "platform.platform() prints 'Windows-10' because it uses the NT version 10.0, and the registry ProductName also still says 'Windows 10'. The build number 26300 identifies Windows 11 (26H2).",
+    "platform_note": "'platform' is the raw platform.platform() string; it is kept unchanged for traceability and is not the OS name."
+  },
+  "protocol": {
+    "training_reps": 3,
+    "evaluation_reps": 3,
+    "training_seed": 42,
+    "eval_seeds": [
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "episodes_per_eval_seed": 100,
+    "episodes": 5000,
+    "gamma": 0.99,
+    "slip_prob": 0.1,
+    "writes_checkpoints": false,
+    "modifies_stored_results": false
+  },
+  "units": {
+    "value_iteration": {
+      "transition_model_build": {
+        "n_reps": 3,
+        "mean_s": 0.0582794999985102,
+        "std_s": 0.007945171046819624,
+        "median_s": 0.05446020000090357,
+        "min_s": 0.05296519999683369,
+        "max_s": 0.06741309999779332,
+        "samples_s": [
+          0.05446020000090357,
+          0.06741309999779332,
+          0.05296519999683369
+        ]
+      },
+      "planning_solve": {
+        "n_reps": 3,
+        "mean_s": 0.9691227333338853,
+        "std_s": 0.029355379009437303,
+        "median_s": 0.9726163000013912,
+        "min_s": 0.9381769000028726,
+        "max_s": 0.9965749999973923,
+        "samples_s": [
+          0.9965749999973923,
+          0.9381769000028726,
+          0.9726163000013912
+        ]
+      },
+      "note": "planning_solve is timestamped inside ValueIterationAgent.solve(); the transition-model build happens before that timer starts and is therefore reported separately, not added to it."
+    },
+    "q_learning": {
+      "train": {
+        "n_reps": 3,
+        "mean_s": 2.5997020333306864,
+        "std_s": 0.04689460224971126,
+        "median_s": 2.6039415999985067,
+        "min_s": 2.550831599990488,
+        "max_s": 2.6443329000030644,
+        "samples_s": [
+          2.550831599990488,
+          2.6443329000030644,
+          2.6039415999985067
+        ]
+      },
+      "episodes": 5000,
+      "note": "Timer wraps the episode loop only; agent construction and checkpoint saving are excluded."
+    },
+    "reinforce": {
+      "train": {
+        "n_reps": 3,
+        "mean_s": 12.407751199997923,
+        "std_s": 0.1899696159904317,
+        "median_s": 12.467363200004911,
+        "min_s": 12.195124899997609,
+        "max_s": 12.560765499991248,
+        "samples_s": [
+          12.467363200004911,
+          12.560765499991248,
+          12.195124899997609
+        ]
+      },
+      "episodes": 5000,
+      "note": "Timer wraps the episode loop only; encoder, network and checkpoint saving are excluded. entropy_beta=0.01 matches the selected configuration C2 used for the stored REINFORCE checkpoints."
+    },
+    "setup": {
+      "env_construction": {
+        "n_reps": 3,
+        "mean_s": 4.26333281211555e-05,
+        "std_s": 3.196816069335928e-05,
+        "median_s": 2.710000262595713e-05,
+        "min_s": 2.139998832717538e-05,
+        "max_s": 7.939999341033399e-05,
+        "samples_s": [
+          7.939999341033399e-05,
+          2.710000262595713e-05,
+          2.139998832717538e-05
+        ]
+      },
+      "checkpoint_load_vi": {
+        "n_reps": 3,
+        "mean_s": 0.0011996666677684213,
+        "std_s": 0.0006575590759833259,
+        "median_s": 0.0008728999964660034,
+        "min_s": 0.0007695000094827265,
+        "max_s": 0.001956599997356534,
+        "samples_s": [
+          0.001956599997356534,
+          0.0008728999964660034,
+          0.0007695000094827265
+        ]
+      },
+      "checkpoint_load_ql": {
+        "n_reps": 3,
+        "mean_s": 0.001109066666685976,
+        "std_s": 0.000381338637141055,
+        "median_s": 0.0009137000015471131,
+        "min_s": 0.0008650000090710819,
+        "max_s": 0.0015484999894397333,
+        "samples_s": [
+          0.0015484999894397333,
+          0.0009137000015471131,
+          0.0008650000090710819
+        ]
+      },
+      "checkpoint_load_rf": {
+        "n_reps": 3,
+        "mean_s": 0.0017559666691037517,
+        "std_s": 0.00018184620256484892,
+        "median_s": 0.0017607000045245513,
+        "min_s": 0.0015718000067863613,
+        "max_s": 0.001935399996000342,
+        "samples_s": [
+          0.001935399996000342,
+          0.0017607000045245513,
+          0.0015718000067863613
+        ]
+      }
+    },
+    "evaluation": {
+      "per_policy": {
+        "vi": {
+          "n_reps": 3,
+          "mean_s": 0.05869543333149826,
+          "std_s": 0.0014432193455970544,
+          "median_s": 0.059193699999013916,
+          "min_s": 0.057069100002991036,
+          "max_s": 0.059823499992489815,
+          "samples_s": [
+            0.059193699999013916,
+            0.057069100002991036,
+            0.059823499992489815
+          ],
+          "episodes": 500
+        },
+        "ql": {
+          "n_reps": 3,
+          "mean_s": 0.14987836667569354,
+          "std_s": 0.001737711603809916,
+          "median_s": 0.14944710000418127,
+          "min_s": 0.1483969000109937,
+          "max_s": 0.15179110001190566,
+          "samples_s": [
+            0.1483969000109937,
+            0.15179110001190566,
+            0.14944710000418127
+          ],
+          "episodes": 500
+        },
+        "rf": {
+          "n_reps": 3,
+          "mean_s": 0.42770529999688733,
+          "std_s": 0.008355163171249902,
+          "median_s": 0.42541940000955947,
+          "min_s": 0.4207309999910649,
+          "max_s": 0.43696549999003764,
+          "samples_s": [
+            0.43696549999003764,
+            0.42541940000955947,
+            0.4207309999910649
+          ],
+          "episodes": 500
+        }
+      },
+      "note": "Each repetition runs the same 5 x 100 greedy episodes and constructs a fresh environment per episode; the frozen policy is loaded outside the timer. No training occurs."
+    }
+  }
+}

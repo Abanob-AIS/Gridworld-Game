@@ -1,0 +1,3883 @@
+{
+  "label": "EM-VI methodological review \u2014 diagnostics only",
+  "separate_from_primary_results": true,
+  "coverage": {
+    "label": "coverage denominators, recomputed from the saved datasets",
+    "rows": [
+      {
+        "seed": 42,
+        "n_transitions": 500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 105,
+          "states_any_role": 106,
+          "states_any_role_times_actions": 424,
+          "source_states_times_actions": 420
+        },
+        "numerators": {
+          "states_any_role": 106,
+          "observed_state_action_pairs": 259
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.033125,
+          "state_action_coverage_fraction": 0.6108490566037735
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6166666666666667
+        },
+        "reported": {
+          "state_coverage_fraction": 0.033125,
+          "state_action_coverage_fraction": 0.6108490566037735,
+          "model_state_action_coverage_fraction": 0.6166666666666667,
+          "observed_state_action_pairs": 259,
+          "unique_states_any_role": 106,
+          "unobserved_state_action_pairs_in_observed_states": 161
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 161,
+          "counted_against_declared_states": 12541
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 42,
+        "n_transitions": 1000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 134,
+          "states_any_role": 135,
+          "states_any_role_times_actions": 540,
+          "source_states_times_actions": 536
+        },
+        "numerators": {
+          "states_any_role": 135,
+          "observed_state_action_pairs": 354
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0421875,
+          "state_action_coverage_fraction": 0.6555555555555556
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6604477611940298
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0421875,
+          "state_action_coverage_fraction": 0.6555555555555556,
+          "model_state_action_coverage_fraction": 0.6604477611940298,
+          "observed_state_action_pairs": 354,
+          "unique_states_any_role": 135,
+          "unobserved_state_action_pairs_in_observed_states": 182
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 182,
+          "counted_against_declared_states": 12446
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 42,
+        "n_transitions": 2500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 190,
+          "states_any_role": 193,
+          "states_any_role_times_actions": 772,
+          "source_states_times_actions": 760
+        },
+        "numerators": {
+          "states_any_role": 193,
+          "observed_state_action_pairs": 532
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0603125,
+          "state_action_coverage_fraction": 0.689119170984456
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0603125,
+          "state_action_coverage_fraction": 0.689119170984456,
+          "model_state_action_coverage_fraction": 0.7,
+          "observed_state_action_pairs": 532,
+          "unique_states_any_role": 193,
+          "unobserved_state_action_pairs_in_observed_states": 228
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 228,
+          "counted_against_declared_states": 12268
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 42,
+        "n_transitions": 5000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 416,
+          "states_any_role": 422,
+          "states_any_role_times_actions": 1688,
+          "source_states_times_actions": 1664
+        },
+        "numerators": {
+          "states_any_role": 422,
+          "observed_state_action_pairs": 1096
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.131875,
+          "state_action_coverage_fraction": 0.6492890995260664
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6586538461538461
+        },
+        "reported": {
+          "state_coverage_fraction": 0.131875,
+          "state_action_coverage_fraction": 0.6492890995260664,
+          "model_state_action_coverage_fraction": 0.6586538461538461,
+          "observed_state_action_pairs": 1096,
+          "unique_states_any_role": 422,
+          "unobserved_state_action_pairs_in_observed_states": 568
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 568,
+          "counted_against_declared_states": 11704
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 42,
+        "n_transitions": 10000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 632,
+          "states_any_role": 643,
+          "states_any_role_times_actions": 2572,
+          "source_states_times_actions": 2528
+        },
+        "numerators": {
+          "states_any_role": 643,
+          "observed_state_action_pairs": 1753
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.2009375,
+          "state_action_coverage_fraction": 0.6815707620528771
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6934335443037974
+        },
+        "reported": {
+          "state_coverage_fraction": 0.2009375,
+          "state_action_coverage_fraction": 0.6815707620528771,
+          "model_state_action_coverage_fraction": 0.6934335443037974,
+          "observed_state_action_pairs": 1753,
+          "unique_states_any_role": 643,
+          "unobserved_state_action_pairs_in_observed_states": 775
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 775,
+          "counted_against_declared_states": 11047
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 42,
+        "n_transitions": 20000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 830,
+          "states_any_role": 847,
+          "states_any_role_times_actions": 3388,
+          "source_states_times_actions": 3320
+        },
+        "numerators": {
+          "states_any_role": 847,
+          "observed_state_action_pairs": 2377
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.2646875,
+          "state_action_coverage_fraction": 0.7015938606847698
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7159638554216867
+        },
+        "reported": {
+          "state_coverage_fraction": 0.2646875,
+          "state_action_coverage_fraction": 0.7015938606847698,
+          "model_state_action_coverage_fraction": 0.7159638554216867,
+          "observed_state_action_pairs": 2377,
+          "unique_states_any_role": 847,
+          "unobserved_state_action_pairs_in_observed_states": 943
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 943,
+          "counted_against_declared_states": 10423
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 105,
+          "states_any_role": 105,
+          "states_any_role_times_actions": 420,
+          "source_states_times_actions": 420
+        },
+        "numerators": {
+          "states_any_role": 105,
+          "observed_state_action_pairs": 245
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0328125,
+          "state_action_coverage_fraction": 0.5833333333333334
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.5833333333333334
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0328125,
+          "state_action_coverage_fraction": 0.5833333333333334,
+          "model_state_action_coverage_fraction": 0.5833333333333334,
+          "observed_state_action_pairs": 245,
+          "unique_states_any_role": 105,
+          "unobserved_state_action_pairs_in_observed_states": 175
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 175,
+          "counted_against_declared_states": 12555
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 1000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 191,
+          "states_any_role": 194,
+          "states_any_role_times_actions": 776,
+          "source_states_times_actions": 764
+        },
+        "numerators": {
+          "states_any_role": 194,
+          "observed_state_action_pairs": 439
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.060625,
+          "state_action_coverage_fraction": 0.5657216494845361
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.574607329842932
+        },
+        "reported": {
+          "state_coverage_fraction": 0.060625,
+          "state_action_coverage_fraction": 0.5657216494845361,
+          "model_state_action_coverage_fraction": 0.574607329842932,
+          "observed_state_action_pairs": 439,
+          "unique_states_any_role": 194,
+          "unobserved_state_action_pairs_in_observed_states": 325
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 325,
+          "counted_against_declared_states": 12361
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 2500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 300,
+          "states_any_role": 305,
+          "states_any_role_times_actions": 1220,
+          "source_states_times_actions": 1200
+        },
+        "numerators": {
+          "states_any_role": 305,
+          "observed_state_action_pairs": 774
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0953125,
+          "state_action_coverage_fraction": 0.6344262295081967
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.645
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0953125,
+          "state_action_coverage_fraction": 0.6344262295081967,
+          "model_state_action_coverage_fraction": 0.645,
+          "observed_state_action_pairs": 774,
+          "unique_states_any_role": 305,
+          "unobserved_state_action_pairs_in_observed_states": 426
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 426,
+          "counted_against_declared_states": 12026
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 5000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 495,
+          "states_any_role": 501,
+          "states_any_role_times_actions": 2004,
+          "source_states_times_actions": 1980
+        },
+        "numerators": {
+          "states_any_role": 501,
+          "observed_state_action_pairs": 1271
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.1565625,
+          "state_action_coverage_fraction": 0.6342315369261478
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6419191919191919
+        },
+        "reported": {
+          "state_coverage_fraction": 0.1565625,
+          "state_action_coverage_fraction": 0.6342315369261478,
+          "model_state_action_coverage_fraction": 0.6419191919191919,
+          "observed_state_action_pairs": 1271,
+          "unique_states_any_role": 501,
+          "unobserved_state_action_pairs_in_observed_states": 709
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 709,
+          "counted_against_declared_states": 11529
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 10000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 731,
+          "states_any_role": 742,
+          "states_any_role_times_actions": 2968,
+          "source_states_times_actions": 2924
+        },
+        "numerators": {
+          "states_any_role": 742,
+          "observed_state_action_pairs": 2033
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.231875,
+          "state_action_coverage_fraction": 0.6849730458221024
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.695280437756498
+        },
+        "reported": {
+          "state_coverage_fraction": 0.231875,
+          "state_action_coverage_fraction": 0.6849730458221024,
+          "model_state_action_coverage_fraction": 0.695280437756498,
+          "observed_state_action_pairs": 2033,
+          "unique_states_any_role": 742,
+          "unobserved_state_action_pairs_in_observed_states": 891
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 891,
+          "counted_against_declared_states": 10767
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 123,
+        "n_transitions": 20000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 907,
+          "states_any_role": 921,
+          "states_any_role_times_actions": 3684,
+          "source_states_times_actions": 3628
+        },
+        "numerators": {
+          "states_any_role": 921,
+          "observed_state_action_pairs": 2631
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.2878125,
+          "state_action_coverage_fraction": 0.7141693811074918
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7251929437706726
+        },
+        "reported": {
+          "state_coverage_fraction": 0.2878125,
+          "state_action_coverage_fraction": 0.7141693811074918,
+          "model_state_action_coverage_fraction": 0.7251929437706726,
+          "observed_state_action_pairs": 2631,
+          "unique_states_any_role": 921,
+          "unobserved_state_action_pairs_in_observed_states": 997
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 997,
+          "counted_against_declared_states": 10169
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 91,
+          "states_any_role": 93,
+          "states_any_role_times_actions": 372,
+          "source_states_times_actions": 364
+        },
+        "numerators": {
+          "states_any_role": 93,
+          "observed_state_action_pairs": 222
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0290625,
+          "state_action_coverage_fraction": 0.5967741935483871
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6098901098901099
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0290625,
+          "state_action_coverage_fraction": 0.5967741935483871,
+          "model_state_action_coverage_fraction": 0.6098901098901099,
+          "observed_state_action_pairs": 222,
+          "unique_states_any_role": 93,
+          "unobserved_state_action_pairs_in_observed_states": 142
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 142,
+          "counted_against_declared_states": 12578
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 1000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 164,
+          "states_any_role": 166,
+          "states_any_role_times_actions": 664,
+          "source_states_times_actions": 656
+        },
+        "numerators": {
+          "states_any_role": 166,
+          "observed_state_action_pairs": 411
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.051875,
+          "state_action_coverage_fraction": 0.6189759036144579
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6265243902439024
+        },
+        "reported": {
+          "state_coverage_fraction": 0.051875,
+          "state_action_coverage_fraction": 0.6189759036144579,
+          "model_state_action_coverage_fraction": 0.6265243902439024,
+          "observed_state_action_pairs": 411,
+          "unique_states_any_role": 166,
+          "unobserved_state_action_pairs_in_observed_states": 245
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 245,
+          "counted_against_declared_states": 12389
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 2500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 339,
+          "states_any_role": 342,
+          "states_any_role_times_actions": 1368,
+          "source_states_times_actions": 1356
+        },
+        "numerators": {
+          "states_any_role": 342,
+          "observed_state_action_pairs": 852
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.106875,
+          "state_action_coverage_fraction": 0.6228070175438597
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6283185840707964
+        },
+        "reported": {
+          "state_coverage_fraction": 0.106875,
+          "state_action_coverage_fraction": 0.6228070175438597,
+          "model_state_action_coverage_fraction": 0.6283185840707964,
+          "observed_state_action_pairs": 852,
+          "unique_states_any_role": 342,
+          "unobserved_state_action_pairs_in_observed_states": 504
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 504,
+          "counted_against_declared_states": 11948
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 5000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 466,
+          "states_any_role": 471,
+          "states_any_role_times_actions": 1884,
+          "source_states_times_actions": 1864
+        },
+        "numerators": {
+          "states_any_role": 471,
+          "observed_state_action_pairs": 1236
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.1471875,
+          "state_action_coverage_fraction": 0.6560509554140127
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6630901287553648
+        },
+        "reported": {
+          "state_coverage_fraction": 0.1471875,
+          "state_action_coverage_fraction": 0.6560509554140127,
+          "model_state_action_coverage_fraction": 0.6630901287553648,
+          "observed_state_action_pairs": 1236,
+          "unique_states_any_role": 471,
+          "unobserved_state_action_pairs_in_observed_states": 628
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 628,
+          "counted_against_declared_states": 11564
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 10000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 604,
+          "states_any_role": 610,
+          "states_any_role_times_actions": 2440,
+          "source_states_times_actions": 2416
+        },
+        "numerators": {
+          "states_any_role": 610,
+          "observed_state_action_pairs": 1723
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.190625,
+          "state_action_coverage_fraction": 0.7061475409836065
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7131622516556292
+        },
+        "reported": {
+          "state_coverage_fraction": 0.190625,
+          "state_action_coverage_fraction": 0.7061475409836065,
+          "model_state_action_coverage_fraction": 0.7131622516556292,
+          "observed_state_action_pairs": 1723,
+          "unique_states_any_role": 610,
+          "unobserved_state_action_pairs_in_observed_states": 693
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 693,
+          "counted_against_declared_states": 11077
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 456,
+        "n_transitions": 20000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 855,
+          "states_any_role": 865,
+          "states_any_role_times_actions": 3460,
+          "source_states_times_actions": 3420
+        },
+        "numerators": {
+          "states_any_role": 865,
+          "observed_state_action_pairs": 2442
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.2703125,
+          "state_action_coverage_fraction": 0.7057803468208093
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7140350877192982
+        },
+        "reported": {
+          "state_coverage_fraction": 0.2703125,
+          "state_action_coverage_fraction": 0.7057803468208093,
+          "model_state_action_coverage_fraction": 0.7140350877192982,
+          "observed_state_action_pairs": 2442,
+          "unique_states_any_role": 865,
+          "unobserved_state_action_pairs_in_observed_states": 978
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 978,
+          "counted_against_declared_states": 10358
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 76,
+          "states_any_role": 76,
+          "states_any_role_times_actions": 304,
+          "source_states_times_actions": 304
+        },
+        "numerators": {
+          "states_any_role": 76,
+          "observed_state_action_pairs": 187
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.02375,
+          "state_action_coverage_fraction": 0.6151315789473685
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6151315789473685
+        },
+        "reported": {
+          "state_coverage_fraction": 0.02375,
+          "state_action_coverage_fraction": 0.6151315789473685,
+          "model_state_action_coverage_fraction": 0.6151315789473685,
+          "observed_state_action_pairs": 187,
+          "unique_states_any_role": 76,
+          "unobserved_state_action_pairs_in_observed_states": 117
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 117,
+          "counted_against_declared_states": 12613
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 1000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 103,
+          "states_any_role": 103,
+          "states_any_role_times_actions": 412,
+          "source_states_times_actions": 412
+        },
+        "numerators": {
+          "states_any_role": 103,
+          "observed_state_action_pairs": 296
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0321875,
+          "state_action_coverage_fraction": 0.7184466019417476
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7184466019417476
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0321875,
+          "state_action_coverage_fraction": 0.7184466019417476,
+          "model_state_action_coverage_fraction": 0.7184466019417476,
+          "observed_state_action_pairs": 296,
+          "unique_states_any_role": 103,
+          "unobserved_state_action_pairs_in_observed_states": 116
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 116,
+          "counted_against_declared_states": 12504
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 2500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 152,
+          "states_any_role": 154,
+          "states_any_role_times_actions": 616,
+          "source_states_times_actions": 608
+        },
+        "numerators": {
+          "states_any_role": 154,
+          "observed_state_action_pairs": 446
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.048125,
+          "state_action_coverage_fraction": 0.724025974025974
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7335526315789473
+        },
+        "reported": {
+          "state_coverage_fraction": 0.048125,
+          "state_action_coverage_fraction": 0.724025974025974,
+          "model_state_action_coverage_fraction": 0.7335526315789473,
+          "observed_state_action_pairs": 446,
+          "unique_states_any_role": 154,
+          "unobserved_state_action_pairs_in_observed_states": 162
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 162,
+          "counted_against_declared_states": 12354
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 5000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 298,
+          "states_any_role": 301,
+          "states_any_role_times_actions": 1204,
+          "source_states_times_actions": 1192
+        },
+        "numerators": {
+          "states_any_role": 301,
+          "observed_state_action_pairs": 839
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0940625,
+          "state_action_coverage_fraction": 0.696843853820598
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7038590604026845
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0940625,
+          "state_action_coverage_fraction": 0.696843853820598,
+          "model_state_action_coverage_fraction": 0.7038590604026845,
+          "observed_state_action_pairs": 839,
+          "unique_states_any_role": 301,
+          "unobserved_state_action_pairs_in_observed_states": 353
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 353,
+          "counted_against_declared_states": 11961
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 10000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 476,
+          "states_any_role": 483,
+          "states_any_role_times_actions": 1932,
+          "source_states_times_actions": 1904
+        },
+        "numerators": {
+          "states_any_role": 483,
+          "observed_state_action_pairs": 1368
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.1509375,
+          "state_action_coverage_fraction": 0.7080745341614907
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7184873949579832
+        },
+        "reported": {
+          "state_coverage_fraction": 0.1509375,
+          "state_action_coverage_fraction": 0.7080745341614907,
+          "model_state_action_coverage_fraction": 0.7184873949579832,
+          "observed_state_action_pairs": 1368,
+          "unique_states_any_role": 483,
+          "unobserved_state_action_pairs_in_observed_states": 536
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 536,
+          "counted_against_declared_states": 11432
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 789,
+        "n_transitions": 20000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 636,
+          "states_any_role": 647,
+          "states_any_role_times_actions": 2588,
+          "source_states_times_actions": 2544
+        },
+        "numerators": {
+          "states_any_role": 647,
+          "observed_state_action_pairs": 1883
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.2021875,
+          "state_action_coverage_fraction": 0.7275888717156105
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7401729559748428
+        },
+        "reported": {
+          "state_coverage_fraction": 0.2021875,
+          "state_action_coverage_fraction": 0.7275888717156105,
+          "model_state_action_coverage_fraction": 0.7401729559748428,
+          "observed_state_action_pairs": 1883,
+          "unique_states_any_role": 647,
+          "unobserved_state_action_pairs_in_observed_states": 661
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 661,
+          "counted_against_declared_states": 10917
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 103,
+          "states_any_role": 105,
+          "states_any_role_times_actions": 420,
+          "source_states_times_actions": 412
+        },
+        "numerators": {
+          "states_any_role": 105,
+          "observed_state_action_pairs": 265
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.0328125,
+          "state_action_coverage_fraction": 0.6309523809523809
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6432038834951457
+        },
+        "reported": {
+          "state_coverage_fraction": 0.0328125,
+          "state_action_coverage_fraction": 0.6309523809523809,
+          "model_state_action_coverage_fraction": 0.6432038834951457,
+          "observed_state_action_pairs": 265,
+          "unique_states_any_role": 105,
+          "unobserved_state_action_pairs_in_observed_states": 147
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 147,
+          "counted_against_declared_states": 12535
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 1000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 188,
+          "states_any_role": 190,
+          "states_any_role_times_actions": 760,
+          "source_states_times_actions": 752
+        },
+        "numerators": {
+          "states_any_role": 190,
+          "observed_state_action_pairs": 460
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.059375,
+          "state_action_coverage_fraction": 0.6052631578947368
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6117021276595744
+        },
+        "reported": {
+          "state_coverage_fraction": 0.059375,
+          "state_action_coverage_fraction": 0.6052631578947368,
+          "model_state_action_coverage_fraction": 0.6117021276595744,
+          "observed_state_action_pairs": 460,
+          "unique_states_any_role": 190,
+          "unobserved_state_action_pairs_in_observed_states": 292
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 292,
+          "counted_against_declared_states": 12340
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 2500,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 317,
+          "states_any_role": 322,
+          "states_any_role_times_actions": 1288,
+          "source_states_times_actions": 1268
+        },
+        "numerators": {
+          "states_any_role": 322,
+          "observed_state_action_pairs": 812
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.100625,
+          "state_action_coverage_fraction": 0.6304347826086957
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6403785488958991
+        },
+        "reported": {
+          "state_coverage_fraction": 0.100625,
+          "state_action_coverage_fraction": 0.6304347826086957,
+          "model_state_action_coverage_fraction": 0.6403785488958991,
+          "observed_state_action_pairs": 812,
+          "unique_states_any_role": 322,
+          "unobserved_state_action_pairs_in_observed_states": 456
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 456,
+          "counted_against_declared_states": 11988
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 5000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 411,
+          "states_any_role": 418,
+          "states_any_role_times_actions": 1672,
+          "source_states_times_actions": 1644
+        },
+        "numerators": {
+          "states_any_role": 418,
+          "observed_state_action_pairs": 1126
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.130625,
+          "state_action_coverage_fraction": 0.6734449760765551
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6849148418491484
+        },
+        "reported": {
+          "state_coverage_fraction": 0.130625,
+          "state_action_coverage_fraction": 0.6734449760765551,
+          "model_state_action_coverage_fraction": 0.6849148418491484,
+          "observed_state_action_pairs": 1126,
+          "unique_states_any_role": 418,
+          "unobserved_state_action_pairs_in_observed_states": 518
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 518,
+          "counted_against_declared_states": 11674
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 10000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 573,
+          "states_any_role": 582,
+          "states_any_role_times_actions": 2328,
+          "source_states_times_actions": 2292
+        },
+        "numerators": {
+          "states_any_role": 582,
+          "observed_state_action_pairs": 1586
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.181875,
+          "state_action_coverage_fraction": 0.6812714776632303
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.6919720767888308
+        },
+        "reported": {
+          "state_coverage_fraction": 0.181875,
+          "state_action_coverage_fraction": 0.6812714776632303,
+          "model_state_action_coverage_fraction": 0.6919720767888308,
+          "observed_state_action_pairs": 1586,
+          "unique_states_any_role": 582,
+          "unobserved_state_action_pairs_in_observed_states": 706
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 706,
+          "counted_against_declared_states": 11214
+        },
+        "max_absolute_deviation": 0.0
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 20000,
+        "denominators": {
+          "declared_states": 3200,
+          "source_states": 830,
+          "states_any_role": 844,
+          "states_any_role_times_actions": 3376,
+          "source_states_times_actions": 3320
+        },
+        "numerators": {
+          "states_any_role": 844,
+          "observed_state_action_pairs": 2353
+        },
+        "coverage_dataset_definition": {
+          "state_coverage_fraction": 0.26375,
+          "state_action_coverage_fraction": 0.696978672985782
+        },
+        "coverage_model_definition": {
+          "state_action_coverage_fraction": 0.7087349397590361
+        },
+        "reported": {
+          "state_coverage_fraction": 0.26375,
+          "state_action_coverage_fraction": 0.696978672985782,
+          "model_state_action_coverage_fraction": 0.7087349397590361,
+          "observed_state_action_pairs": 2353,
+          "unique_states_any_role": 844,
+          "unobserved_state_action_pairs_in_observed_states": 967
+        },
+        "unobserved_sa_pairs": {
+          "in_observed_states": 967,
+          "counted_against_declared_states": 10447
+        },
+        "max_absolute_deviation": 0.0
+      }
+    ],
+    "mismatches": [],
+    "reproduced": true,
+    "definitions": {
+      "state_coverage": "unique states seen in any role (source or next state) / 3200 declared states",
+      "state_action_coverage_dataset": "unique (source state, action) pairs / (states seen in any role x 4)",
+      "state_action_coverage_model": "unique (source state, action) pairs / (states seen as a source x 4)",
+      "unobserved_sa_pairs": "observed states x 4 - observed (state, action) pairs"
+    },
+    "max_absolute_deviation": 0.0
+  },
+  "fallback": {
+    "label": "unobserved-pair prior: counts and affected decisions",
+    "rule": "self-loop with the mean observed reward; a state never seen as a source has no outcome and keeps V = 0",
+    "gamma": 0.99,
+    "rows": [
+      {
+        "seed": 42,
+        "n_transitions": 500,
+        "observed_states": 105,
+        "observed_sa_pairs": 259,
+        "prior_pairs": 161,
+        "prior_pairs_recorded": 161,
+        "observed_state_cells": 420,
+        "prior_share_of_model_cells": 0.38333333333333336,
+        "prior_share_of_all_sa_cells": 0.012578125,
+        "prior_reward": -1.098,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -109.79999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.09800000000000009,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 1.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 1.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.002380952380952381,
+        "total_prob_mass": 420.0,
+        "truncated_transitions": 2,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3095,
+        "states_planned": 105,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 42,
+        "n_transitions": 1000,
+        "observed_states": 134,
+        "observed_sa_pairs": 354,
+        "prior_pairs": 182,
+        "prior_pairs_recorded": 182,
+        "observed_state_cells": 536,
+        "prior_share_of_model_cells": 0.33955223880597013,
+        "prior_share_of_all_sa_cells": 0.01421875,
+        "prior_reward": -1.0,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -99.99999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.0,
+        "greedy_action_is_prior": 10,
+        "greedy_action_is_prior_fraction_of_visited": 0.07462686567164178,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": -99.99990235208756,
+        "prob_mass_into_never_source_states": 1.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 1.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0018656716417910447,
+        "total_prob_mass": 536.0,
+        "truncated_transitions": 5,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3066,
+        "states_planned": 134,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 42,
+        "n_transitions": 2500,
+        "observed_states": 190,
+        "observed_sa_pairs": 532,
+        "prior_pairs": 228,
+        "prior_pairs_recorded": 228,
+        "observed_state_cells": 760,
+        "prior_share_of_model_cells": 0.3,
+        "prior_share_of_all_sa_cells": 0.0178125,
+        "prior_reward": -0.9316,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -93.15999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.06840000000000002,
+        "greedy_action_is_prior": 27,
+        "greedy_action_is_prior_fraction_of_visited": 0.14210526315789473,
+        "decisions_that_flip_without_prior": 27,
+        "max_value_where_prior_is_greedy": -93.15990240084054,
+        "prob_mass_into_never_source_states": 3.0,
+        "prob_mass_into_terminal_states": 1.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.0013157894736842105,
+        "fraction_mass_into_unvisited_non_terminal": 0.002631578947368421,
+        "total_prob_mass": 760.0,
+        "truncated_transitions": 12,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0
+        ],
+        "states_without_outcomes": 3010,
+        "states_planned": 190,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 42,
+        "n_transitions": 5000,
+        "observed_states": 416,
+        "observed_sa_pairs": 1096,
+        "prior_pairs": 568,
+        "prior_pairs_recorded": 568,
+        "observed_state_cells": 1664,
+        "prior_share_of_model_cells": 0.34134615384615385,
+        "prior_share_of_all_sa_cells": 0.044375,
+        "prior_reward": -0.8928,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -89.27999999999993,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.10719999999999996,
+        "greedy_action_is_prior": 97,
+        "greedy_action_is_prior_fraction_of_visited": 0.23317307692307693,
+        "decisions_that_flip_without_prior": 97,
+        "max_value_where_prior_is_greedy": -89.279902628916,
+        "prob_mass_into_never_source_states": 7.0,
+        "prob_mass_into_terminal_states": 5.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.0030048076923076925,
+        "fraction_mass_into_unvisited_non_terminal": 0.001201923076923077,
+        "total_prob_mass": 1664.0,
+        "truncated_transitions": 21,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3184,
+          3188,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2784,
+        "states_planned": 416,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 42,
+        "n_transitions": 10000,
+        "observed_states": 632,
+        "observed_sa_pairs": 1753,
+        "prior_pairs": 775,
+        "prior_pairs_recorded": 775,
+        "observed_state_cells": 2528,
+        "prior_share_of_model_cells": 0.30656645569620256,
+        "prior_share_of_all_sa_cells": 0.060546875,
+        "prior_reward": -0.8498,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -84.97999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.1502,
+        "greedy_action_is_prior": 113,
+        "greedy_action_is_prior_fraction_of_visited": 0.1787974683544304,
+        "decisions_that_flip_without_prior": 113,
+        "max_value_where_prior_is_greedy": -84.97990254220672,
+        "prob_mass_into_never_source_states": 13.5,
+        "prob_mass_into_terminal_states": 10.5,
+        "prob_mass_into_unvisited_non_terminal": 3.0,
+        "fraction_mass_into_terminal": 0.004153481012658227,
+        "fraction_mass_into_unvisited_non_terminal": 0.0011867088607594937,
+        "total_prob_mass": 2528.0,
+        "truncated_transitions": 40,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3173,
+          3182,
+          3184,
+          3185,
+          3188,
+          3189,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2568,
+        "states_planned": 632,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 42,
+        "n_transitions": 20000,
+        "observed_states": 830,
+        "observed_sa_pairs": 2377,
+        "prior_pairs": 943,
+        "prior_pairs_recorded": 943,
+        "observed_state_cells": 3320,
+        "prior_share_of_model_cells": 0.2840361445783133,
+        "prior_share_of_all_sa_cells": 0.073671875,
+        "prior_reward": -0.84995,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -84.99499999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.15005000000000002,
+        "greedy_action_is_prior": 145,
+        "greedy_action_is_prior_fraction_of_visited": 0.1746987951807229,
+        "decisions_that_flip_without_prior": 145,
+        "max_value_where_prior_is_greedy": -84.99490252500473,
+        "prob_mass_into_never_source_states": 20.0,
+        "prob_mass_into_terminal_states": 15.5,
+        "prob_mass_into_unvisited_non_terminal": 4.5,
+        "fraction_mass_into_terminal": 0.004668674698795181,
+        "fraction_mass_into_unvisited_non_terminal": 0.001355421686746988,
+        "total_prob_mass": 3320.0,
+        "truncated_transitions": 83,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3172,
+          3173,
+          3176,
+          3182,
+          3184,
+          3185,
+          3188,
+          3189,
+          3192,
+          3196,
+          3198
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2370,
+        "states_planned": 830,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 500,
+        "observed_states": 105,
+        "observed_sa_pairs": 245,
+        "prior_pairs": 175,
+        "prior_pairs_recorded": 175,
+        "observed_state_cells": 420,
+        "prior_share_of_model_cells": 0.4166666666666667,
+        "prior_share_of_all_sa_cells": 0.013671875,
+        "prior_reward": -0.958,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -95.79999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.04200000000000004,
+        "greedy_action_is_prior": 41,
+        "greedy_action_is_prior_fraction_of_visited": 0.3904761904761905,
+        "decisions_that_flip_without_prior": 41,
+        "max_value_where_prior_is_greedy": -95.79990261598125,
+        "prob_mass_into_never_source_states": 0.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 0.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0,
+        "total_prob_mass": 420.0,
+        "truncated_transitions": 2,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3095,
+        "states_planned": 105,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 1000,
+        "observed_states": 191,
+        "observed_sa_pairs": 439,
+        "prior_pairs": 325,
+        "prior_pairs_recorded": 325,
+        "observed_state_cells": 764,
+        "prior_share_of_model_cells": 0.42539267015706805,
+        "prior_share_of_all_sa_cells": 0.025390625,
+        "prior_reward": -0.62,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -61.99999999999994,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.38,
+        "greedy_action_is_prior": 51,
+        "greedy_action_is_prior_fraction_of_visited": 0.2670157068062827,
+        "decisions_that_flip_without_prior": 51,
+        "max_value_where_prior_is_greedy": -61.9999029041863,
+        "prob_mass_into_never_source_states": 3.0,
+        "prob_mass_into_terminal_states": 3.0,
+        "prob_mass_into_unvisited_non_terminal": 0.0,
+        "fraction_mass_into_terminal": 0.003926701570680628,
+        "fraction_mass_into_unvisited_non_terminal": 0.0,
+        "total_prob_mass": 764.0,
+        "truncated_transitions": 3,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3185,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 3009,
+        "states_planned": 191,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 2500,
+        "observed_states": 300,
+        "observed_sa_pairs": 774,
+        "prior_pairs": 426,
+        "prior_pairs_recorded": 426,
+        "observed_state_cells": 1200,
+        "prior_share_of_model_cells": 0.355,
+        "prior_share_of_all_sa_cells": 0.03328125,
+        "prior_reward": -0.816,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -81.59999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.18400000000000005,
+        "greedy_action_is_prior": 50,
+        "greedy_action_is_prior_fraction_of_visited": 0.16666666666666666,
+        "decisions_that_flip_without_prior": 50,
+        "max_value_where_prior_is_greedy": -81.59990257975286,
+        "prob_mass_into_never_source_states": 5.0,
+        "prob_mass_into_terminal_states": 4.0,
+        "prob_mass_into_unvisited_non_terminal": 1.0,
+        "fraction_mass_into_terminal": 0.0033333333333333335,
+        "fraction_mass_into_unvisited_non_terminal": 0.0008333333333333334,
+        "total_prob_mass": 1200.0,
+        "truncated_transitions": 10,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3175,
+          3185,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2900,
+        "states_planned": 300,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 5000,
+        "observed_states": 495,
+        "observed_sa_pairs": 1271,
+        "prior_pairs": 709,
+        "prior_pairs_recorded": 709,
+        "observed_state_cells": 1980,
+        "prior_share_of_model_cells": 0.35808080808080806,
+        "prior_share_of_all_sa_cells": 0.055390625,
+        "prior_reward": -0.8598,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -85.97999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.1402,
+        "greedy_action_is_prior": 79,
+        "greedy_action_is_prior_fraction_of_visited": 0.1595959595959596,
+        "decisions_that_flip_without_prior": 79,
+        "max_value_where_prior_is_greedy": -85.9799023814214,
+        "prob_mass_into_never_source_states": 6.0,
+        "prob_mass_into_terminal_states": 4.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.00202020202020202,
+        "fraction_mass_into_unvisited_non_terminal": 0.00101010101010101,
+        "total_prob_mass": 1980.0,
+        "truncated_transitions": 22,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3175,
+          3185,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2705,
+        "states_planned": 495,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 10000,
+        "observed_states": 731,
+        "observed_sa_pairs": 2033,
+        "prior_pairs": 891,
+        "prior_pairs_recorded": 891,
+        "observed_state_cells": 2924,
+        "prior_share_of_model_cells": 0.30471956224350205,
+        "prior_share_of_all_sa_cells": 0.069609375,
+        "prior_reward": -0.8763,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -87.62999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.12370000000000003,
+        "greedy_action_is_prior": 96,
+        "greedy_action_is_prior_fraction_of_visited": 0.13132694938440492,
+        "decisions_that_flip_without_prior": 96,
+        "max_value_where_prior_is_greedy": -87.62990248795988,
+        "prob_mass_into_never_source_states": 11.5,
+        "prob_mass_into_terminal_states": 8.5,
+        "prob_mass_into_unvisited_non_terminal": 3.0,
+        "fraction_mass_into_terminal": 0.0029069767441860465,
+        "fraction_mass_into_unvisited_non_terminal": 0.0010259917920656635,
+        "total_prob_mass": 2924.0,
+        "truncated_transitions": 42,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3173,
+          3174,
+          3175,
+          3185,
+          3188,
+          3192,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2469,
+        "states_planned": 731,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 123,
+        "n_transitions": 20000,
+        "observed_states": 907,
+        "observed_sa_pairs": 2631,
+        "prior_pairs": 997,
+        "prior_pairs_recorded": 997,
+        "observed_state_cells": 3628,
+        "prior_share_of_model_cells": 0.27480705622932744,
+        "prior_share_of_all_sa_cells": 0.077890625,
+        "prior_reward": -0.88275,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -88.27499999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.11724999999999997,
+        "greedy_action_is_prior": 78,
+        "greedy_action_is_prior_fraction_of_visited": 0.08599779492833518,
+        "decisions_that_flip_without_prior": 78,
+        "max_value_where_prior_is_greedy": -88.27490275252097,
+        "prob_mass_into_never_source_states": 14.5,
+        "prob_mass_into_terminal_states": 9.5,
+        "prob_mass_into_unvisited_non_terminal": 5.0,
+        "fraction_mass_into_terminal": 0.0026185226019845645,
+        "fraction_mass_into_unvisited_non_terminal": 0.0013781697905181918,
+        "total_prob_mass": 3628.0,
+        "truncated_transitions": 90,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3170,
+          3173,
+          3174,
+          3175,
+          3180,
+          3185,
+          3188,
+          3192,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2293,
+        "states_planned": 907,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 500,
+        "observed_states": 91,
+        "observed_sa_pairs": 222,
+        "prior_pairs": 142,
+        "prior_pairs_recorded": 142,
+        "observed_state_cells": 364,
+        "prior_share_of_model_cells": 0.3901098901098901,
+        "prior_share_of_all_sa_cells": 0.01109375,
+        "prior_reward": -0.944,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -94.3999999999999,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.05600000000000005,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 2.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.005494505494505495,
+        "total_prob_mass": 364.0,
+        "truncated_transitions": 2,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3109,
+        "states_planned": 91,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 1000,
+        "observed_states": 164,
+        "observed_sa_pairs": 411,
+        "prior_pairs": 245,
+        "prior_pairs_recorded": 245,
+        "observed_state_cells": 656,
+        "prior_share_of_model_cells": 0.37347560975609756,
+        "prior_share_of_all_sa_cells": 0.019140625,
+        "prior_reward": -0.85,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -84.99999999999993,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.15000000000000002,
+        "greedy_action_is_prior": 28,
+        "greedy_action_is_prior_fraction_of_visited": 0.17073170731707318,
+        "decisions_that_flip_without_prior": 28,
+        "max_value_where_prior_is_greedy": -84.9999025192693,
+        "prob_mass_into_never_source_states": 2.0,
+        "prob_mass_into_terminal_states": 1.0,
+        "prob_mass_into_unvisited_non_terminal": 1.0,
+        "fraction_mass_into_terminal": 0.001524390243902439,
+        "fraction_mass_into_unvisited_non_terminal": 0.001524390243902439,
+        "total_prob_mass": 656.0,
+        "truncated_transitions": 4,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3190
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0
+        ],
+        "states_without_outcomes": 3036,
+        "states_planned": 164,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 2500,
+        "observed_states": 339,
+        "observed_sa_pairs": 852,
+        "prior_pairs": 504,
+        "prior_pairs_recorded": 504,
+        "observed_state_cells": 1356,
+        "prior_share_of_model_cells": 0.37168141592920356,
+        "prior_share_of_all_sa_cells": 0.039375,
+        "prior_reward": -0.9428,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -94.27999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.05720000000000003,
+        "greedy_action_is_prior": 67,
+        "greedy_action_is_prior_fraction_of_visited": 0.1976401179941003,
+        "decisions_that_flip_without_prior": 67,
+        "max_value_where_prior_is_greedy": -94.27990221519704,
+        "prob_mass_into_never_source_states": 2.5,
+        "prob_mass_into_terminal_states": 1.0,
+        "prob_mass_into_unvisited_non_terminal": 1.5,
+        "fraction_mass_into_terminal": 0.0007374631268436578,
+        "fraction_mass_into_unvisited_non_terminal": 0.0011061946902654867,
+        "total_prob_mass": 1356.0,
+        "truncated_transitions": 11,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3190
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0
+        ],
+        "states_without_outcomes": 2861,
+        "states_planned": 339,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 5000,
+        "observed_states": 466,
+        "observed_sa_pairs": 1236,
+        "prior_pairs": 628,
+        "prior_pairs_recorded": 628,
+        "observed_state_cells": 1864,
+        "prior_share_of_model_cells": 0.3369098712446352,
+        "prior_share_of_all_sa_cells": 0.0490625,
+        "prior_reward": -0.903,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -90.29999999999993,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.09699999999999998,
+        "greedy_action_is_prior": 69,
+        "greedy_action_is_prior_fraction_of_visited": 0.148068669527897,
+        "decisions_that_flip_without_prior": 69,
+        "max_value_where_prior_is_greedy": -90.29990250131397,
+        "prob_mass_into_never_source_states": 4.5,
+        "prob_mass_into_terminal_states": 3.0,
+        "prob_mass_into_unvisited_non_terminal": 1.5,
+        "fraction_mass_into_terminal": 0.001609442060085837,
+        "fraction_mass_into_unvisited_non_terminal": 0.0008047210300429185,
+        "total_prob_mass": 1864.0,
+        "truncated_transitions": 23,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3190,
+          3191
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2734,
+        "states_planned": 466,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 10000,
+        "observed_states": 604,
+        "observed_sa_pairs": 1723,
+        "prior_pairs": 693,
+        "prior_pairs_recorded": 693,
+        "observed_state_cells": 2416,
+        "prior_share_of_model_cells": 0.28683774834437087,
+        "prior_share_of_all_sa_cells": 0.054140625,
+        "prior_reward": -1.0243,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -102.42999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.02429999999999999,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 5.5,
+        "prob_mass_into_terminal_states": 3.0,
+        "prob_mass_into_unvisited_non_terminal": 2.5,
+        "fraction_mass_into_terminal": 0.0012417218543046358,
+        "fraction_mass_into_unvisited_non_terminal": 0.0010347682119205299,
+        "total_prob_mass": 2416.0,
+        "truncated_transitions": 48,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3190,
+          3191
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2596,
+        "states_planned": 604,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 456,
+        "n_transitions": 20000,
+        "observed_states": 855,
+        "observed_sa_pairs": 2442,
+        "prior_pairs": 978,
+        "prior_pairs_recorded": 978,
+        "observed_state_cells": 3420,
+        "prior_share_of_model_cells": 0.28596491228070176,
+        "prior_share_of_all_sa_cells": 0.07640625,
+        "prior_reward": -0.9848,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -98.47999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.015199999999999991,
+        "greedy_action_is_prior": 94,
+        "greedy_action_is_prior_fraction_of_visited": 0.10994152046783626,
+        "decisions_that_flip_without_prior": 94,
+        "max_value_where_prior_is_greedy": -98.47990286498684,
+        "prob_mass_into_never_source_states": 9.5,
+        "prob_mass_into_terminal_states": 6.5,
+        "prob_mass_into_unvisited_non_terminal": 3.0,
+        "fraction_mass_into_terminal": 0.0019005847953216374,
+        "fraction_mass_into_unvisited_non_terminal": 0.0008771929824561404,
+        "total_prob_mass": 3420.0,
+        "truncated_transitions": 94,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3171,
+          3172,
+          3184,
+          3187,
+          3188,
+          3190,
+          3191
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2345,
+        "states_planned": 855,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 500,
+        "observed_states": 76,
+        "observed_sa_pairs": 187,
+        "prior_pairs": 117,
+        "prior_pairs_recorded": 117,
+        "observed_state_cells": 304,
+        "prior_share_of_model_cells": 0.3848684210526316,
+        "prior_share_of_all_sa_cells": 0.009140625,
+        "prior_reward": -1.168,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -116.79999999999988,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.16799999999999993,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 0.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 0.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0,
+        "total_prob_mass": 304.0,
+        "truncated_transitions": 2,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3124,
+        "states_planned": 76,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 1000,
+        "observed_states": 103,
+        "observed_sa_pairs": 296,
+        "prior_pairs": 116,
+        "prior_pairs_recorded": 116,
+        "observed_state_cells": 412,
+        "prior_share_of_model_cells": 0.2815533980582524,
+        "prior_share_of_all_sa_cells": 0.0090625,
+        "prior_reward": -1.077,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -107.6999999999999,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.07699999999999996,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 0.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 0.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0,
+        "total_prob_mass": 412.0,
+        "truncated_transitions": 5,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3097,
+        "states_planned": 103,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 2500,
+        "observed_states": 152,
+        "observed_sa_pairs": 446,
+        "prior_pairs": 162,
+        "prior_pairs_recorded": 162,
+        "observed_state_cells": 608,
+        "prior_share_of_model_cells": 0.26644736842105265,
+        "prior_share_of_all_sa_cells": 0.01265625,
+        "prior_reward": -0.992,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -99.19999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.008000000000000007,
+        "greedy_action_is_prior": 30,
+        "greedy_action_is_prior_fraction_of_visited": 0.19736842105263158,
+        "decisions_that_flip_without_prior": 30,
+        "max_value_where_prior_is_greedy": -99.19990215481992,
+        "prob_mass_into_never_source_states": 2.0,
+        "prob_mass_into_terminal_states": 2.0,
+        "prob_mass_into_unvisited_non_terminal": 0.0,
+        "fraction_mass_into_terminal": 0.003289473684210526,
+        "fraction_mass_into_unvisited_non_terminal": 0.0,
+        "total_prob_mass": 608.0,
+        "truncated_transitions": 11,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3168,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 3048,
+        "states_planned": 152,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 5000,
+        "observed_states": 298,
+        "observed_sa_pairs": 839,
+        "prior_pairs": 353,
+        "prior_pairs_recorded": 353,
+        "observed_state_cells": 1192,
+        "prior_share_of_model_cells": 0.2961409395973154,
+        "prior_share_of_all_sa_cells": 0.027578125,
+        "prior_reward": -1.0002,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -100.01999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.00019999999999997797,
+        "greedy_action_is_prior": 2,
+        "greedy_action_is_prior_fraction_of_visited": 0.006711409395973154,
+        "decisions_that_flip_without_prior": 2,
+        "max_value_where_prior_is_greedy": -100.01990233255907,
+        "prob_mass_into_never_source_states": 3.0,
+        "prob_mass_into_terminal_states": 2.0,
+        "prob_mass_into_unvisited_non_terminal": 1.0,
+        "fraction_mass_into_terminal": 0.0016778523489932886,
+        "fraction_mass_into_unvisited_non_terminal": 0.0008389261744966443,
+        "total_prob_mass": 1192.0,
+        "truncated_transitions": 23,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3168,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2902,
+        "states_planned": 298,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 10000,
+        "observed_states": 476,
+        "observed_sa_pairs": 1368,
+        "prior_pairs": 536,
+        "prior_pairs_recorded": 536,
+        "observed_state_cells": 1904,
+        "prior_share_of_model_cells": 0.2815126050420168,
+        "prior_share_of_all_sa_cells": 0.041875,
+        "prior_reward": -0.9838,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -98.37999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.016199999999999992,
+        "greedy_action_is_prior": 97,
+        "greedy_action_is_prior_fraction_of_visited": 0.20378151260504201,
+        "decisions_that_flip_without_prior": 97,
+        "max_value_where_prior_is_greedy": -98.37990296362064,
+        "prob_mass_into_never_source_states": 7.0,
+        "prob_mass_into_terminal_states": 4.0,
+        "prob_mass_into_unvisited_non_terminal": 3.0,
+        "fraction_mass_into_terminal": 0.0021008403361344537,
+        "fraction_mass_into_unvisited_non_terminal": 0.0015756302521008404,
+        "total_prob_mass": 1904.0,
+        "truncated_transitions": 46,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3168,
+          3185,
+          3188,
+          3189
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2724,
+        "states_planned": 476,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 789,
+        "n_transitions": 20000,
+        "observed_states": 636,
+        "observed_sa_pairs": 1883,
+        "prior_pairs": 661,
+        "prior_pairs_recorded": 661,
+        "observed_state_cells": 2544,
+        "prior_share_of_model_cells": 0.2598270440251572,
+        "prior_share_of_all_sa_cells": 0.051640625,
+        "prior_reward": -0.9883,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -98.82999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.011700000000000044,
+        "greedy_action_is_prior": 76,
+        "greedy_action_is_prior_fraction_of_visited": 0.11949685534591195,
+        "decisions_that_flip_without_prior": 76,
+        "max_value_where_prior_is_greedy": -98.82990251976575,
+        "prob_mass_into_never_source_states": 11.0,
+        "prob_mass_into_terminal_states": 6.0,
+        "prob_mass_into_unvisited_non_terminal": 5.0,
+        "fraction_mass_into_terminal": 0.0023584905660377358,
+        "fraction_mass_into_unvisited_non_terminal": 0.0019654088050314465,
+        "total_prob_mass": 2544.0,
+        "truncated_transitions": 94,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3168,
+          3185,
+          3187,
+          3188,
+          3189,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2564,
+        "states_planned": 636,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 500,
+        "observed_states": 103,
+        "observed_sa_pairs": 265,
+        "prior_pairs": 147,
+        "prior_pairs_recorded": 147,
+        "observed_state_cells": 412,
+        "prior_share_of_model_cells": 0.3567961165048544,
+        "prior_share_of_all_sa_cells": 0.011484375,
+        "prior_reward": -1.028,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -102.79999999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.028000000000000025,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 2.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0048543689320388345,
+        "total_prob_mass": 412.0,
+        "truncated_transitions": 2,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3097,
+        "states_planned": 103,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 1000,
+        "observed_states": 188,
+        "observed_sa_pairs": 460,
+        "prior_pairs": 292,
+        "prior_pairs_recorded": 292,
+        "observed_state_cells": 752,
+        "prior_share_of_model_cells": 0.3882978723404255,
+        "prior_share_of_all_sa_cells": 0.0228125,
+        "prior_reward": -1.091,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -109.0999999999999,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.09099999999999997,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 2.0,
+        "prob_mass_into_terminal_states": 0.0,
+        "prob_mass_into_unvisited_non_terminal": 2.0,
+        "fraction_mass_into_terminal": 0.0,
+        "fraction_mass_into_unvisited_non_terminal": 0.0026595744680851063,
+        "total_prob_mass": 752.0,
+        "truncated_transitions": 5,
+        "terminal_reward": 20.0,
+        "terminal_states_from_data": [],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [],
+        "states_without_outcomes": 3012,
+        "states_planned": 188,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 2500,
+        "observed_states": 317,
+        "observed_sa_pairs": 812,
+        "prior_pairs": 456,
+        "prior_pairs_recorded": 456,
+        "observed_state_cells": 1268,
+        "prior_share_of_model_cells": 0.35962145110410093,
+        "prior_share_of_all_sa_cells": 0.035625,
+        "prior_reward": -1.0156,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -101.55999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": -0.015600000000000058,
+        "greedy_action_is_prior": 0,
+        "greedy_action_is_prior_fraction_of_visited": 0.0,
+        "decisions_that_flip_without_prior": 0,
+        "max_value_where_prior_is_greedy": null,
+        "prob_mass_into_never_source_states": 4.0,
+        "prob_mass_into_terminal_states": 0.5,
+        "prob_mass_into_unvisited_non_terminal": 3.5,
+        "fraction_mass_into_terminal": 0.0003943217665615142,
+        "fraction_mass_into_unvisited_non_terminal": 0.0027602523659305996,
+        "total_prob_mass": 1268.0,
+        "truncated_transitions": 11,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0
+        ],
+        "states_without_outcomes": 2883,
+        "states_planned": 317,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 5000,
+        "observed_states": 411,
+        "observed_sa_pairs": 1126,
+        "prior_pairs": 518,
+        "prior_pairs_recorded": 518,
+        "observed_state_cells": 1644,
+        "prior_share_of_model_cells": 0.3150851581508516,
+        "prior_share_of_all_sa_cells": 0.04046875,
+        "prior_reward": -0.924,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -92.39999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.07599999999999996,
+        "greedy_action_is_prior": 39,
+        "greedy_action_is_prior_fraction_of_visited": 0.0948905109489051,
+        "decisions_that_flip_without_prior": 39,
+        "max_value_where_prior_is_greedy": -92.39990221924813,
+        "prob_mass_into_never_source_states": 7.0,
+        "prob_mass_into_terminal_states": 2.5,
+        "prob_mass_into_unvisited_non_terminal": 4.5,
+        "fraction_mass_into_terminal": 0.0015206812652068127,
+        "fraction_mass_into_unvisited_non_terminal": 0.002737226277372263,
+        "total_prob_mass": 1644.0,
+        "truncated_transitions": 23,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3188
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2789,
+        "states_planned": 411,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 10000,
+        "observed_states": 573,
+        "observed_sa_pairs": 1586,
+        "prior_pairs": 706,
+        "prior_pairs_recorded": 706,
+        "observed_state_cells": 2292,
+        "prior_share_of_model_cells": 0.3080279232111693,
+        "prior_share_of_all_sa_cells": 0.05515625,
+        "prior_reward": -0.9615,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -96.14999999999992,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.03849999999999998,
+        "greedy_action_is_prior": 35,
+        "greedy_action_is_prior_fraction_of_visited": 0.06108202443280977,
+        "decisions_that_flip_without_prior": 35,
+        "max_value_where_prior_is_greedy": -96.14990226019437,
+        "prob_mass_into_never_source_states": 10.166666666666666,
+        "prob_mass_into_terminal_states": 5.666666666666667,
+        "prob_mass_into_unvisited_non_terminal": 4.5,
+        "fraction_mass_into_terminal": 0.002472367655613729,
+        "fraction_mass_into_unvisited_non_terminal": 0.001963350785340314,
+        "total_prob_mass": 2292.0,
+        "truncated_transitions": 45,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3186,
+          3188,
+          3191
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2627,
+        "states_planned": 573,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 20000,
+        "observed_states": 830,
+        "observed_sa_pairs": 2353,
+        "prior_pairs": 967,
+        "prior_pairs_recorded": 967,
+        "observed_state_cells": 3320,
+        "prior_share_of_model_cells": 0.2912650602409639,
+        "prior_share_of_all_sa_cells": 0.075546875,
+        "prior_reward": -0.96175,
+        "modal_reward": -1.0,
+        "prior_fixed_point_value": -96.17499999999991,
+        "observed_step_reward": -1.0,
+        "prior_above_step_cost": 0.038250000000000006,
+        "greedy_action_is_prior": 61,
+        "greedy_action_is_prior_fraction_of_visited": 0.07349397590361446,
+        "decisions_that_flip_without_prior": 61,
+        "max_value_where_prior_is_greedy": -96.17490223478043,
+        "prob_mass_into_never_source_states": 17.25,
+        "prob_mass_into_terminal_states": 10.75,
+        "prob_mass_into_unvisited_non_terminal": 6.5,
+        "fraction_mass_into_terminal": 0.003237951807228916,
+        "fraction_mass_into_unvisited_non_terminal": 0.001957831325301205,
+        "total_prob_mass": 3320.0,
+        "truncated_transitions": 88,
+        "terminal_reward": 100.0,
+        "terminal_states_from_data": [
+          3172,
+          3184,
+          3185,
+          3186,
+          3188,
+          3191,
+          3196
+        ],
+        "terminal_state_api_zero_probs": true,
+        "value_at_terminal_states": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states_without_outcomes": 2370,
+        "states_planned": 830,
+        "planner_updates_unvisited_states": false,
+        "tie_window": 1e-06
+      }
+    ],
+    "by_sample_size": {
+      "500": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          161,
+          175,
+          142,
+          117,
+          147
+        ],
+        "prior_share_of_model_cells": 0.3863548855334752,
+        "greedy_action_is_prior": [
+          0,
+          41,
+          0,
+          0,
+          0
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.07809523809523809,
+        "decisions_that_would_flip_without_prior": [
+          0,
+          41,
+          0,
+          0,
+          0
+        ],
+        "mean_prior_reward": -1.0392,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": -0.03919999999999999,
+        "mean_prob_mass_into_unvisited_non_terminal": 1.0,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.002545965361499342,
+        "mean_fraction_mass_into_terminal": 0.0,
+        "mean_truncated_transitions": 2.0
+      },
+      "1000": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          182,
+          325,
+          245,
+          116,
+          292
+        ],
+        "prior_share_of_model_cells": 0.3616543578235628,
+        "greedy_action_is_prior": [
+          10,
+          51,
+          28,
+          0,
+          0
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.10247485595899955,
+        "decisions_that_would_flip_without_prior": [
+          0,
+          51,
+          28,
+          0,
+          0
+        ],
+        "mean_prior_reward": -0.9276,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": 0.07240000000000002,
+        "mean_prob_mass_into_unvisited_non_terminal": 0.8,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.0012099272707557182,
+        "mean_fraction_mass_into_terminal": 0.0010902183629166134,
+        "mean_truncated_transitions": 4.4
+      },
+      "2500": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          228,
+          426,
+          504,
+          162,
+          456
+        ],
+        "prior_share_of_model_cells": 0.33055004709087143,
+        "greedy_action_is_prior": [
+          27,
+          50,
+          67,
+          30,
+          0
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.14075609377425863,
+        "decisions_that_would_flip_without_prior": [
+          27,
+          50,
+          67,
+          30,
+          0
+        ],
+        "mean_prior_reward": -0.9396000000000001,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": 0.06040000000000001,
+        "mean_prob_mass_into_unvisited_non_terminal": 1.6,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.001466271867379568,
+        "mean_fraction_mass_into_terminal": 0.0018140762769266485,
+        "mean_truncated_transitions": 11.0
+      },
+      "5000": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          568,
+          709,
+          628,
+          353,
+          518
+        ],
+        "prior_share_of_model_cells": 0.32951258618395285,
+        "greedy_action_is_prior": [
+          97,
+          79,
+          69,
+          2,
+          39
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.12848792527836234,
+        "decisions_that_would_flip_without_prior": [
+          97,
+          79,
+          69,
+          2,
+          39
+        ],
+        "mean_prior_reward": -0.9159600000000001,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": 0.08403999999999998,
+        "mean_prob_mass_into_unvisited_non_terminal": 2.2,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.0013185795137871826,
+        "mean_fraction_mass_into_terminal": 0.00196659707735913,
+        "mean_truncated_transitions": 22.4
+      },
+      "10000": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          775,
+          891,
+          693,
+          536,
+          706
+        ],
+        "prior_share_of_model_cells": 0.29753285890745235,
+        "greedy_action_is_prior": [
+          113,
+          96,
+          0,
+          97,
+          35
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.11499759095533742,
+        "decisions_that_would_flip_without_prior": [
+          113,
+          96,
+          0,
+          97,
+          35
+        ],
+        "mean_prior_reward": -0.9391400000000001,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": 0.060860000000000004,
+        "mean_prob_mass_into_unvisited_non_terminal": 3.2,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.0013572899804373685,
+        "mean_fraction_mass_into_terminal": 0.0025750775205794184,
+        "mean_truncated_transitions": 44.2
+      },
+      "20000": {
+        "n_seeds": 5,
+        "prior_pairs": [
+          943,
+          997,
+          978,
+          661,
+          967
+        ],
+        "prior_share_of_model_cells": 0.2791800434708927,
+        "greedy_action_is_prior": [
+          145,
+          78,
+          94,
+          76,
+          61
+        ],
+        "greedy_action_is_prior_fraction_of_visited": 0.11272578836528416,
+        "decisions_that_would_flip_without_prior": [
+          145,
+          78,
+          94,
+          76,
+          61
+        ],
+        "mean_prior_reward": -0.9335100000000001,
+        "mean_modal_reward": -1.0,
+        "mean_prior_above_step_cost": 0.06649000000000001,
+        "mean_prob_mass_into_unvisited_non_terminal": 4.8,
+        "mean_fraction_mass_into_unvisited_non_terminal": 0.0015068049180107942,
+        "mean_fraction_mass_into_terminal": 0.0029568448938736063,
+        "mean_truncated_transitions": 89.8
+      }
+    },
+    "total_prior_pairs": 14601,
+    "total_greedy_prior_decisions": 1385,
+    "all_reported_prior_counts_match": true
+  },
+  "sensitivity": {
+    "label": "post-hoc sensitivity analysis; saved datasets and the same evaluation protocol as the primary run",
+    "not_the_primary_result": true,
+    "episodes_per_policy": 500,
+    "primary_reproduction_max_abs_deviation": 0.0,
+    "planner_replay_matches_plan": true,
+    "variants": {
+      "primary": "self-loop prior at the mean observed reward; unvisited states V = 0",
+      "modal_prior": "self-loop prior at the most frequent observed reward; unvisited states V = 0",
+      "absorbing_unknown": "self-loop prior at the mean observed reward; unknown non-terminal states absorb instead of keeping V = 0, and the planner plans in them",
+      "restricted_policy": "absorbing_unknown model; the frozen policy may only use observed actions"
+    },
+    "rows": [
+      {
+        "seed": 42,
+        "n_transitions": 500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -120.404,
+          "success_rate": 0.042,
+          "mean_length": 194.268,
+          "reported_mean_return": -120.404,
+          "reported_success_rate": 0.042
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -403.514,
+          "success_rate": 0.03,
+          "mean_length": 196.25,
+          "delta_return": -283.11,
+          "policy_agreement_on_observed_states": 0.8095238095238095,
+          "greedy_prior_actions": 11
+        },
+        "absorbing_unknown": {
+          "mean_return": -128.376,
+          "success_rate": 0.014,
+          "mean_length": 198.194,
+          "delta_return": -7.972000000000008,
+          "policy_agreement_on_observed_states": 0.9714285714285714,
+          "converged": true,
+          "iterations": 1385
+        },
+        "restricted_policy": {
+          "mean_return": -128.376,
+          "success_rate": 0.014,
+          "mean_length": 198.194,
+          "delta_return": -7.972000000000008,
+          "policy_agreement_on_observed_states": 0.9714285714285714,
+          "states_changed_by_restriction": 0
+        }
+      },
+      {
+        "seed": 42,
+        "n_transitions": 1000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -134.416,
+          "success_rate": 0.034,
+          "mean_length": 196.006,
+          "reported_mean_return": -134.416,
+          "reported_success_rate": 0.034
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -134.416,
+          "success_rate": 0.034,
+          "mean_length": 196.006,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "greedy_prior_actions": 10
+        },
+        "absorbing_unknown": {
+          "mean_return": -124.924,
+          "success_rate": 0.006,
+          "mean_length": 199.52,
+          "delta_return": 9.49199999999999,
+          "policy_agreement_on_observed_states": 0.9776119402985075,
+          "converged": true,
+          "iterations": 1376
+        },
+        "restricted_policy": {
+          "mean_return": -127.15,
+          "success_rate": 0.006,
+          "mean_length": 199.52,
+          "delta_return": 7.265999999999991,
+          "policy_agreement_on_observed_states": 0.9029850746268657,
+          "states_changed_by_restriction": 10
+        }
+      },
+      {
+        "seed": 42,
+        "n_transitions": 2500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 47.194,
+          "success_rate": 0.874,
+          "mean_length": 82.184,
+          "reported_mean_return": 47.194,
+          "reported_success_rate": 0.874
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 82.268,
+          "success_rate": 0.962,
+          "mean_length": 54.738,
+          "delta_return": 35.074,
+          "policy_agreement_on_observed_states": 0.8526315789473684,
+          "greedy_prior_actions": 13
+        },
+        "absorbing_unknown": {
+          "mean_return": 63.752,
+          "success_rate": 0.934,
+          "mean_length": 71.896,
+          "delta_return": 16.558,
+          "policy_agreement_on_observed_states": 0.9368421052631579,
+          "converged": true,
+          "iterations": 1369
+        },
+        "restricted_policy": {
+          "mean_return": 63.752,
+          "success_rate": 0.934,
+          "mean_length": 71.896,
+          "delta_return": 16.558,
+          "policy_agreement_on_observed_states": 0.8157894736842105,
+          "states_changed_by_restriction": 27
+        }
+      },
+      {
+        "seed": 42,
+        "n_transitions": 5000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 136.018,
+          "success_rate": 1.0,
+          "mean_length": 25.868,
+          "reported_mean_return": 136.018,
+          "reported_success_rate": 1.0
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 136.228,
+          "success_rate": 0.998,
+          "mean_length": 25.75,
+          "delta_return": 0.21000000000000796,
+          "policy_agreement_on_observed_states": 0.7716346153846154,
+          "greedy_prior_actions": 49
+        },
+        "absorbing_unknown": {
+          "mean_return": 134.426,
+          "success_rate": 0.994,
+          "mean_length": 26.952,
+          "delta_return": -1.592000000000013,
+          "policy_agreement_on_observed_states": 0.8413461538461539,
+          "converged": true,
+          "iterations": 1365
+        },
+        "restricted_policy": {
+          "mean_return": 134.426,
+          "success_rate": 0.994,
+          "mean_length": 26.952,
+          "delta_return": -1.592000000000013,
+          "policy_agreement_on_observed_states": 0.7115384615384616,
+          "states_changed_by_restriction": 103
+        }
+      },
+      {
+        "seed": 42,
+        "n_transitions": 10000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 134.888,
+          "success_rate": 0.998,
+          "mean_length": 25.536,
+          "reported_mean_return": 134.888,
+          "reported_success_rate": 0.998
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 137.154,
+          "success_rate": 1.0,
+          "mean_length": 25.18,
+          "delta_return": 2.265999999999991,
+          "policy_agreement_on_observed_states": 0.8117088607594937,
+          "greedy_prior_actions": 60
+        },
+        "absorbing_unknown": {
+          "mean_return": 137.334,
+          "success_rate": 1.0,
+          "mean_length": 25.042,
+          "delta_return": 2.445999999999998,
+          "policy_agreement_on_observed_states": 0.8734177215189873,
+          "converged": true,
+          "iterations": 1360
+        },
+        "restricted_policy": {
+          "mean_return": 137.334,
+          "success_rate": 1.0,
+          "mean_length": 25.042,
+          "delta_return": 2.445999999999998,
+          "policy_agreement_on_observed_states": 0.7768987341772152,
+          "states_changed_by_restriction": 125
+        }
+      },
+      {
+        "seed": 42,
+        "n_transitions": 20000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 137.254,
+          "success_rate": 1.0,
+          "mean_length": 25.78,
+          "reported_mean_return": 137.254,
+          "reported_success_rate": 1.0
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 137.918,
+          "success_rate": 1.0,
+          "mean_length": 25.116,
+          "delta_return": 0.6640000000000157,
+          "policy_agreement_on_observed_states": 0.8253012048192772,
+          "greedy_prior_actions": 80
+        },
+        "absorbing_unknown": {
+          "mean_return": 137.588,
+          "success_rate": 0.998,
+          "mean_length": 25.244,
+          "delta_return": 0.3340000000000032,
+          "policy_agreement_on_observed_states": 0.863855421686747,
+          "converged": true,
+          "iterations": 1360
+        },
+        "restricted_policy": {
+          "mean_return": 137.588,
+          "success_rate": 0.998,
+          "mean_length": 25.244,
+          "delta_return": 0.3340000000000032,
+          "policy_agreement_on_observed_states": 0.7746987951807229,
+          "states_changed_by_restriction": 171
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -154.154,
+          "success_rate": 0.012,
+          "mean_length": 199.172,
+          "reported_mean_return": -154.154,
+          "reported_success_rate": 0.012
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -160.614,
+          "success_rate": 0.002,
+          "mean_length": 199.834,
+          "delta_return": -6.460000000000008,
+          "policy_agreement_on_observed_states": 0.6476190476190476,
+          "greedy_prior_actions": 25
+        },
+        "absorbing_unknown": {
+          "mean_return": -154.154,
+          "success_rate": 0.012,
+          "mean_length": 199.172,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "converged": true,
+          "iterations": 1372
+        },
+        "restricted_policy": {
+          "mean_return": -160.156,
+          "success_rate": 0.0,
+          "mean_length": 200.0,
+          "delta_return": -6.0020000000000095,
+          "policy_agreement_on_observed_states": 0.6095238095238096,
+          "states_changed_by_restriction": 41
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 1000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 53.172,
+          "success_rate": 0.9,
+          "mean_length": 78.132,
+          "reported_mean_return": 53.172,
+          "reported_success_rate": 0.9
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 54.296,
+          "success_rate": 0.906,
+          "mean_length": 74.128,
+          "delta_return": 1.1240000000000023,
+          "policy_agreement_on_observed_states": 0.7120418848167539,
+          "greedy_prior_actions": 28
+        },
+        "absorbing_unknown": {
+          "mean_return": 53.172,
+          "success_rate": 0.9,
+          "mean_length": 78.132,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "converged": true,
+          "iterations": 1329
+        },
+        "restricted_policy": {
+          "mean_return": 52.584,
+          "success_rate": 0.9,
+          "mean_length": 78.132,
+          "delta_return": -0.5879999999999939,
+          "policy_agreement_on_observed_states": 0.7329842931937173,
+          "states_changed_by_restriction": 51
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 2500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -110.254,
+          "success_rate": 0.286,
+          "mean_length": 181.196,
+          "reported_mean_return": -110.254,
+          "reported_success_rate": 0.286
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -119.298,
+          "success_rate": 0.304,
+          "mean_length": 177.05,
+          "delta_return": -9.043999999999997,
+          "policy_agreement_on_observed_states": 0.81,
+          "greedy_prior_actions": 28
+        },
+        "absorbing_unknown": {
+          "mean_return": -101.01,
+          "success_rate": 0.324,
+          "mean_length": 174.068,
+          "delta_return": 9.244,
+          "policy_agreement_on_observed_states": 0.7733333333333333,
+          "converged": true,
+          "iterations": 1356
+        },
+        "restricted_policy": {
+          "mean_return": -101.588,
+          "success_rate": 0.326,
+          "mean_length": 173.63,
+          "delta_return": 8.666000000000011,
+          "policy_agreement_on_observed_states": 0.7133333333333334,
+          "states_changed_by_restriction": 67
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 5000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -94.67,
+          "success_rate": 0.33,
+          "mean_length": 172.086,
+          "reported_mean_return": -94.67,
+          "reported_success_rate": 0.33
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -99.292,
+          "success_rate": 0.294,
+          "mean_length": 173.898,
+          "delta_return": -4.622,
+          "policy_agreement_on_observed_states": 0.8222222222222222,
+          "greedy_prior_actions": 49
+        },
+        "absorbing_unknown": {
+          "mean_return": -74.68,
+          "success_rate": 0.444,
+          "mean_length": 157.744,
+          "delta_return": 19.989999999999995,
+          "policy_agreement_on_observed_states": 0.7858585858585858,
+          "converged": true,
+          "iterations": 1361
+        },
+        "restricted_policy": {
+          "mean_return": -74.106,
+          "success_rate": 0.444,
+          "mean_length": 157.744,
+          "delta_return": 20.564000000000007,
+          "policy_agreement_on_observed_states": 0.7292929292929293,
+          "states_changed_by_restriction": 115
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 10000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 136.292,
+          "success_rate": 1.0,
+          "mean_length": 26.14,
+          "reported_mean_return": 136.292,
+          "reported_success_rate": 1.0
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 135.024,
+          "success_rate": 0.994,
+          "mean_length": 26.732,
+          "delta_return": -1.2680000000000007,
+          "policy_agreement_on_observed_states": 0.8385772913816689,
+          "greedy_prior_actions": 52
+        },
+        "absorbing_unknown": {
+          "mean_return": 136.174,
+          "success_rate": 0.994,
+          "mean_length": 26.338,
+          "delta_return": -0.117999999999995,
+          "policy_agreement_on_observed_states": 0.8440492476060192,
+          "converged": true,
+          "iterations": 1363
+        },
+        "restricted_policy": {
+          "mean_return": 136.174,
+          "success_rate": 0.994,
+          "mean_length": 26.338,
+          "delta_return": -0.117999999999995,
+          "policy_agreement_on_observed_states": 0.7906976744186046,
+          "states_changed_by_restriction": 141
+        }
+      },
+      {
+        "seed": 123,
+        "n_transitions": 20000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 136.468,
+          "success_rate": 0.996,
+          "mean_length": 26.148,
+          "reported_mean_return": 136.468,
+          "reported_success_rate": 0.996
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 137.472,
+          "success_rate": 1.0,
+          "mean_length": 25.548,
+          "delta_return": 1.004000000000019,
+          "policy_agreement_on_observed_states": 0.8952590959206174,
+          "greedy_prior_actions": 39
+        },
+        "absorbing_unknown": {
+          "mean_return": 135.836,
+          "success_rate": 0.996,
+          "mean_length": 26.08,
+          "delta_return": -0.6319999999999766,
+          "policy_agreement_on_observed_states": 0.856670341786108,
+          "converged": true,
+          "iterations": 1364
+        },
+        "restricted_policy": {
+          "mean_return": 135.528,
+          "success_rate": 0.996,
+          "mean_length": 26.08,
+          "delta_return": -0.9399999999999977,
+          "policy_agreement_on_observed_states": 0.8280044101433297,
+          "states_changed_by_restriction": 108
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -120.402,
+          "success_rate": 0.166,
+          "mean_length": 178.832,
+          "reported_mean_return": -120.402,
+          "reported_success_rate": 0.166
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -120.402,
+          "success_rate": 0.166,
+          "mean_length": 178.832,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "greedy_prior_actions": 0
+        },
+        "absorbing_unknown": {
+          "mean_return": -148.204,
+          "success_rate": 0.036,
+          "mean_length": 196.948,
+          "delta_return": -27.802000000000007,
+          "policy_agreement_on_observed_states": 0.6923076923076923,
+          "converged": true,
+          "iterations": 1370
+        },
+        "restricted_policy": {
+          "mean_return": -142.502,
+          "success_rate": 0.076,
+          "mean_length": 195.104,
+          "delta_return": -22.10000000000001,
+          "policy_agreement_on_observed_states": 0.9230769230769231,
+          "states_changed_by_restriction": 23
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 1000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 7.426,
+          "success_rate": 0.802,
+          "mean_length": 114.12,
+          "reported_mean_return": 7.426,
+          "reported_success_rate": 0.802
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 73.482,
+          "success_rate": 0.936,
+          "mean_length": 81.184,
+          "delta_return": 66.056,
+          "policy_agreement_on_observed_states": 0.7926829268292683,
+          "greedy_prior_actions": 14
+        },
+        "absorbing_unknown": {
+          "mean_return": -41.148,
+          "success_rate": 0.662,
+          "mean_length": 146.174,
+          "delta_return": -48.574000000000005,
+          "policy_agreement_on_observed_states": 0.8475609756097561,
+          "converged": true,
+          "iterations": 1360
+        },
+        "restricted_policy": {
+          "mean_return": -41.148,
+          "success_rate": 0.662,
+          "mean_length": 146.174,
+          "delta_return": -48.574000000000005,
+          "policy_agreement_on_observed_states": 0.8048780487804879,
+          "states_changed_by_restriction": 43
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 2500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -28.31,
+          "success_rate": 0.706,
+          "mean_length": 142.974,
+          "reported_mean_return": -28.31,
+          "reported_success_rate": 0.706
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -43.538,
+          "success_rate": 0.642,
+          "mean_length": 148.266,
+          "delta_return": -15.227999999999998,
+          "policy_agreement_on_observed_states": 0.7817109144542773,
+          "greedy_prior_actions": 35
+        },
+        "absorbing_unknown": {
+          "mean_return": -36.192,
+          "success_rate": 0.726,
+          "mean_length": 138.176,
+          "delta_return": -7.8820000000000014,
+          "policy_agreement_on_observed_states": 0.8023598820058997,
+          "converged": true,
+          "iterations": 1370
+        },
+        "restricted_policy": {
+          "mean_return": -36.192,
+          "success_rate": 0.726,
+          "mean_length": 138.176,
+          "delta_return": -7.8820000000000014,
+          "policy_agreement_on_observed_states": 0.7020648967551623,
+          "states_changed_by_restriction": 78
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 5000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 105.416,
+          "success_rate": 0.944,
+          "mean_length": 48.574,
+          "reported_mean_return": 105.416,
+          "reported_success_rate": 0.944
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 77.44,
+          "success_rate": 0.938,
+          "mean_length": 75.902,
+          "delta_return": -27.976,
+          "policy_agreement_on_observed_states": 0.8154506437768241,
+          "greedy_prior_actions": 33
+        },
+        "absorbing_unknown": {
+          "mean_return": 60.302,
+          "success_rate": 0.896,
+          "mean_length": 82.078,
+          "delta_return": -45.114,
+          "policy_agreement_on_observed_states": 0.9184549356223176,
+          "converged": true,
+          "iterations": 1366
+        },
+        "restricted_policy": {
+          "mean_return": 55.268,
+          "success_rate": 0.872,
+          "mean_length": 84.576,
+          "delta_return": -50.147999999999996,
+          "policy_agreement_on_observed_states": 0.8240343347639485,
+          "states_changed_by_restriction": 80
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 10000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 66.956,
+          "success_rate": 0.944,
+          "mean_length": 77.01,
+          "reported_mean_return": 66.956,
+          "reported_success_rate": 0.944
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 81.038,
+          "success_rate": 0.958,
+          "mean_length": 77.264,
+          "delta_return": 14.081999999999994,
+          "policy_agreement_on_observed_states": 0.8427152317880795,
+          "greedy_prior_actions": 31
+        },
+        "absorbing_unknown": {
+          "mean_return": 62.61,
+          "success_rate": 0.93,
+          "mean_length": 79.942,
+          "delta_return": -4.346000000000004,
+          "policy_agreement_on_observed_states": 0.9817880794701986,
+          "converged": true,
+          "iterations": 1379
+        },
+        "restricted_policy": {
+          "mean_return": 62.61,
+          "success_rate": 0.93,
+          "mean_length": 79.942,
+          "delta_return": -4.346000000000004,
+          "policy_agreement_on_observed_states": 0.9817880794701986,
+          "states_changed_by_restriction": 0
+        }
+      },
+      {
+        "seed": 456,
+        "n_transitions": 20000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 144.8,
+          "success_rate": 0.98,
+          "mean_length": 37.55,
+          "reported_mean_return": 144.8,
+          "reported_success_rate": 0.98
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 141.646,
+          "success_rate": 0.97,
+          "mean_length": 39.26,
+          "delta_return": -3.154000000000025,
+          "policy_agreement_on_observed_states": 0.8690058479532163,
+          "greedy_prior_actions": 50
+        },
+        "absorbing_unknown": {
+          "mean_return": 141.918,
+          "success_rate": 0.978,
+          "mean_length": 39.824,
+          "delta_return": -2.882000000000005,
+          "policy_agreement_on_observed_states": 0.847953216374269,
+          "converged": true,
+          "iterations": 1375
+        },
+        "restricted_policy": {
+          "mean_return": 141.918,
+          "success_rate": 0.978,
+          "mean_length": 39.824,
+          "delta_return": -2.882000000000005,
+          "policy_agreement_on_observed_states": 0.7976608187134503,
+          "states_changed_by_restriction": 117
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -177.832,
+          "success_rate": 0.026,
+          "mean_length": 198.504,
+          "reported_mean_return": -177.832,
+          "reported_success_rate": 0.026
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -284.292,
+          "success_rate": 0.05,
+          "mean_length": 196.256,
+          "delta_return": -106.45999999999998,
+          "policy_agreement_on_observed_states": 0.6710526315789473,
+          "greedy_prior_actions": 12
+        },
+        "absorbing_unknown": {
+          "mean_return": -177.832,
+          "success_rate": 0.026,
+          "mean_length": 198.504,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "converged": true,
+          "iterations": 1392
+        },
+        "restricted_policy": {
+          "mean_return": -177.832,
+          "success_rate": 0.026,
+          "mean_length": 198.504,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "states_changed_by_restriction": 0
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 1000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -169.858,
+          "success_rate": 0.004,
+          "mean_length": 199.704,
+          "reported_mean_return": -169.858,
+          "reported_success_rate": 0.004
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -159.162,
+          "success_rate": 0.01,
+          "mean_length": 199.638,
+          "delta_return": 10.695999999999998,
+          "policy_agreement_on_observed_states": 0.6699029126213593,
+          "greedy_prior_actions": 11
+        },
+        "absorbing_unknown": {
+          "mean_return": -169.858,
+          "success_rate": 0.004,
+          "mean_length": 199.704,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "converged": true,
+          "iterations": 1384
+        },
+        "restricted_policy": {
+          "mean_return": -169.858,
+          "success_rate": 0.004,
+          "mean_length": 199.704,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "states_changed_by_restriction": 0
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 2500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 64.51,
+          "success_rate": 0.996,
+          "mean_length": 61.846,
+          "reported_mean_return": 64.51,
+          "reported_success_rate": 0.996
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 57.262,
+          "success_rate": 0.974,
+          "mean_length": 64.758,
+          "delta_return": -7.248000000000005,
+          "policy_agreement_on_observed_states": 0.756578947368421,
+          "greedy_prior_actions": 13
+        },
+        "absorbing_unknown": {
+          "mean_return": 64.51,
+          "success_rate": 0.996,
+          "mean_length": 61.846,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 1.0,
+          "converged": true,
+          "iterations": 1375
+        },
+        "restricted_policy": {
+          "mean_return": 64.51,
+          "success_rate": 0.996,
+          "mean_length": 61.846,
+          "delta_return": 0.0,
+          "policy_agreement_on_observed_states": 0.8026315789473685,
+          "states_changed_by_restriction": 30
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 5000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 121.652,
+          "success_rate": 1.0,
+          "mean_length": 20.62,
+          "reported_mean_return": 121.652,
+          "reported_success_rate": 1.0
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 121.68,
+          "success_rate": 1.0,
+          "mean_length": 20.564,
+          "delta_return": 0.028000000000005798,
+          "policy_agreement_on_observed_states": 0.7248322147651006,
+          "greedy_prior_actions": 35
+        },
+        "absorbing_unknown": {
+          "mean_return": 120.828,
+          "success_rate": 0.998,
+          "mean_length": 21.214,
+          "delta_return": -0.8239999999999981,
+          "policy_agreement_on_observed_states": 0.7348993288590604,
+          "converged": true,
+          "iterations": 1376
+        },
+        "restricted_policy": {
+          "mean_return": 120.828,
+          "success_rate": 0.998,
+          "mean_length": 21.214,
+          "delta_return": -0.8239999999999981,
+          "policy_agreement_on_observed_states": 0.738255033557047,
+          "states_changed_by_restriction": 3
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 10000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 83.584,
+          "success_rate": 0.978,
+          "mean_length": 69.248,
+          "reported_mean_return": 83.584,
+          "reported_success_rate": 0.978
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -10.238,
+          "success_rate": 0.654,
+          "mean_length": 103.886,
+          "delta_return": -93.822,
+          "policy_agreement_on_observed_states": 0.7962184873949579,
+          "greedy_prior_actions": 51
+        },
+        "absorbing_unknown": {
+          "mean_return": 133.056,
+          "success_rate": 1.0,
+          "mean_length": 29.376,
+          "delta_return": 49.47200000000001,
+          "policy_agreement_on_observed_states": 0.8802521008403361,
+          "converged": true,
+          "iterations": 1375
+        },
+        "restricted_policy": {
+          "mean_return": 133.056,
+          "success_rate": 1.0,
+          "mean_length": 29.376,
+          "delta_return": 49.47200000000001,
+          "policy_agreement_on_observed_states": 0.7542016806722689,
+          "states_changed_by_restriction": 108
+        }
+      },
+      {
+        "seed": 789,
+        "n_transitions": 20000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 137.066,
+          "success_rate": 1.0,
+          "mean_length": 25.394,
+          "reported_mean_return": 137.066,
+          "reported_success_rate": 1.0
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 135.956,
+          "success_rate": 0.998,
+          "mean_length": 26.176,
+          "delta_return": -1.1100000000000136,
+          "policy_agreement_on_observed_states": 0.8459119496855346,
+          "greedy_prior_actions": 42
+        },
+        "absorbing_unknown": {
+          "mean_return": 131.968,
+          "success_rate": 0.982,
+          "mean_length": 28.296,
+          "delta_return": -5.098000000000013,
+          "policy_agreement_on_observed_states": 0.8820754716981132,
+          "converged": true,
+          "iterations": 1375
+        },
+        "restricted_policy": {
+          "mean_return": 131.69,
+          "success_rate": 0.982,
+          "mean_length": 28.574,
+          "delta_return": -5.376000000000005,
+          "policy_agreement_on_observed_states": 0.8286163522012578,
+          "states_changed_by_restriction": 96
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -551.714,
+          "success_rate": 0.172,
+          "mean_length": 190.778,
+          "reported_mean_return": -551.714,
+          "reported_success_rate": 0.172
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -235.348,
+          "success_rate": 0.06,
+          "mean_length": 196.09,
+          "delta_return": 316.36600000000004,
+          "policy_agreement_on_observed_states": 0.9805825242718447,
+          "greedy_prior_actions": 1
+        },
+        "absorbing_unknown": {
+          "mean_return": -173.26,
+          "success_rate": 0.0,
+          "mean_length": 200.0,
+          "delta_return": 378.45400000000006,
+          "policy_agreement_on_observed_states": 0.8640776699029126,
+          "converged": true,
+          "iterations": 1379
+        },
+        "restricted_policy": {
+          "mean_return": -173.26,
+          "success_rate": 0.0,
+          "mean_length": 200.0,
+          "delta_return": 378.45400000000006,
+          "policy_agreement_on_observed_states": 0.8640776699029126,
+          "states_changed_by_restriction": 0
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 1000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": -270.828,
+          "success_rate": 0.01,
+          "mean_length": 199.01,
+          "reported_mean_return": -270.828,
+          "reported_success_rate": 0.01
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": -159.816,
+          "success_rate": 0.004,
+          "mean_length": 199.392,
+          "delta_return": 111.01199999999997,
+          "policy_agreement_on_observed_states": 0.7712765957446809,
+          "greedy_prior_actions": 18
+        },
+        "absorbing_unknown": {
+          "mean_return": -171.23,
+          "success_rate": 0.012,
+          "mean_length": 199.154,
+          "delta_return": 99.59799999999998,
+          "policy_agreement_on_observed_states": 0.7446808510638298,
+          "converged": true,
+          "iterations": 1385
+        },
+        "restricted_policy": {
+          "mean_return": -171.706,
+          "success_rate": 0.012,
+          "mean_length": 199.154,
+          "delta_return": 99.12199999999999,
+          "policy_agreement_on_observed_states": 0.75,
+          "states_changed_by_restriction": 1
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 2500,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 73.484,
+          "success_rate": 0.914,
+          "mean_length": 41.454,
+          "reported_mean_return": 73.484,
+          "reported_success_rate": 0.914
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 85.128,
+          "success_rate": 0.962,
+          "mean_length": 32.278,
+          "delta_return": 11.644000000000005,
+          "policy_agreement_on_observed_states": 0.8201892744479495,
+          "greedy_prior_actions": 24
+        },
+        "absorbing_unknown": {
+          "mean_return": 86.312,
+          "success_rate": 0.966,
+          "mean_length": 31.456,
+          "delta_return": 12.828000000000003,
+          "policy_agreement_on_observed_states": 0.8391167192429022,
+          "converged": true,
+          "iterations": 1378
+        },
+        "restricted_policy": {
+          "mean_return": 86.312,
+          "success_rate": 0.966,
+          "mean_length": 31.456,
+          "delta_return": 12.828000000000003,
+          "policy_agreement_on_observed_states": 0.8422712933753943,
+          "states_changed_by_restriction": 1
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 5000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 43.45,
+          "success_rate": 0.92,
+          "mean_length": 88.866,
+          "reported_mean_return": 43.45,
+          "reported_success_rate": 0.92
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 43.418,
+          "success_rate": 0.92,
+          "mean_length": 88.898,
+          "delta_return": -0.03200000000000358,
+          "policy_agreement_on_observed_states": 0.8710462287104623,
+          "greedy_prior_actions": 20
+        },
+        "absorbing_unknown": {
+          "mean_return": 75.998,
+          "success_rate": 0.976,
+          "mean_length": 63.346,
+          "delta_return": 32.548,
+          "policy_agreement_on_observed_states": 0.8418491484184915,
+          "converged": true,
+          "iterations": 1368
+        },
+        "restricted_policy": {
+          "mean_return": 75.998,
+          "success_rate": 0.976,
+          "mean_length": 63.346,
+          "delta_return": 32.548,
+          "policy_agreement_on_observed_states": 0.829683698296837,
+          "states_changed_by_restriction": 70
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 10000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 137.248,
+          "success_rate": 0.96,
+          "mean_length": 41.01,
+          "reported_mean_return": 137.248,
+          "reported_success_rate": 0.96
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 129.578,
+          "success_rate": 0.942,
+          "mean_length": 44.524,
+          "delta_return": -7.6699999999999875,
+          "policy_agreement_on_observed_states": 0.9214659685863874,
+          "greedy_prior_actions": 19
+        },
+        "absorbing_unknown": {
+          "mean_return": 146.72,
+          "success_rate": 0.994,
+          "mean_length": 36.442,
+          "delta_return": 9.472000000000008,
+          "policy_agreement_on_observed_states": 0.8516579406631762,
+          "converged": true,
+          "iterations": 1372
+        },
+        "restricted_policy": {
+          "mean_return": 140.084,
+          "success_rate": 0.97,
+          "mean_length": 40.374,
+          "delta_return": 2.8360000000000127,
+          "policy_agreement_on_observed_states": 0.8638743455497382,
+          "states_changed_by_restriction": 73
+        }
+      },
+      {
+        "seed": 1024,
+        "n_transitions": 20000,
+        "planner_replay_matches_plan": true,
+        "primary": {
+          "mean_return": 143.0,
+          "success_rate": 0.974,
+          "mean_length": 38.058,
+          "reported_mean_return": 143.0,
+          "reported_success_rate": 0.974
+        },
+        "modal_prior": {
+          "prior_reward": -1.0,
+          "mean_return": 139.652,
+          "success_rate": 0.976,
+          "mean_length": 36.82,
+          "delta_return": -3.348000000000013,
+          "policy_agreement_on_observed_states": 0.9060240963855422,
+          "greedy_prior_actions": 30
+        },
+        "absorbing_unknown": {
+          "mean_return": 143.696,
+          "success_rate": 0.984,
+          "mean_length": 38.722,
+          "delta_return": 0.695999999999998,
+          "policy_agreement_on_observed_states": 0.8373493975903614,
+          "converged": true,
+          "iterations": 1372
+        },
+        "restricted_policy": {
+          "mean_return": 134.564,
+          "success_rate": 0.948,
+          "mean_length": 42.622,
+          "delta_return": -8.436000000000007,
+          "policy_agreement_on_observed_states": 0.8554216867469879,
+          "states_changed_by_restriction": 127
+        }
+      }
+    ],
+    "by_sample_size": {
+      "500": {
+        "n_seeds": 5,
+        "primary_return": -224.90119999999996,
+        "primary_success": 0.08360000000000001,
+        "primary_length": 192.3108,
+        "modal_return": -240.834,
+        "modal_success": 0.0616,
+        "modal_length": 193.45239999999998,
+        "modal_delta": -15.932799999999997,
+        "modal_delta_sd": 218.1426773219766,
+        "modal_agreement": 0.8217556025987299,
+        "absorbing_return": -156.36520000000002,
+        "absorbing_success": 0.017599999999999998,
+        "absorbing_length": 198.5636,
+        "absorbing_delta": 68.53600000000002,
+        "absorbing_delta_sd": 173.6217279202117,
+        "absorbing_agreement": 0.9055627867278353,
+        "restricted_return": -156.4252,
+        "restricted_success": 0.0232,
+        "restricted_length": 198.3604,
+        "restricted_delta": 68.47600000000001,
+        "restricted_delta_sd": 173.47233498745558,
+        "restricted_agreement": 0.8736213947864433,
+        "restricted_states_changed": 12.8,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      },
+      "1000": {
+        "n_seeds": 5,
+        "primary_return": -102.90079999999998,
+        "primary_success": 0.35000000000000003,
+        "primary_length": 157.3944,
+        "modal_return": -65.1232,
+        "modal_success": 0.378,
+        "modal_length": 150.06959999999998,
+        "modal_delta": 37.77759999999999,
+        "modal_delta_sd": 49.16043064091281,
+        "modal_agreement": 0.7891808640024125,
+        "absorbing_return": -90.79760000000002,
+        "absorbing_success": 0.3168,
+        "absorbing_length": 164.5368,
+        "absorbing_delta": 12.103199999999994,
+        "absorbing_delta_sd": 53.93712981981892,
+        "absorbing_agreement": 0.9139707533944186,
+        "restricted_return": -91.4556,
+        "restricted_success": 0.3168,
+        "restricted_length": 164.5368,
+        "restricted_delta": 11.445199999999996,
+        "restricted_delta_sd": 53.81166659006204,
+        "restricted_agreement": 0.8381694833202141,
+        "restricted_states_changed": 21.0,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      },
+      "2500": {
+        "n_seeds": 5,
+        "primary_return": 9.3248,
+        "primary_success": 0.7552000000000001,
+        "primary_length": 101.9308,
+        "modal_return": 12.3644,
+        "modal_success": 0.7687999999999999,
+        "modal_length": 95.41799999999999,
+        "modal_delta": 3.039600000000001,
+        "modal_delta_sd": 20.529197470919314,
+        "modal_agreement": 0.8042221430436033,
+        "absorbing_return": 15.4744,
+        "absorbing_success": 0.7891999999999999,
+        "absorbing_length": 95.4884,
+        "absorbing_delta": 6.1496,
+        "absorbing_delta_sd": 9.965120511062574,
+        "absorbing_agreement": 0.8703304079690586,
+        "restricted_return": 15.358800000000002,
+        "restricted_success": 0.7896000000000001,
+        "restricted_length": 95.4008,
+        "restricted_delta": 6.0340000000000025,
+        "restricted_delta_sd": 9.923515606880459,
+        "restricted_agreement": 0.7752181152190938,
+        "restricted_states_changed": 40.6,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      },
+      "5000": {
+        "n_seeds": 5,
+        "primary_return": 62.3732,
+        "primary_success": 0.8388,
+        "primary_length": 71.2028,
+        "modal_return": 55.8948,
+        "modal_success": 0.8300000000000001,
+        "modal_length": 77.00240000000001,
+        "modal_delta": -6.478399999999998,
+        "modal_delta_sd": 12.188283669163596,
+        "modal_agreement": 0.801037184971845,
+        "absorbing_return": 63.37479999999999,
+        "absorbing_success": 0.8615999999999999,
+        "absorbing_length": 70.2668,
+        "absorbing_delta": 1.0015999999999976,
+        "absorbing_delta_sd": 29.548446774746047,
+        "absorbing_agreement": 0.8244816305209218,
+        "restricted_return": 62.4828,
+        "restricted_success": 0.8568,
+        "restricted_length": 70.7664,
+        "restricted_delta": 0.10960000000000036,
+        "restricted_delta_sd": 31.623668680278065,
+        "restricted_agreement": 0.7665608914898447,
+        "restricted_states_changed": 74.2,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      },
+      "10000": {
+        "n_seeds": 5,
+        "primary_return": 111.79360000000001,
+        "primary_success": 0.976,
+        "primary_length": 47.7888,
+        "modal_return": 94.5112,
+        "modal_success": 0.9096,
+        "modal_length": 55.5172,
+        "modal_delta": -17.282400000000003,
+        "modal_delta_sd": 43.511593682603724,
+        "modal_agreement": 0.8421371679821175,
+        "absorbing_return": 123.17880000000002,
+        "absorbing_success": 0.9836,
+        "absorbing_length": 39.428000000000004,
+        "absorbing_delta": 11.385200000000003,
+        "absorbing_delta_sd": 21.874461300795502,
+        "absorbing_agreement": 0.8862330180197435,
+        "restricted_return": 121.8516,
+        "restricted_success": 0.9788,
+        "restricted_length": 40.2144,
+        "restricted_delta": 10.058000000000003,
+        "restricted_delta_sd": 22.218176207780875,
+        "restricted_agreement": 0.8334921028576051,
+        "restricted_states_changed": 89.4,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      },
+      "20000": {
+        "n_seeds": 5,
+        "primary_return": 139.7176,
+        "primary_success": 0.99,
+        "primary_length": 30.585999999999995,
+        "modal_return": 138.5288,
+        "modal_success": 0.9888,
+        "modal_length": 30.584000000000003,
+        "modal_delta": -1.1888000000000034,
+        "modal_delta_sd": 2.0476574908905234,
+        "modal_agreement": 0.8683004389528375,
+        "absorbing_return": 138.2012,
+        "absorbing_success": 0.9875999999999999,
+        "absorbing_length": 31.6332,
+        "absorbing_delta": -1.5163999999999986,
+        "absorbing_delta_sd": 2.4389331274145336,
+        "absorbing_agreement": 0.8575807698271196,
+        "restricted_return": 136.25759999999997,
+        "restricted_success": 0.9803999999999998,
+        "restricted_length": 32.4688,
+        "restricted_delta": -3.460000000000002,
+        "restricted_delta_sd": 3.5181867488807397,
+        "restricted_agreement": 0.8168804125971498,
+        "restricted_states_changed": 123.8,
+        "all_planner_replays_match": true,
+        "all_absorbing_converged": true
+      }
+    }
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "requirement": "at least five independent training/planning seeds per method",
+  "expected_seeds": {
+    "vi": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "ql": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "rf": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ]
+  },
+  "counts": {
+    "vi": 5,
+    "ql": 5,
+    "rf": 5
+  },
+  "missing": {
+    "vi": [],
+    "ql": [],
+    "rf": []
+  },
+  "complete": true,
+  "distinct_policy_hashes": {
+    "vi": 5,
+    "ql": 5,
+    "rf": 5
+  },
+  "runs": {
+    "vi": [
+      {
+        "method": "vi",
+        "label": "Value Iteration",
+        "run_id": "vi_plan_seed42",
+        "seed": 42,
+        "seed_kind": "planning seed (initial V + tie-breaking)",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-06,
+          "tie_tol": 1e-09,
+          "init_method": "uniform",
+          "init_scale": 1.0
+        },
+        "episodes_trained": 0,
+        "convergence_status": "converged: final Bellman residual below theta",
+        "planning_iterations": 44,
+        "final_bellman_residual": 9.693758045159484e-07,
+        "states_with_tied_actions": 0,
+        "training_wall_time_s": 0.9457,
+        "checkpoint_path": "experiments/official_bonus/checkpoints/vi_plan_seed42.npz",
+        "checkpoint_sha256": "74f2902d32dea54926a2e9012e0a249af303171ed466d077a94b0b01cb8561fa",
+        "policy_value_hash": {
+          "policy": "eb58835d23512de3de821ae6b4b9cfacff721126f516257a8f53513bfa8220ad",
+          "V": "60c406e1bfdb236869bb08012ab3f37e0c94c4a1cd25e40b30b02886d9e81354",
+          "policy_hash": "7a89c43e71cb1421148f2b76b742f50a6da5a37394a951e04548923416e52346"
+        },
+        "origin": "newly planned for the official bonus"
+      },
+      {
+        "method": "vi",
+        "label": "Value Iteration",
+        "run_id": "vi_plan_seed123",
+        "seed": 123,
+        "seed_kind": "planning seed (initial V + tie-breaking)",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-06,
+          "tie_tol": 1e-09,
+          "init_method": "uniform",
+          "init_scale": 1.0
+        },
+        "episodes_trained": 0,
+        "convergence_status": "converged: final Bellman residual below theta",
+        "planning_iterations": 44,
+        "final_bellman_residual": 9.665958771165606e-07,
+        "states_with_tied_actions": 0,
+        "training_wall_time_s": 0.9642,
+        "checkpoint_path": "experiments/official_bonus/checkpoints/vi_plan_seed123.npz",
+        "checkpoint_sha256": "a5d1ec978a7ab843cc9fdd9ea887fddca599aa8e70a0bfad5e533aec63a924bc",
+        "policy_value_hash": {
+          "policy": "eb58835d23512de3de821ae6b4b9cfacff721126f516257a8f53513bfa8220ad",
+          "V": "1385eadb988f4808c17ce37964a15b39040d39a2b3938c9e8ddd3266bff6f399",
+          "policy_hash": "72063db943631aad309fb0e9b9a21af10552afe06f15ed665815d1f6aca88723"
+        },
+        "origin": "newly planned for the official bonus"
+      },
+      {
+        "method": "vi",
+        "label": "Value Iteration",
+        "run_id": "vi_plan_seed456",
+        "seed": 456,
+        "seed_kind": "planning seed (initial V + tie-breaking)",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-06,
+          "tie_tol": 1e-09,
+          "init_method": "uniform",
+          "init_scale": 1.0
+        },
+        "episodes_trained": 0,
+        "convergence_status": "converged: final Bellman residual below theta",
+        "planning_iterations": 44,
+        "final_bellman_residual": 9.690321860489348e-07,
+        "states_with_tied_actions": 0,
+        "training_wall_time_s": 0.9609,
+        "checkpoint_path": "experiments/official_bonus/checkpoints/vi_plan_seed456.npz",
+        "checkpoint_sha256": "dba7ee61497add92e1bf3790e5d00d6a407365690feafa4113ce81a405c5f4b6",
+        "policy_value_hash": {
+          "policy": "eb58835d23512de3de821ae6b4b9cfacff721126f516257a8f53513bfa8220ad",
+          "V": "e004c9dcf5a4284816d93d78623390c3fae65ce17b773c8f84c1d140a2688194",
+          "policy_hash": "e8035f86dd5acfc354c14b53010dbb2b331272dd15445cd31633d2201f890455"
+        },
+        "origin": "newly planned for the official bonus"
+      },
+      {
+        "method": "vi",
+        "label": "Value Iteration",
+        "run_id": "vi_plan_seed789",
+        "seed": 789,
+        "seed_kind": "planning seed (initial V + tie-breaking)",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-06,
+          "tie_tol": 1e-09,
+          "init_method": "uniform",
+          "init_scale": 1.0
+        },
+        "episodes_trained": 0,
+        "convergence_status": "converged: final Bellman residual below theta",
+        "planning_iterations": 44,
+        "final_bellman_residual": 9.665758540222669e-07,
+        "states_with_tied_actions": 0,
+        "training_wall_time_s": 0.9516,
+        "checkpoint_path": "experiments/official_bonus/checkpoints/vi_plan_seed789.npz",
+        "checkpoint_sha256": "7744c5fd4faaf211479987b5ba89d1d460a17df708fc13a92cff1886bb7a6ef2",
+        "policy_value_hash": {
+          "policy": "eb58835d23512de3de821ae6b4b9cfacff721126f516257a8f53513bfa8220ad",
+          "V": "bf64d56503edc53880aeb36c7138bd32cbaf4596ba46919eed56fea92e29ad52",
+          "policy_hash": "333bc5619991b45b1140fd3fe1c94499eaca72385170c9d81c1efd48de08f9b0"
+        },
+        "origin": "newly planned for the official bonus"
+      },
+      {
+        "method": "vi",
+        "label": "Value Iteration",
+        "run_id": "vi_plan_seed1024",
+        "seed": 1024,
+        "seed_kind": "planning seed (initial V + tie-breaking)",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-06,
+          "tie_tol": 1e-09,
+          "init_method": "uniform",
+          "init_scale": 1.0
+        },
+        "episodes_trained": 0,
+        "convergence_status": "converged: final Bellman residual below theta",
+        "planning_iterations": 44,
+        "final_bellman_residual": 9.68858529404315e-07,
+        "states_with_tied_actions": 0,
+        "training_wall_time_s": 0.9613,
+        "checkpoint_path": "experiments/official_bonus/checkpoints/vi_plan_seed1024.npz",
+        "checkpoint_sha256": "f2fccfdb8ad9e73192d5b774a907b1ce3d21c49f01f55daebbe0198f9d873307",
+        "policy_value_hash": {
+          "policy": "eb58835d23512de3de821ae6b4b9cfacff721126f516257a8f53513bfa8220ad",
+          "V": "22964b6a8b3e2513faeaa09beb8c970cca8c22f7312730e048f4ed5e069b34f6",
+          "policy_hash": "0de4defa79ad67d90c637c463eb88f8ac26057e056a5c8af25bb5b2a333ea1e9"
+        },
+        "origin": "newly planned for the official bonus"
+      }
+    ],
+    "ql": [
+      {
+        "method": "ql",
+        "label": "Q-Learning",
+        "run_id": "ql_seed42",
+        "seed": 42,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.01,
+          "epsilon_decay": 0.999,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "final_epsilon": 0.01,
+        "convergence_status": "completed: full episode budget; epsilon reached minimum",
+        "training_wall_time_s": 2.2954,
+        "mean_return_last100_training_episodes": 152.28,
+        "checkpoint_path": "experiments/checkpoints/ql_seed42.npz",
+        "checkpoint_sha256": "5315e0b345d0a89dcae5ee7cd955360d554935312e7b8094867fa5d806669ccf",
+        "policy_value_hash": {
+          "Q": "bcb3401e3cf0f0dd7da980b0bafc546362ec2f566e8595a6eeee242c077a4c2b",
+          "policy_hash": "38ee6ee5b25b1f1fda421e1cb4b2fb2271be8acc3e82fe9c54b1c33fe8083acb"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "ql",
+        "label": "Q-Learning",
+        "run_id": "ql_seed123",
+        "seed": 123,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.01,
+          "epsilon_decay": 0.999,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "final_epsilon": 0.01,
+        "convergence_status": "completed: full episode budget; epsilon reached minimum",
+        "training_wall_time_s": 2.2215,
+        "mean_return_last100_training_episodes": 138.32,
+        "checkpoint_path": "experiments/checkpoints/ql_seed123.npz",
+        "checkpoint_sha256": "03a03d0bb1267c52afde61adbeb9c89040608e5073978bc7e6d0a5b9910671bd",
+        "policy_value_hash": {
+          "Q": "38f8af92324f2feae75505f4d1e9457e7539f4e90de369e75a8cf48972c69dff",
+          "policy_hash": "9755fb36e61028b8671a2258f33ae8ab387125777ec45f35581396f6addeae12"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "ql",
+        "label": "Q-Learning",
+        "run_id": "ql_seed456",
+        "seed": 456,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.01,
+          "epsilon_decay": 0.999,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "final_epsilon": 0.01,
+        "convergence_status": "completed: full episode budget; epsilon reached minimum",
+        "training_wall_time_s": 2.1241,
+        "mean_return_last100_training_episodes": 138.15,
+        "checkpoint_path": "experiments/checkpoints/ql_seed456.npz",
+        "checkpoint_sha256": "9b4efcd818e6e1dba6ec3af2ebcd9773433b7b9fdef2495a35c701316a4dc407",
+        "policy_value_hash": {
+          "Q": "adcfdc857098ff4a0dd85683286192fc7e57d9f1a888877606c84a5a92af1a3c",
+          "policy_hash": "5be323fd8b2f1039858d2ed2a7bf58739f5d4070549501519fad2f89edbd71cb"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "ql",
+        "label": "Q-Learning",
+        "run_id": "ql_seed789",
+        "seed": 789,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.01,
+          "epsilon_decay": 0.999,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "final_epsilon": 0.01,
+        "convergence_status": "completed: full episode budget; epsilon reached minimum",
+        "training_wall_time_s": 2.1761,
+        "mean_return_last100_training_episodes": 137.98,
+        "checkpoint_path": "experiments/checkpoints/ql_seed789.npz",
+        "checkpoint_sha256": "ce46a808ed22258463af04201f90486ef673aa03c1bd61489e34215f1ec3642f",
+        "policy_value_hash": {
+          "Q": "28e39e3d6ef0daac1069c4e47646e6708dcf789ec95680dba513ef34f41755c5",
+          "policy_hash": "31d183b31a51cde571686b845bad73533019169569e93b7bf190f94a351b3c83"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "ql",
+        "label": "Q-Learning",
+        "run_id": "ql_seed1024",
+        "seed": 1024,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.01,
+          "epsilon_decay": 0.999,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "final_epsilon": 0.01,
+        "convergence_status": "completed: full episode budget; epsilon reached minimum",
+        "training_wall_time_s": 2.8553,
+        "mean_return_last100_training_episodes": 152.34,
+        "checkpoint_path": "experiments/checkpoints/ql_seed1024.npz",
+        "checkpoint_sha256": "0c0de132fc7ec11742ec8737fd11d595611fc43f329a4aff7761e0b1f920fbff",
+        "policy_value_hash": {
+          "Q": "a2858b5838fe919a7efb0947e84821bd0a06eaaced51fcd8efa2da2ed8ba3583",
+          "policy_hash": "6d420dedbe504c81ff54b5e44bce4532fd76c4972472cc569170bdbd50892b71"
+        },
+        "origin": "reused from the original baseline experiment"
+      }
+    ],
+    "rf": [
+      {
+        "method": "rf",
+        "label": "REINFORCE",
+        "run_id": "rf_seed42",
+        "seed": 42,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "encoding": "onehot",
+          "input_dim": 105,
+          "hidden_size": 128,
+          "lr": 0.001,
+          "gamma": 0.99,
+          "entropy_beta": 0.01,
+          "batch_episodes": 10,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "convergence_status": "completed: full episode budget (fixed-length policy gradient, no convergence criterion)",
+        "training_wall_time_s": 16.763,
+        "mean_return_last100_training_episodes": 119.24,
+        "checkpoint_path": "experiments/checkpoints/rf_seed42.npz",
+        "checkpoint_sha256": "770097aa1b61358ab2d2ba0309d0a05045089cd48bfeefd7bff603a2b5208fd3",
+        "policy_value_hash": {
+          "W1": "93c2b61dcf5339d586580bd6d4b89114ecb58045319a61d9df1d779ac4bd0782",
+          "b1": "721d8d247b69fec1ccaae21486ede6c62e0d3b444fcc9d63fcaa6e7079ec1a1a",
+          "W2": "393c18991d67ac35efebe0414079074a4460343c5acd8c3d986d1d810a0a9509",
+          "b2": "a32da10f9cb6e38a53ec7c081e7dd52b2333a5a11d685c2218f3ee24277f3605",
+          "policy_hash": "37e5a88e5084b4dc23f8cbdff893c52e741cf23acf64665b2c7a29db7f1d02ce"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "rf",
+        "label": "REINFORCE",
+        "run_id": "rf_seed123",
+        "seed": 123,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "encoding": "onehot",
+          "input_dim": 105,
+          "hidden_size": 128,
+          "lr": 0.001,
+          "gamma": 0.99,
+          "entropy_beta": 0.01,
+          "batch_episodes": 10,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "convergence_status": "completed: full episode budget (fixed-length policy gradient, no convergence criterion)",
+        "training_wall_time_s": 13.7689,
+        "mean_return_last100_training_episodes": 120.07,
+        "checkpoint_path": "experiments/checkpoints/rf_seed123.npz",
+        "checkpoint_sha256": "c74f509bff8ee24120b15d384af0dbcfc723dd5da4a5c8e148f672eebc00a2cb",
+        "policy_value_hash": {
+          "W1": "587ba677432132ead4d4134b209a2ee89d1f923719b089b9dd65bb978caeac87",
+          "b1": "8682610a8bcb4c6c280d0154d743df9ad5a435c3ee3e1df4df324ca3fc6ccdb5",
+          "W2": "6c73050d16bd3f70d7f3062c0ba0eb19fef34b7e01f44994045864709409c3bd",
+          "b2": "1614bc33eb3285f75d2ca7dae15c7e68f2e6cbccf38240d1a52ef190ce8dc651",
+          "policy_hash": "7b7adc93dc4fb38361420023821271266e2ac756697a72f7208964ed91943173"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "rf",
+        "label": "REINFORCE",
+        "run_id": "rf_seed456",
+        "seed": 456,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "encoding": "onehot",
+          "input_dim": 105,
+          "hidden_size": 128,
+          "lr": 0.001,
+          "gamma": 0.99,
+          "entropy_beta": 0.01,
+          "batch_episodes": 10,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "convergence_status": "completed: full episode budget (fixed-length policy gradient, no convergence criterion)",
+        "training_wall_time_s": 12.0524,
+        "mean_return_last100_training_episodes": 120.84,
+        "checkpoint_path": "experiments/checkpoints/rf_seed456.npz",
+        "checkpoint_sha256": "9f83d967be6535e3bae36bd1d5662f8634cc683fe84f6028a09312b792857bc4",
+        "policy_value_hash": {
+          "W1": "fb899e13f76f3b1d0fd24e1f3a17eb3a00f0c0a43f875f7c1a20ee6b2e9e278a",
+          "b1": "fb06c8451ac804bf1c3a8a4f9119fe8d07d23172aa8f10ffd0bfed0f7f4dc989",
+          "W2": "e5d99ca1dd0e94a8909de77016d207e06df33c5d69cb8bdb75ebea0b0e506c50",
+          "b2": "76c7afa5c1e64b5bc8e95c6422ee0cd2ea0df42bc55a145640f567d4a352ec17",
+          "policy_hash": "301e11c6dcfc353dfd7439305c0bebc71084a05fd1e58e69f225f1b848323edd"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "rf",
+        "label": "REINFORCE",
+        "run_id": "rf_seed789",
+        "seed": 789,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "encoding": "onehot",
+          "input_dim": 105,
+          "hidden_size": 128,
+          "lr": 0.001,
+          "gamma": 0.99,
+          "entropy_beta": 0.01,
+          "batch_episodes": 10,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "convergence_status": "completed: full episode budget (fixed-length policy gradient, no convergence criterion)",
+        "training_wall_time_s": 11.7544,
+        "mean_return_last100_training_episodes": 119.79,
+        "checkpoint_path": "experiments/checkpoints/rf_seed789.npz",
+        "checkpoint_sha256": "3f3ae9c4fec69819b5c888fe79a818bf99b1a788fc9b2654e17accbc8fe4ad82",
+        "policy_value_hash": {
+          "W1": "1743ea106094b9ea9d64825fc7393b7981a2f4be06f54d687ac4500cd62bc63d",
+          "b1": "868202be62d54756435d1ec0267429910d50a00307252c72694b63aeb74c7fb9",
+          "W2": "23221f1c97802534c30f73fe5144e4aad773e5b993e271d5b709fc4befdfb2f5",
+          "b2": "738a6843981b6aa977c3de3bfeb7225c9a847be2e44e336972bbb43d427e63ca",
+          "policy_hash": "a8a7de781afe8ef05f59de4f638ff979c93fc2af4f96b9cdac446a906478af2e"
+        },
+        "origin": "reused from the original baseline experiment"
+      },
+      {
+        "method": "rf",
+        "label": "REINFORCE",
+        "run_id": "rf_seed1024",
+        "seed": 1024,
+        "seed_kind": "training seed",
+        "training_environment": {
+          "condition": "original",
+          "grid": "10x10 fixed map (16 walls, 5 treasures, 2 traps)",
+          "slip_prob": 0.1,
+          "start": [
+            0,
+            0
+          ],
+          "rewards": {
+            "goal": 100.0,
+            "treasure": 20.0,
+            "trap": -15.0,
+            "step": -1.0
+          },
+          "max_steps": 200,
+          "gamma": 0.99
+        },
+        "hyperparameters": {
+          "encoding": "onehot",
+          "input_dim": 105,
+          "hidden_size": 128,
+          "lr": 0.001,
+          "gamma": 0.99,
+          "entropy_beta": 0.01,
+          "batch_episodes": 10,
+          "num_episodes": 5000
+        },
+        "episodes_trained": 5000,
+        "convergence_status": "completed: full episode budget (fixed-length policy gradient, no convergence criterion)",
+        "training_wall_time_s": 12.8332,
+        "mean_return_last100_training_episodes": 119.31,
+        "checkpoint_path": "experiments/checkpoints/rf_seed1024.npz",
+        "checkpoint_sha256": "7480eaee8454041aa89b00ba8c98b6baaef161ed42a968e9a74cb03aaf139c3e",
+        "policy_value_hash": {
+          "W1": "e745e004b70663f4f70a67b7783fcf65e2c1848b8c353e5258e988f032fc5e2f",
+          "b1": "f99a149b57ff1cb3a96c2fe4bbe68452e6c7e68a13407c760c2f31a2e3f347aa",
+          "W2": "5c67d0c2a3915662642a3d1a1a11383238d24db7409c1e087f29f155a613cf2a",
+          "b2": "a77a4528eb9f415f47cd1428125a06ecdacd3754c4d8b3ff31dc6747b9eadf2c",
+          "policy_hash": "55a89750d1de33bbfb3c3402ca06b06d4104d7472c5ee95ad3f647f5266b79f0"
+        },
+        "origin": "reused from the original baseline experiment"
+      }
+    ]
+  },
+  "notes": [
+    "Q-Learning and REINFORCE runs are reused unchanged from the original baseline experiment (experiments/checkpoints, Nov 2026).",
+    "Value Iteration has no training seed.  Its five runs are seeded planning runs: different initial value tables and seed-controlled tie-breaking, on the original model only.",
+    "Evaluation seed blocks are not counted as training runs."
+  ]
+}

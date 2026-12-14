@@ -1,0 +1,1064 @@
+{
+  "label": "coverage denominators, recomputed from the saved datasets",
+  "rows": [
+    {
+      "seed": 42,
+      "n_transitions": 500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 105,
+        "states_any_role": 106,
+        "states_any_role_times_actions": 424,
+        "source_states_times_actions": 420
+      },
+      "numerators": {
+        "states_any_role": 106,
+        "observed_state_action_pairs": 259
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.033125,
+        "state_action_coverage_fraction": 0.6108490566037735
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6166666666666667
+      },
+      "reported": {
+        "state_coverage_fraction": 0.033125,
+        "state_action_coverage_fraction": 0.6108490566037735,
+        "model_state_action_coverage_fraction": 0.6166666666666667,
+        "observed_state_action_pairs": 259,
+        "unique_states_any_role": 106,
+        "unobserved_state_action_pairs_in_observed_states": 161
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 161,
+        "counted_against_declared_states": 12541
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 42,
+      "n_transitions": 1000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 134,
+        "states_any_role": 135,
+        "states_any_role_times_actions": 540,
+        "source_states_times_actions": 536
+      },
+      "numerators": {
+        "states_any_role": 135,
+        "observed_state_action_pairs": 354
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0421875,
+        "state_action_coverage_fraction": 0.6555555555555556
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6604477611940298
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0421875,
+        "state_action_coverage_fraction": 0.6555555555555556,
+        "model_state_action_coverage_fraction": 0.6604477611940298,
+        "observed_state_action_pairs": 354,
+        "unique_states_any_role": 135,
+        "unobserved_state_action_pairs_in_observed_states": 182
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 182,
+        "counted_against_declared_states": 12446
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 42,
+      "n_transitions": 2500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 190,
+        "states_any_role": 193,
+        "states_any_role_times_actions": 772,
+        "source_states_times_actions": 760
+      },
+      "numerators": {
+        "states_any_role": 193,
+        "observed_state_action_pairs": 532
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0603125,
+        "state_action_coverage_fraction": 0.689119170984456
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0603125,
+        "state_action_coverage_fraction": 0.689119170984456,
+        "model_state_action_coverage_fraction": 0.7,
+        "observed_state_action_pairs": 532,
+        "unique_states_any_role": 193,
+        "unobserved_state_action_pairs_in_observed_states": 228
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 228,
+        "counted_against_declared_states": 12268
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 42,
+      "n_transitions": 5000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 416,
+        "states_any_role": 422,
+        "states_any_role_times_actions": 1688,
+        "source_states_times_actions": 1664
+      },
+      "numerators": {
+        "states_any_role": 422,
+        "observed_state_action_pairs": 1096
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.131875,
+        "state_action_coverage_fraction": 0.6492890995260664
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6586538461538461
+      },
+      "reported": {
+        "state_coverage_fraction": 0.131875,
+        "state_action_coverage_fraction": 0.6492890995260664,
+        "model_state_action_coverage_fraction": 0.6586538461538461,
+        "observed_state_action_pairs": 1096,
+        "unique_states_any_role": 422,
+        "unobserved_state_action_pairs_in_observed_states": 568
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 568,
+        "counted_against_declared_states": 11704
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 42,
+      "n_transitions": 10000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 632,
+        "states_any_role": 643,
+        "states_any_role_times_actions": 2572,
+        "source_states_times_actions": 2528
+      },
+      "numerators": {
+        "states_any_role": 643,
+        "observed_state_action_pairs": 1753
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.2009375,
+        "state_action_coverage_fraction": 0.6815707620528771
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6934335443037974
+      },
+      "reported": {
+        "state_coverage_fraction": 0.2009375,
+        "state_action_coverage_fraction": 0.6815707620528771,
+        "model_state_action_coverage_fraction": 0.6934335443037974,
+        "observed_state_action_pairs": 1753,
+        "unique_states_any_role": 643,
+        "unobserved_state_action_pairs_in_observed_states": 775
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 775,
+        "counted_against_declared_states": 11047
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 42,
+      "n_transitions": 20000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 830,
+        "states_any_role": 847,
+        "states_any_role_times_actions": 3388,
+        "source_states_times_actions": 3320
+      },
+      "numerators": {
+        "states_any_role": 847,
+        "observed_state_action_pairs": 2377
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.2646875,
+        "state_action_coverage_fraction": 0.7015938606847698
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7159638554216867
+      },
+      "reported": {
+        "state_coverage_fraction": 0.2646875,
+        "state_action_coverage_fraction": 0.7015938606847698,
+        "model_state_action_coverage_fraction": 0.7159638554216867,
+        "observed_state_action_pairs": 2377,
+        "unique_states_any_role": 847,
+        "unobserved_state_action_pairs_in_observed_states": 943
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 943,
+        "counted_against_declared_states": 10423
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 105,
+        "states_any_role": 105,
+        "states_any_role_times_actions": 420,
+        "source_states_times_actions": 420
+      },
+      "numerators": {
+        "states_any_role": 105,
+        "observed_state_action_pairs": 245
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0328125,
+        "state_action_coverage_fraction": 0.5833333333333334
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.5833333333333334
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0328125,
+        "state_action_coverage_fraction": 0.5833333333333334,
+        "model_state_action_coverage_fraction": 0.5833333333333334,
+        "observed_state_action_pairs": 245,
+        "unique_states_any_role": 105,
+        "unobserved_state_action_pairs_in_observed_states": 175
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 175,
+        "counted_against_declared_states": 12555
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 1000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 191,
+        "states_any_role": 194,
+        "states_any_role_times_actions": 776,
+        "source_states_times_actions": 764
+      },
+      "numerators": {
+        "states_any_role": 194,
+        "observed_state_action_pairs": 439
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.060625,
+        "state_action_coverage_fraction": 0.5657216494845361
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.574607329842932
+      },
+      "reported": {
+        "state_coverage_fraction": 0.060625,
+        "state_action_coverage_fraction": 0.5657216494845361,
+        "model_state_action_coverage_fraction": 0.574607329842932,
+        "observed_state_action_pairs": 439,
+        "unique_states_any_role": 194,
+        "unobserved_state_action_pairs_in_observed_states": 325
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 325,
+        "counted_against_declared_states": 12361
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 2500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 300,
+        "states_any_role": 305,
+        "states_any_role_times_actions": 1220,
+        "source_states_times_actions": 1200
+      },
+      "numerators": {
+        "states_any_role": 305,
+        "observed_state_action_pairs": 774
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0953125,
+        "state_action_coverage_fraction": 0.6344262295081967
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.645
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0953125,
+        "state_action_coverage_fraction": 0.6344262295081967,
+        "model_state_action_coverage_fraction": 0.645,
+        "observed_state_action_pairs": 774,
+        "unique_states_any_role": 305,
+        "unobserved_state_action_pairs_in_observed_states": 426
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 426,
+        "counted_against_declared_states": 12026
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 5000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 495,
+        "states_any_role": 501,
+        "states_any_role_times_actions": 2004,
+        "source_states_times_actions": 1980
+      },
+      "numerators": {
+        "states_any_role": 501,
+        "observed_state_action_pairs": 1271
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.1565625,
+        "state_action_coverage_fraction": 0.6342315369261478
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6419191919191919
+      },
+      "reported": {
+        "state_coverage_fraction": 0.1565625,
+        "state_action_coverage_fraction": 0.6342315369261478,
+        "model_state_action_coverage_fraction": 0.6419191919191919,
+        "observed_state_action_pairs": 1271,
+        "unique_states_any_role": 501,
+        "unobserved_state_action_pairs_in_observed_states": 709
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 709,
+        "counted_against_declared_states": 11529
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 10000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 731,
+        "states_any_role": 742,
+        "states_any_role_times_actions": 2968,
+        "source_states_times_actions": 2924
+      },
+      "numerators": {
+        "states_any_role": 742,
+        "observed_state_action_pairs": 2033
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.231875,
+        "state_action_coverage_fraction": 0.6849730458221024
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.695280437756498
+      },
+      "reported": {
+        "state_coverage_fraction": 0.231875,
+        "state_action_coverage_fraction": 0.6849730458221024,
+        "model_state_action_coverage_fraction": 0.695280437756498,
+        "observed_state_action_pairs": 2033,
+        "unique_states_any_role": 742,
+        "unobserved_state_action_pairs_in_observed_states": 891
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 891,
+        "counted_against_declared_states": 10767
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 123,
+      "n_transitions": 20000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 907,
+        "states_any_role": 921,
+        "states_any_role_times_actions": 3684,
+        "source_states_times_actions": 3628
+      },
+      "numerators": {
+        "states_any_role": 921,
+        "observed_state_action_pairs": 2631
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.2878125,
+        "state_action_coverage_fraction": 0.7141693811074918
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7251929437706726
+      },
+      "reported": {
+        "state_coverage_fraction": 0.2878125,
+        "state_action_coverage_fraction": 0.7141693811074918,
+        "model_state_action_coverage_fraction": 0.7251929437706726,
+        "observed_state_action_pairs": 2631,
+        "unique_states_any_role": 921,
+        "unobserved_state_action_pairs_in_observed_states": 997
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 997,
+        "counted_against_declared_states": 10169
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 91,
+        "states_any_role": 93,
+        "states_any_role_times_actions": 372,
+        "source_states_times_actions": 364
+      },
+      "numerators": {
+        "states_any_role": 93,
+        "observed_state_action_pairs": 222
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0290625,
+        "state_action_coverage_fraction": 0.5967741935483871
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6098901098901099
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0290625,
+        "state_action_coverage_fraction": 0.5967741935483871,
+        "model_state_action_coverage_fraction": 0.6098901098901099,
+        "observed_state_action_pairs": 222,
+        "unique_states_any_role": 93,
+        "unobserved_state_action_pairs_in_observed_states": 142
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 142,
+        "counted_against_declared_states": 12578
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 1000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 164,
+        "states_any_role": 166,
+        "states_any_role_times_actions": 664,
+        "source_states_times_actions": 656
+      },
+      "numerators": {
+        "states_any_role": 166,
+        "observed_state_action_pairs": 411
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.051875,
+        "state_action_coverage_fraction": 0.6189759036144579
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6265243902439024
+      },
+      "reported": {
+        "state_coverage_fraction": 0.051875,
+        "state_action_coverage_fraction": 0.6189759036144579,
+        "model_state_action_coverage_fraction": 0.6265243902439024,
+        "observed_state_action_pairs": 411,
+        "unique_states_any_role": 166,
+        "unobserved_state_action_pairs_in_observed_states": 245
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 245,
+        "counted_against_declared_states": 12389
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 2500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 339,
+        "states_any_role": 342,
+        "states_any_role_times_actions": 1368,
+        "source_states_times_actions": 1356
+      },
+      "numerators": {
+        "states_any_role": 342,
+        "observed_state_action_pairs": 852
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.106875,
+        "state_action_coverage_fraction": 0.6228070175438597
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6283185840707964
+      },
+      "reported": {
+        "state_coverage_fraction": 0.106875,
+        "state_action_coverage_fraction": 0.6228070175438597,
+        "model_state_action_coverage_fraction": 0.6283185840707964,
+        "observed_state_action_pairs": 852,
+        "unique_states_any_role": 342,
+        "unobserved_state_action_pairs_in_observed_states": 504
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 504,
+        "counted_against_declared_states": 11948
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 5000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 466,
+        "states_any_role": 471,
+        "states_any_role_times_actions": 1884,
+        "source_states_times_actions": 1864
+      },
+      "numerators": {
+        "states_any_role": 471,
+        "observed_state_action_pairs": 1236
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.1471875,
+        "state_action_coverage_fraction": 0.6560509554140127
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6630901287553648
+      },
+      "reported": {
+        "state_coverage_fraction": 0.1471875,
+        "state_action_coverage_fraction": 0.6560509554140127,
+        "model_state_action_coverage_fraction": 0.6630901287553648,
+        "observed_state_action_pairs": 1236,
+        "unique_states_any_role": 471,
+        "unobserved_state_action_pairs_in_observed_states": 628
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 628,
+        "counted_against_declared_states": 11564
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 10000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 604,
+        "states_any_role": 610,
+        "states_any_role_times_actions": 2440,
+        "source_states_times_actions": 2416
+      },
+      "numerators": {
+        "states_any_role": 610,
+        "observed_state_action_pairs": 1723
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.190625,
+        "state_action_coverage_fraction": 0.7061475409836065
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7131622516556292
+      },
+      "reported": {
+        "state_coverage_fraction": 0.190625,
+        "state_action_coverage_fraction": 0.7061475409836065,
+        "model_state_action_coverage_fraction": 0.7131622516556292,
+        "observed_state_action_pairs": 1723,
+        "unique_states_any_role": 610,
+        "unobserved_state_action_pairs_in_observed_states": 693
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 693,
+        "counted_against_declared_states": 11077
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 456,
+      "n_transitions": 20000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 855,
+        "states_any_role": 865,
+        "states_any_role_times_actions": 3460,
+        "source_states_times_actions": 3420
+      },
+      "numerators": {
+        "states_any_role": 865,
+        "observed_state_action_pairs": 2442
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.2703125,
+        "state_action_coverage_fraction": 0.7057803468208093
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7140350877192982
+      },
+      "reported": {
+        "state_coverage_fraction": 0.2703125,
+        "state_action_coverage_fraction": 0.7057803468208093,
+        "model_state_action_coverage_fraction": 0.7140350877192982,
+        "observed_state_action_pairs": 2442,
+        "unique_states_any_role": 865,
+        "unobserved_state_action_pairs_in_observed_states": 978
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 978,
+        "counted_against_declared_states": 10358
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 76,
+        "states_any_role": 76,
+        "states_any_role_times_actions": 304,
+        "source_states_times_actions": 304
+      },
+      "numerators": {
+        "states_any_role": 76,
+        "observed_state_action_pairs": 187
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.02375,
+        "state_action_coverage_fraction": 0.6151315789473685
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6151315789473685
+      },
+      "reported": {
+        "state_coverage_fraction": 0.02375,
+        "state_action_coverage_fraction": 0.6151315789473685,
+        "model_state_action_coverage_fraction": 0.6151315789473685,
+        "observed_state_action_pairs": 187,
+        "unique_states_any_role": 76,
+        "unobserved_state_action_pairs_in_observed_states": 117
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 117,
+        "counted_against_declared_states": 12613
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 1000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 103,
+        "states_any_role": 103,
+        "states_any_role_times_actions": 412,
+        "source_states_times_actions": 412
+      },
+      "numerators": {
+        "states_any_role": 103,
+        "observed_state_action_pairs": 296
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0321875,
+        "state_action_coverage_fraction": 0.7184466019417476
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7184466019417476
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0321875,
+        "state_action_coverage_fraction": 0.7184466019417476,
+        "model_state_action_coverage_fraction": 0.7184466019417476,
+        "observed_state_action_pairs": 296,
+        "unique_states_any_role": 103,
+        "unobserved_state_action_pairs_in_observed_states": 116
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 116,
+        "counted_against_declared_states": 12504
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 2500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 152,
+        "states_any_role": 154,
+        "states_any_role_times_actions": 616,
+        "source_states_times_actions": 608
+      },
+      "numerators": {
+        "states_any_role": 154,
+        "observed_state_action_pairs": 446
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.048125,
+        "state_action_coverage_fraction": 0.724025974025974
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7335526315789473
+      },
+      "reported": {
+        "state_coverage_fraction": 0.048125,
+        "state_action_coverage_fraction": 0.724025974025974,
+        "model_state_action_coverage_fraction": 0.7335526315789473,
+        "observed_state_action_pairs": 446,
+        "unique_states_any_role": 154,
+        "unobserved_state_action_pairs_in_observed_states": 162
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 162,
+        "counted_against_declared_states": 12354
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 5000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 298,
+        "states_any_role": 301,
+        "states_any_role_times_actions": 1204,
+        "source_states_times_actions": 1192
+      },
+      "numerators": {
+        "states_any_role": 301,
+        "observed_state_action_pairs": 839
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0940625,
+        "state_action_coverage_fraction": 0.696843853820598
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7038590604026845
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0940625,
+        "state_action_coverage_fraction": 0.696843853820598,
+        "model_state_action_coverage_fraction": 0.7038590604026845,
+        "observed_state_action_pairs": 839,
+        "unique_states_any_role": 301,
+        "unobserved_state_action_pairs_in_observed_states": 353
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 353,
+        "counted_against_declared_states": 11961
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 10000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 476,
+        "states_any_role": 483,
+        "states_any_role_times_actions": 1932,
+        "source_states_times_actions": 1904
+      },
+      "numerators": {
+        "states_any_role": 483,
+        "observed_state_action_pairs": 1368
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.1509375,
+        "state_action_coverage_fraction": 0.7080745341614907
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7184873949579832
+      },
+      "reported": {
+        "state_coverage_fraction": 0.1509375,
+        "state_action_coverage_fraction": 0.7080745341614907,
+        "model_state_action_coverage_fraction": 0.7184873949579832,
+        "observed_state_action_pairs": 1368,
+        "unique_states_any_role": 483,
+        "unobserved_state_action_pairs_in_observed_states": 536
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 536,
+        "counted_against_declared_states": 11432
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 789,
+      "n_transitions": 20000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 636,
+        "states_any_role": 647,
+        "states_any_role_times_actions": 2588,
+        "source_states_times_actions": 2544
+      },
+      "numerators": {
+        "states_any_role": 647,
+        "observed_state_action_pairs": 1883
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.2021875,
+        "state_action_coverage_fraction": 0.7275888717156105
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7401729559748428
+      },
+      "reported": {
+        "state_coverage_fraction": 0.2021875,
+        "state_action_coverage_fraction": 0.7275888717156105,
+        "model_state_action_coverage_fraction": 0.7401729559748428,
+        "observed_state_action_pairs": 1883,
+        "unique_states_any_role": 647,
+        "unobserved_state_action_pairs_in_observed_states": 661
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 661,
+        "counted_against_declared_states": 10917
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 103,
+        "states_any_role": 105,
+        "states_any_role_times_actions": 420,
+        "source_states_times_actions": 412
+      },
+      "numerators": {
+        "states_any_role": 105,
+        "observed_state_action_pairs": 265
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.0328125,
+        "state_action_coverage_fraction": 0.6309523809523809
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6432038834951457
+      },
+      "reported": {
+        "state_coverage_fraction": 0.0328125,
+        "state_action_coverage_fraction": 0.6309523809523809,
+        "model_state_action_coverage_fraction": 0.6432038834951457,
+        "observed_state_action_pairs": 265,
+        "unique_states_any_role": 105,
+        "unobserved_state_action_pairs_in_observed_states": 147
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 147,
+        "counted_against_declared_states": 12535
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 1000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 188,
+        "states_any_role": 190,
+        "states_any_role_times_actions": 760,
+        "source_states_times_actions": 752
+      },
+      "numerators": {
+        "states_any_role": 190,
+        "observed_state_action_pairs": 460
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.059375,
+        "state_action_coverage_fraction": 0.6052631578947368
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6117021276595744
+      },
+      "reported": {
+        "state_coverage_fraction": 0.059375,
+        "state_action_coverage_fraction": 0.6052631578947368,
+        "model_state_action_coverage_fraction": 0.6117021276595744,
+        "observed_state_action_pairs": 460,
+        "unique_states_any_role": 190,
+        "unobserved_state_action_pairs_in_observed_states": 292
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 292,
+        "counted_against_declared_states": 12340
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 2500,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 317,
+        "states_any_role": 322,
+        "states_any_role_times_actions": 1288,
+        "source_states_times_actions": 1268
+      },
+      "numerators": {
+        "states_any_role": 322,
+        "observed_state_action_pairs": 812
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.100625,
+        "state_action_coverage_fraction": 0.6304347826086957
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6403785488958991
+      },
+      "reported": {
+        "state_coverage_fraction": 0.100625,
+        "state_action_coverage_fraction": 0.6304347826086957,
+        "model_state_action_coverage_fraction": 0.6403785488958991,
+        "observed_state_action_pairs": 812,
+        "unique_states_any_role": 322,
+        "unobserved_state_action_pairs_in_observed_states": 456
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 456,
+        "counted_against_declared_states": 11988
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 5000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 411,
+        "states_any_role": 418,
+        "states_any_role_times_actions": 1672,
+        "source_states_times_actions": 1644
+      },
+      "numerators": {
+        "states_any_role": 418,
+        "observed_state_action_pairs": 1126
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.130625,
+        "state_action_coverage_fraction": 0.6734449760765551
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6849148418491484
+      },
+      "reported": {
+        "state_coverage_fraction": 0.130625,
+        "state_action_coverage_fraction": 0.6734449760765551,
+        "model_state_action_coverage_fraction": 0.6849148418491484,
+        "observed_state_action_pairs": 1126,
+        "unique_states_any_role": 418,
+        "unobserved_state_action_pairs_in_observed_states": 518
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 518,
+        "counted_against_declared_states": 11674
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 10000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 573,
+        "states_any_role": 582,
+        "states_any_role_times_actions": 2328,
+        "source_states_times_actions": 2292
+      },
+      "numerators": {
+        "states_any_role": 582,
+        "observed_state_action_pairs": 1586
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.181875,
+        "state_action_coverage_fraction": 0.6812714776632303
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.6919720767888308
+      },
+      "reported": {
+        "state_coverage_fraction": 0.181875,
+        "state_action_coverage_fraction": 0.6812714776632303,
+        "model_state_action_coverage_fraction": 0.6919720767888308,
+        "observed_state_action_pairs": 1586,
+        "unique_states_any_role": 582,
+        "unobserved_state_action_pairs_in_observed_states": 706
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 706,
+        "counted_against_declared_states": 11214
+      },
+      "max_absolute_deviation": 0.0
+    },
+    {
+      "seed": 1024,
+      "n_transitions": 20000,
+      "denominators": {
+        "declared_states": 3200,
+        "source_states": 830,
+        "states_any_role": 844,
+        "states_any_role_times_actions": 3376,
+        "source_states_times_actions": 3320
+      },
+      "numerators": {
+        "states_any_role": 844,
+        "observed_state_action_pairs": 2353
+      },
+      "coverage_dataset_definition": {
+        "state_coverage_fraction": 0.26375,
+        "state_action_coverage_fraction": 0.696978672985782
+      },
+      "coverage_model_definition": {
+        "state_action_coverage_fraction": 0.7087349397590361
+      },
+      "reported": {
+        "state_coverage_fraction": 0.26375,
+        "state_action_coverage_fraction": 0.696978672985782,
+        "model_state_action_coverage_fraction": 0.7087349397590361,
+        "observed_state_action_pairs": 2353,
+        "unique_states_any_role": 844,
+        "unobserved_state_action_pairs_in_observed_states": 967
+      },
+      "unobserved_sa_pairs": {
+        "in_observed_states": 967,
+        "counted_against_declared_states": 10447
+      },
+      "max_absolute_deviation": 0.0
+    }
+  ],
+  "mismatches": [],
+  "reproduced": true,
+  "definitions": {
+    "state_coverage": "unique states seen in any role (source or next state) / 3200 declared states",
+    "state_action_coverage_dataset": "unique (source state, action) pairs / (states seen in any role x 4)",
+    "state_action_coverage_model": "unique (source state, action) pairs / (states seen as a source x 4)",
+    "unobserved_sa_pairs": "observed states x 4 - observed (state, action) pairs"
+  },
+  "max_absolute_deviation": 0.0
+}
