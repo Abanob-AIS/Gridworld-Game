@@ -7,7 +7,7 @@
   "python": "3.10.11",
   "numpy": "1.26.4",
   "platform": "Windows-10-10.0.26300-SP0",
-  "git_commit": "cc11878da0cc02b414b30e62f9508b153bd7bb2b",
+  "git_commit": "1abe1a37591e778f73e86d33ae5732bfa590fe51",
   "seeds": [
     42,
     123,
@@ -29,7 +29,7 @@
   "all_plans_converged": true,
   "all_policies_greedy": true,
   "official_baseline_unchanged": true,
-  "wall_time_s": 17.44,
+  "wall_time_s": 18.53,
   "outputs": {
     "results": "experiments/estimated_model_vi/results/em_vi_results.json",
     "statistics": "experiments/estimated_model_vi/results/em_vi_statistics.json",
