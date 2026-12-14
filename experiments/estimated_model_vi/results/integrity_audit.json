@@ -14,11 +14,11 @@
     "experiments/checkpoints/rf_seed456.npz": "9f83d967be6535e3bae36bd1d5662f8634cc683fe84f6028a09312b792857bc4",
     "experiments/checkpoints/rf_seed789.npz": "3f3ae9c4fec69819b5c888fe79a818bf99b1a788fc9b2654e17accbc8fe4ad82",
     "experiments/checkpoints/rf_seed1024.npz": "7480eaee8454041aa89b00ba8c98b6baaef161ed42a968e9a74cb03aaf139c3e",
-    "experiments/results/evaluation_results.json": "e6e8abb3ed24615ebe2b9697aa2033ecde7a059da094e197fda221bb1f5200b6",
-    "experiments/official_bonus/results/official_bonus_results.json": "97d5ea6e018bc18eb077402b2418d777db21b5978346aef2a2554a50ba09723d",
-    "experiments/official_bonus/results/official_variants.json": "eb110f2f3fb21cbe8bf89287f917d38420c8fc2c7c6e1b5f3de263b46bc7f207",
-    "experiments/official_bonus/results/official_bonus_statistics.json": "ea239ba19cc878d0da1459b0f754e4bb6b11e768435a60b515400b86db5f56d2",
-    "experiments/official_bonus/results/vi_planning_runs.json": "1560f92d3aa1169b27acba9ab1ec5162cfc518899fdfa906421f32755fd824fa"
+    "experiments/results/evaluation_results.json": "d11306e5625370f541f6f103823f35add105c189764b94e6dbfcfbe9df5e9654",
+    "experiments/official_bonus/results/official_bonus_results.json": "45b560ff0076f73b03196e3271cfa2fa8bcdd103722138dba25ca38947e81573",
+    "experiments/official_bonus/results/official_variants.json": "b8bc5dd4acc8717208ca9e5b4a9caad16b358537611a1902f7ce101aa2cab780",
+    "experiments/official_bonus/results/official_bonus_statistics.json": "5fbffa7a4e822de5a1da3b40832ee21476232e7a7a696da6a326a2bba575b809",
+    "experiments/official_bonus/results/vi_planning_runs.json": "7be1a924910438d1eb3d47730a97eb92db0d3a63c6d2c7f94326c22f8e0ce1ee"
   },
   "vi_solve_calls_during_em_vi": 0,
   "estimator_model_access": "none (transitions only)",
